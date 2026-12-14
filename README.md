@@ -6,7 +6,7 @@
 [![Vite](https://img.shields.io/badge/Build-Vite-646cff?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-orange?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-purple?style=flat-square)](#languages-and-keyboard-layouts)
-[![CI](https://img.shields.io/github/actions/workflow/status/josuetorres27/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorres27/typing-zoo/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/typing-zoo/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/Tests-185%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
@@ -235,4 +235,4 @@ This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-Created by **Josue Torres Sibaja** · [Portfolio](https://josuetorressibaja.com/) · [LinkedIn](https://www.linkedin.com/in/josue-torres-sibaja/) · [Email](mailto:dev.josue.torres@gmail.com)
+Created by **Josue Torres Sibaja** · [Portfolio](https://josuetorressibaja.com/) · [LinkedIn](https://www.linkedin.com/in/josuetorressibaja/) · [Email](mailto:dev.josue.torres@gmail.com)
