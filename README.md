@@ -99,64 +99,64 @@ A small Piskel-style pixel editor for drawing and tweaking the game's sprites, a
 
 ```text
 typing-zoo/
-├── .github/workflows/ci.yml     # Tests, type check and build, then the deploy from main
-├── index.html                   # Page shell: title, description, link previews and icons
-├── public/                      # Copied as is into dist/
-│   ├── favicon.ico, favicon.svg # The pixel-art turtle, plus apple-touch-icon and 192/512 px icons
-│   ├── og-image.png             # Link preview image (1200×630)
+├── .github/workflows/ci.yml         # Tests, type check and build, then the deploy from main
+├── index.html                       # Page shell: title, description, link previews and icons
+├── public/                          # Copied as is into dist/
+│   ├── favicon.ico, favicon.svg     # The pixel-art turtle, plus apple-touch-icon and 192/512 px icons
+│   ├── og-image.png                 # Link preview image (1200×630)
 │   ├── site.webmanifest
-│   └── robots.txt, sitemap.xml  # Search engine files for typing.josuetorressibaja.com
+│   └── robots.txt, sitemap.xml      # Search engine files for typing.josuetorressibaja.com
 ├── src/
-│   ├── main.tsx                 # Entry point, opens the sprite editor at #editor
-│   ├── App.tsx                  # Game flow: title, onboarding, map, lessons, stats
-│   ├── index.css                # Global styles and themes
-│   ├── types.ts                 # Shared types (lessons, progress, settings)
+│   ├── main.tsx                     # Entry point, opens the sprite editor at #editor
+│   ├── App.tsx                      # Game flow: title, onboarding, map, lessons, stats
+│   ├── index.css                    # Global styles and themes
+│   ├── types.ts                     # Shared types (lessons, progress, settings)
 │   ├── components/
 │   │   ├── TitleScreen.tsx
 │   │   ├── OnboardingPrologue.tsx
-│   │   ├── OverworldMap.tsx     # The zoo map, one world at a time
-│   │   ├── worldScenes.ts       # Scenery and landmarks for each world
+│   │   ├── OverworldMap.tsx         # The zoo map, one world at a time
+│   │   ├── worldScenes.ts           # Scenery and landmarks for each world
 │   │   ├── LessonTutorialView.tsx
-│   │   ├── TypingArena.tsx      # Typing engine, timer, combo and results
-│   │   ├── VisualKeyboard.tsx   # On-screen keyboard and finger guide
-│   │   ├── AnimalSprite.tsx     # Companion pixel sprites
-│   │   ├── PixelArt.tsx         # Pixel renderer, scenery and icons
-│   │   ├── SpriteEditor.tsx     # Pixel editor at #editor
+│   │   ├── TypingArena.tsx          # Typing engine, timer, combo and results
+│   │   ├── VisualKeyboard.tsx       # On-screen keyboard and finger guide
+│   │   ├── AnimalSprite.tsx         # Companion pixel sprites
+│   │   ├── PixelArt.tsx             # Pixel renderer, scenery and icons
+│   │   ├── SpriteEditor.tsx         # Pixel editor at #editor
 │   │   ├── CharacterSelectorBar.tsx
 │   │   ├── StatsView.tsx
 │   │   ├── SettingsDialog.tsx
-│   │   ├── AccountPanel.tsx     # Sign in with Google, inside the settings dialog
+│   │   ├── AccountPanel.tsx         # Sign in with Google, inside the settings dialog
 │   │   └── LanguageSwitch.tsx
 │   ├── data/
-│   │   ├── curriculum.ts        # Worlds, stages and exercises (ES/EN)
-│   │   ├── data.test.ts         # Curriculum, keyboard, animal and translation checks
+│   │   ├── curriculum.ts            # Worlds, stages and exercises (ES/EN)
+│   │   ├── data.test.ts             # Curriculum, keyboard, animal and translation checks
 │   │   ├── tutorials.ts
-│   │   ├── keyboards.ts         # ES-LATAM, ES-Spain and EN-US layouts
-│   │   └── animals.ts           # Companions and how each one unlocks
+│   │   ├── keyboards.ts             # ES-LATAM, ES-Spain and EN-US layouts
+│   │   └── animals.ts               # Companions and how each one unlocks
 │   ├── utils/
-│   │   ├── gamification.ts      # Stars, XP, ranks, achievements, saved profile
+│   │   ├── gamification.ts          # Stars, XP, ranks, achievements, saved profile
 │   │   ├── gamification.test.ts
-│   │   ├── account.ts           # Guest or Google account, synced to Firestore
-│   │   ├── account.test.ts      # Accounts against a fake Firebase backend
-│   │   ├── profileMerge.ts      # Joins guest progress into an account
-│   │   ├── adaptive.ts          # Weak key analysis, Smart Drill, free practice
+│   │   ├── account.ts               # Guest or Google account, synced to Firestore
+│   │   ├── account.test.ts          # Accounts against a fake Firebase backend
+│   │   ├── profileMerge.ts          # Joins guest progress into an account
+│   │   ├── adaptive.ts              # Weak key analysis, Smart Drill, free practice
 │   │   ├── adaptive.test.ts
-│   │   ├── spriteEditor.ts      # Painting, fill, resize and code export for the editor
-│   │   ├── spriteEditor.test.ts # Editor helpers and checks over every sprite
-│   │   ├── spriteSource.ts      # Writes an edited sprite back into its source file
+│   │   ├── spriteEditor.ts          # Painting, fill, resize and code export for the editor
+│   │   ├── spriteEditor.test.ts     # Editor helpers and checks over every sprite
+│   │   ├── spriteSource.ts          # Writes an edited sprite back into its source file
 │   │   ├── spriteSource.test.ts
-│   │   └── sound.ts             # Web Audio key sounds
+│   │   └── sound.ts                 # Web Audio key sounds
 │   ├── firebase/
-│   │   └── config.ts            # Firebase web settings (null = guest mode only)
+│   │   └── config.ts                # Firebase web settings (null = guest mode only)
 │   └── i18n/
 │       ├── index.ts
 │       └── translations.ts
-├── .firebaserc                  # Links the repo to the typing-zoo-e6e40 Firebase project
-├── firebase.json                # Firebase Hosting config for dist/ and its cache headers
-├── firestore.rules              # Each player can read and write only their own document
+├── .firebaserc                      # Links the repo to the typing-zoo-e6e40 Firebase project
+├── firebase.json                    # Firebase Hosting config for dist/ and its cache headers
+├── firestore.rules                  # Each player can read and write only their own document
 ├── package.json
 ├── tsconfig.json
-└── vite.config.ts             # Vite build, Vitest settings and the dev-only sprite save endpoint
+└── vite.config.ts                   # Vite build, Vitest settings and the dev-only sprite save endpoint
 ```
 
 ---
