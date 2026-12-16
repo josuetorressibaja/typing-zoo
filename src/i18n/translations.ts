@@ -20,12 +20,7 @@ export interface TranslationDictionary {
   kb_layout_name_latam: string;
   kb_layout_name_spain: string;
   kb_layout_name_us: string;
-  kb_selector_title: string;
-  accents_on: string;
-  accents_off: string;
   accents_toggle_title: string;
-  aria_toggle_sound: string;
-  aria_toggle_theme: string;
   aria_open_settings: string;
 
   // Zoo Character Selector
@@ -161,6 +156,10 @@ export interface TranslationDictionary {
   settings_practice_lang: string;
   settings_animal_label: string;
   settings_sound: string;
+  settings_theme: string;
+  settings_theme_light: string;
+  settings_theme_dark: string;
+  settings_accents: string;
   settings_sound_mech: string;
   settings_sound_retro: string;
   settings_sound_soft: string;
@@ -211,12 +210,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     kb_layout_name_latam: 'Spanish (Latin America — Ñ, ´ next to P)',
     kb_layout_name_spain: 'Spanish (Spain — Ñ, ´ next to Ñ)',
     kb_layout_name_us: 'English (US QWERTY — ; next to L)',
-    kb_selector_title: 'Physical keyboard distribution (independent of page language)',
-    accents_on: 'Accents: ON',
-    accents_off: 'Accents: OFF',
     accents_toggle_title: 'Toggle written accents in optional exercises',
-    aria_toggle_sound: 'Toggle keystroke sound',
-    aria_toggle_theme: 'Toggle light or dark theme',
     aria_open_settings: 'Open profile and keyboard settings',
 
     zoo_selector_title: 'Zoo Companions',
@@ -344,6 +338,10 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_practice_lang: 'Word & Sentence Language (for Text Drills)',
     settings_animal_label: 'Active Zoo Companion',
     settings_sound: 'Keystroke Sound',
+    settings_theme: 'Theme',
+    settings_theme_light: 'Light',
+    settings_theme_dark: 'Dark',
+    settings_accents: 'Written accents',
     settings_sound_mech: 'Mechanical Switch',
     settings_sound_retro: '8-Bit Arcade',
     settings_sound_soft: 'Soft Cushion',
@@ -392,12 +390,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     kb_layout_name_latam: 'Español (Latinoamérica — Ñ, ´ junto a P)',
     kb_layout_name_spain: 'Español (España — Ñ, ´ junto a Ñ)',
     kb_layout_name_us: 'Inglés (US QWERTY — ; junto a L)',
-    kb_selector_title: 'Distribución física del teclado (independiente del idioma de la página)',
-    accents_on: 'Con tildes',
-    accents_off: 'Sin tildes',
     accents_toggle_title: 'Alternar tildes en los ejercicios opcionales',
-    aria_toggle_sound: 'Alternar sonido de teclas',
-    aria_toggle_theme: 'Cambiar entre tema claro y oscuro',
     aria_open_settings: 'Abrir perfil y configuración de teclado',
 
     zoo_selector_title: 'Compañeros del Zoo',
@@ -525,6 +518,10 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_practice_lang: 'Idioma de Palabras y Textos de Práctica',
     settings_animal_label: 'Compañero Activo del Zoo',
     settings_sound: 'Sonido de Teclas',
+    settings_theme: 'Tema',
+    settings_theme_light: 'Claro',
+    settings_theme_dark: 'Oscuro',
+    settings_accents: 'Tildes',
     settings_sound_mech: 'Switch Mecánico',
     settings_sound_retro: 'Arcade 8-Bits',
     settings_sound_soft: 'Suave',

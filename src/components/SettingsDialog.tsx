@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardLayoutId, Language, SoundProfile, UserProfileState } from '../types';
+import { KeyboardLayoutId, Language, SoundProfile, ThemeId, UserProfileState } from '../types';
 import { ANIMALS, isAnimalUnlocked } from '../data/animals';
 import { useTranslations } from '../i18n';
 import { AnimalAvatarSvg } from './AnimalSprite';
@@ -176,6 +176,22 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
             <p className="stat-sub-note">{t.settings_kb_layout_note}</p>
           </div>
 
+          {/* Written accents (only Spanish keyboards type them) */}
+          {profile.settings.keyboardLayout !== 'en-us' && (
+            <div className="setting-toggle-line">
+              <div>
+                <strong>{t.settings_accents}</strong>
+                <p className="stat-sub-note">{t.accents_toggle_title}</p>
+              </div>
+              <input
+                type="checkbox"
+                checked={profile.settings.includeAccents}
+                onChange={(e) => onUpdateSettings({ includeAccents: e.target.checked })}
+                aria-label={t.settings_accents}
+              />
+            </div>
+          )}
+
           {/* 3. Independent Practice Prose Language */}
           <div className="setting-group">
             <label htmlFor="course-lang-select">{t.settings_practice_lang}</label>
@@ -238,6 +254,19 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
               <option value="retro">{t.settings_sound_retro}</option>
               <option value="soft">{t.settings_sound_soft}</option>
               <option value="off">{t.settings_sound_off}</option>
+            </select>
+          </div>
+
+          {/* Light or dark theme */}
+          <div className="setting-group">
+            <label htmlFor="theme-select">{t.settings_theme}</label>
+            <select
+              id="theme-select"
+              value={profile.settings.theme}
+              onChange={(e) => onUpdateSettings({ theme: e.target.value as ThemeId })}
+            >
+              <option value="light">{t.settings_theme_light}</option>
+              <option value="midnight">{t.settings_theme_dark}</option>
             </select>
           </div>
 

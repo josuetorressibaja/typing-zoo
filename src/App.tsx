@@ -25,7 +25,6 @@ import { Account, createFirebaseBackend } from './utils/account';
 import { FIREBASE_CONFIG } from './firebase/config';
 import { applyDocumentLanguage, useTranslations } from './i18n';
 import { I18N } from './i18n/translations';
-import { LanguageSwitch } from './components/LanguageSwitch';
 import { TitleScreen } from './components/TitleScreen';
 import { OnboardingPrologue } from './components/OnboardingPrologue';
 import { OverworldMap } from './components/OverworldMap';
@@ -35,7 +34,7 @@ import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
 import { SettingsDialog } from './components/SettingsDialog';
 import { AccountAvatar, AccountView } from './components/AccountPanel';
-import { HelpCircle, Home, Keyboard, Moon, Settings, Sun, Volume2, VolumeX } from 'lucide-react';
+import { HelpCircle, Home, Keyboard, Settings } from 'lucide-react';
 
 type ActiveTab = 'map' | 'practice' | 'smart' | 'stats';
 
@@ -428,9 +427,6 @@ export const App: React.FC = () => {
   );
   const clearedCount = countedLessons.filter((l) => profile.lessonProgress[l.id]?.cleared).length;
   const bestWpm = getMaxRecordedWpm(profile.lessonProgress, profile.history);
-  const isSpanishKb =
-    profile.settings.keyboardLayout === 'es-latam' ||
-    profile.settings.keyboardLayout === 'es-spain';
 
   return (
     <div className="app-shell">
@@ -573,36 +569,6 @@ export const App: React.FC = () => {
               </nav>
 
               <div className="nav-utilities">
-                <label htmlFor="navbar-kb-select" className="sr-only">
-                  {t.kb_selector_title}
-                </label>
-                <select
-                  id="navbar-kb-select"
-                  className="navbar-kb-select"
-                  value={profile.settings.keyboardLayout}
-                  title={t.kb_selector_title}
-                  onChange={(e) => handleKeyboardLayoutChange(e.target.value as KeyboardLayoutId)}
-                >
-                  <option value="es-latam">{t.kb_layout_short_latam}</option>
-                  <option value="es-spain">{t.kb_layout_short_spain}</option>
-                  <option value="en-us">{t.kb_layout_short_us}</option>
-                </select>
-
-                {isSpanishKb && (
-                  <button
-                    type="button"
-                    className={`util-text-btn ${!profile.settings.includeAccents ? 'highlight' : ''}`}
-                    onClick={() =>
-                      updateSettings({ includeAccents: !profile.settings.includeAccents })
-                    }
-                    title={t.accents_toggle_title}
-                  >
-                    {profile.settings.includeAccents ? t.accents_on : t.accents_off}
-                  </button>
-                )}
-
-                <LanguageSwitch lang={lang} onChange={handlePageLanguageChange} />
-
                 <button
                   type="button"
                   className={`util-icon-btn ${screen === 'prologue' ? 'active-help' : ''}`}
@@ -615,38 +581,6 @@ export const App: React.FC = () => {
                   }
                 >
                   <HelpCircle size={17} />
-                </button>
-
-                <button
-                  type="button"
-                  className="util-icon-btn"
-                  onClick={() =>
-                    updateSettings({
-                      soundProfile: profile.settings.soundProfile === 'off' ? 'mechanical' : 'off',
-                    })
-                  }
-                  aria-label={t.aria_toggle_sound}
-                  title={t.aria_toggle_sound}
-                >
-                  {profile.settings.soundProfile === 'off' ? (
-                    <VolumeX size={17} />
-                  ) : (
-                    <Volume2 size={17} />
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  className="util-icon-btn"
-                  onClick={() =>
-                    updateSettings({
-                      theme: profile.settings.theme === 'midnight' ? 'light' : 'midnight',
-                    })
-                  }
-                  aria-label={t.aria_toggle_theme}
-                  title={t.aria_toggle_theme}
-                >
-                  {profile.settings.theme === 'midnight' ? <Sun size={17} /> : <Moon size={17} />}
                 </button>
 
                 <button
