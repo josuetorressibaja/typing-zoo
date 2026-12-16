@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "sprites:export": "vite-node scripts/export-sprites.ts"
+    "sprites:export": "vite-node scripts/export-sprites.ts",
+    "icons:build": "vite-node scripts/build-icons.ts"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",

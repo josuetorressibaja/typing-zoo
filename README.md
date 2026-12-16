@@ -104,7 +104,7 @@ typing-zoo/
 ├── .github/workflows/ci.yml         # Tests, type check and build, then the deploy from main
 ├── index.html                       # Page shell: title, description, link previews and icons
 ├── public/                          # Copied as is into dist/
-│   ├── favicon.ico, favicon.svg     # The pixel-art turtle, plus apple-touch-icon and 192/512 px icons
+│   ├── favicon.ico, favicon.svg     # The pixel-art lion, plus apple-touch-icon and 192/512 px icons
 │   ├── og-image.png                 # Link preview image (1200×630)
 │   ├── site.webmanifest
 │   └── robots.txt, sitemap.xml      # Search engine files for typing.josuetorressibaja.com
