@@ -7,7 +7,7 @@
 [![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-orange?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-purple?style=flat-square)](#languages-and-keyboard-layouts)
 [![CI](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/typing-zoo/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-185%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
+[![Tests](https://img.shields.io/badge/Tests-190%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
 A gamified touch typing game where the student travels across a zoo map, one world at a time, learning the keyboard row by row. Every stage teaches a few new keys, and every world has its own animal companion.
@@ -83,7 +83,8 @@ A small Piskel-style pixel editor for drawing and tweaking the game's sprites, a
 
 - Open any companion, scenery piece or icon, or start a blank 16×16 canvas (4 to 32 pixels per side).
 - Pencil, eraser, bucket fill and color picker, a mirror mode for symmetric animals, flip, and undo/redo (`B`, `E`, `G`, `I`, `M`, `Ctrl+Z`, `Ctrl+Y`).
-- Edit the palette with a color picker or the zoo colors. It warns when a sprite goes over the four-color style rule, counting the outline.
+- Select a block of pixels (`S`), copy it with `Ctrl+C`, click the cell where its top-left corner should go and paste with `Ctrl+V`. It pastes exactly as selected, transparent cells included, and brings its colors along into another sprite.
+- Edit the palette with a color picker or the zoo colors. It warns when a sprite goes over the color limit, counting the outline. The game's sprites keep four colors, but the limit can be raised for your own sprites.
 - Preview the sprite at its in-game size on day and night backgrounds, and as a locked silhouette.
 - Save drafts in the browser under "My sprites", copy the code ready to paste into `PIXEL_GRIDS`, `SCENERY` or `ICONS`, paste code back in, or download a PNG.
 - **Save to the game:** while running `npm run dev`, this button writes the sprite straight back into `AnimalSprite.tsx` or `PixelArt.tsx`, and the game reloads with it. The change is a normal code change you can review and commit. It does nothing in the production build.
@@ -192,7 +193,7 @@ npm run preview
 
 ### Test
 
-Run the 185 unit tests once, or keep them running while you edit:
+Run the 190 unit tests once, or keep them running while you edit:
 
 ```bash
 npm test
