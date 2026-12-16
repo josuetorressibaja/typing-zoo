@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  ClipboardPaste,
   Copy,
   Download,
   Eraser,
@@ -15,6 +16,7 @@ import {
   Redo2,
   Save,
   SquareDashed,
+  SquareDashedMousePointer,
   Sun,
   Trash2,
   Undo2,
@@ -25,6 +27,7 @@ import { ANIMALS } from '../data/animals';
 import { resolveInitialLanguage } from '../i18n';
 import { loadProfile, saveProfile } from '../utils/gamification';
 import {
+  CellRect,
   EMPTY,
   EditableSprite,
   MAX_COLORS,
@@ -32,12 +35,16 @@ import {
   MIN_SIZE,
   blankSprite,
   clampSize,
+  copyRegion,
   floodFill,
   flipHorizontal,
   fromPixelGrid,
   nextFreeKey,
   paint,
   parseSourceCode,
+  pasteRegion,
+  PixelClip,
+  rectBetween,
   resize,
   toPixelGrid,
   toSourceCode,
@@ -48,7 +55,7 @@ import { PIXEL_GRIDS } from './AnimalSprite';
 import { ICONS, PixelArt, PixelGrid, SCENERY, ZOO_COLORS } from './PixelArt';
 import './SpriteEditor.css';
 
-type Tool = 'pencil' | 'eraser' | 'fill' | 'picker';
+type Tool = 'pencil' | 'eraser' | 'fill' | 'picker' | 'select';
 type Group = 'animals' | 'mine' | 'scenery' | 'icons';
 
 interface LibraryItem {
@@ -62,6 +69,9 @@ const STORE_KEY = 'typingzoo_sprite_editor_v1';
 const HISTORY_LIMIT = 100;
 const ZOOM_MIN = 6;
 const ZOOM_MAX = 64;
+/** The color limit can be raised for personal sprites; the game's own sprites keep MAX_COLORS */
+const COLOR_LIMIT_MIN = 1;
+const COLOR_LIMIT_MAX = 26;
 
 /** Pixel size that makes the whole sprite fill the canvas area, smaller on phones */
 function fitZoom(cells: string[][]): number {
@@ -86,7 +96,12 @@ const STRINGS = {
     width: 'Ancho',
     height: 'Alto',
     zoom: 'Zoom',
-    tools: { pencil: 'Lápiz (B)', eraser: 'Borrador (E)', fill: 'Cubeta (G)', picker: 'Gotero (I)' },
+    tools: { pencil: 'Lápiz (B)', eraser: 'Borrador (E)', fill: 'Cubeta (G)', picker: 'Gotero (I)', select: 'Seleccionar (S)' },
+    copySel: 'Copiar selección (Ctrl+C)',
+    pasteSel: 'Pegar en la celda seleccionada (Ctrl+V)',
+    copiedSel: (w: number, h: number) => `Copiaste ${w}×${h} píxeles. Selecciona una celda y pega con Ctrl+V.`,
+    nothingSelected: 'Primero selecciona píxeles con la herramienta Seleccionar (S).',
+    nothingCopied: 'Todavía no copiaste nada.',
     mirror: 'Espejo (M)',
     grid: 'Cuadrícula',
     undo: 'Deshacer (Ctrl+Z)',
@@ -97,8 +112,11 @@ const STRINGS = {
     addColor: 'Agregar color',
     removeColor: 'Quitar color',
     colorInUse: 'Ese color está pintado en el sprite. Bórralo del dibujo antes de quitarlo.',
-    colorLimit: (n: number) => `Usa ${n} colores. El estilo del zoo pide ${MAX_COLORS} como máximo, contando el contorno.`,
-    colorsOk: (n: number) => `${n} de ${MAX_COLORS} colores`,
+    colorLimit: (n: number, max: number) => `Usa ${n} colores y el límite es ${max}, contando el contorno.`,
+    colorsOf: 'de',
+    colorsWord: 'colores',
+    colorLimitAria: 'Máximo de colores',
+    colorLimitNote: `Los sprites del juego usan ${MAX_COLORS} como máximo. Puedes subir el límite para tus propios sprites.`,
     quick: 'Colores del zoo',
     noFreeKey: 'No quedan letras libres para más colores.',
     preview: 'Vista previa',
@@ -139,7 +157,12 @@ const STRINGS = {
     width: 'Width',
     height: 'Height',
     zoom: 'Zoom',
-    tools: { pencil: 'Pencil (B)', eraser: 'Eraser (E)', fill: 'Bucket (G)', picker: 'Picker (I)' },
+    tools: { pencil: 'Pencil (B)', eraser: 'Eraser (E)', fill: 'Bucket (G)', picker: 'Picker (I)', select: 'Select (S)' },
+    copySel: 'Copy selection (Ctrl+C)',
+    pasteSel: 'Paste at the selected cell (Ctrl+V)',
+    copiedSel: (w: number, h: number) => `Copied ${w}×${h} pixels. Select a cell and paste with Ctrl+V.`,
+    nothingSelected: 'First select some pixels with the Select tool (S).',
+    nothingCopied: 'Nothing copied yet.',
     mirror: 'Mirror (M)',
     grid: 'Grid',
     undo: 'Undo (Ctrl+Z)',
@@ -150,8 +173,11 @@ const STRINGS = {
     addColor: 'Add color',
     removeColor: 'Remove color',
     colorInUse: 'That color is painted on the sprite. Erase it from the drawing before removing it.',
-    colorLimit: (n: number) => `Uses ${n} colors. The zoo style asks for ${MAX_COLORS} at most, counting the outline.`,
-    colorsOk: (n: number) => `${n} of ${MAX_COLORS} colors`,
+    colorLimit: (n: number, max: number) => `Uses ${n} colors and the limit is ${max}, counting the outline.`,
+    colorsOf: 'of',
+    colorsWord: 'colors',
+    colorLimitAria: 'Color limit',
+    colorLimitNote: `The game's sprites use ${MAX_COLORS} at most. You can raise the limit for your own sprites.`,
     quick: 'Zoo colors',
     noFreeKey: 'No free letters left for more colors.',
     preview: 'Preview',
@@ -184,6 +210,7 @@ const STRINGS = {
 interface Store {
   current?: EditableSprite;
   saved: Record<string, EditableSprite>;
+  maxColors?: number;
 }
 
 function isSprite(value: unknown): value is EditableSprite {
@@ -211,10 +238,19 @@ function readStore(): Store {
     const saved = Object.fromEntries(
       Object.entries(raw?.saved ?? {}).filter(([, v]) => isSprite(v))
     ) as Record<string, EditableSprite>;
-    return { current: isSprite(raw?.current) ? raw.current : undefined, saved };
+    const maxColors = Number(raw?.maxColors);
+    return {
+      current: isSprite(raw?.current) ? raw.current : undefined,
+      saved,
+      maxColors: Number.isInteger(maxColors) ? clampColorLimit(maxColors) : undefined,
+    };
   } catch {
     return { saved: {} };
   }
+}
+
+function clampColorLimit(n: number): number {
+  return Math.min(COLOR_LIMIT_MAX, Math.max(COLOR_LIMIT_MIN, Math.round(n)));
 }
 
 function writeStore(store: Store) {
@@ -264,6 +300,10 @@ const SpriteEditor: React.FC = () => {
   const [notice, setNotice] = useState('');
   const [importText, setImportText] = useState('');
   const [pngScale, setPngScale] = useState(8);
+  const [maxColors, setMaxColors] = useState(initial.maxColors ?? MAX_COLORS);
+  const [selection, setSelection] = useState<CellRect | null>(null);
+  const [clip, setClip] = useState<PixelClip | null>(null);
+  const selectAnchor = useRef<[number, number] | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const spriteRef = useRef(sprite);
@@ -279,8 +319,8 @@ const SpriteEditor: React.FC = () => {
 
   // Keep the working sprite across reloads
   useEffect(() => {
-    writeStore({ current: sprite, saved });
-  }, [sprite, saved]);
+    writeStore({ current: sprite, saved, maxColors });
+  }, [sprite, saved, maxColors]);
 
   // Opening the editor for the first time unlocks the Panda in the game
   useEffect(() => {
@@ -315,6 +355,7 @@ const SpriteEditor: React.FC = () => {
       setFuture([]);
       setActiveKey(Object.keys(next.palette)[0] ?? 'K');
       setZoom(fitZoom(next.cells));
+      setSelection(null);
     },
     [dirty, t.confirmLoad]
   );
@@ -357,6 +398,12 @@ const SpriteEditor: React.FC = () => {
     if (!cell) return;
     e.preventDefault();
     const [x, y] = cell;
+    if (tool === 'select') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      selectAnchor.current = [x, y];
+      setSelection(rectBetween(sprite.cells, [x, y], [x, y]));
+      return;
+    }
     if (tool === 'picker') {
       const key = sprite.cells[y][x];
       if (key !== EMPTY) {
@@ -380,12 +427,46 @@ const SpriteEditor: React.FC = () => {
   const onPointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const cell = cellFromEvent(e);
     setHover(cell);
+    if (selectAnchor.current && cell) {
+      setSelection(rectBetween(sprite.cells, selectAnchor.current, cell));
+      return;
+    }
     if (drawingRef.current && cell) strokeAt(cell[0], cell[1]);
   };
 
   const endStroke = () => {
     drawingRef.current = false;
+    selectAnchor.current = null;
   };
+
+  // ---- Copy and paste a selection ----
+  const copySelection = useCallback(() => {
+    if (!selection) {
+      setNotice(t.nothingSelected);
+      return;
+    }
+    const next = copyRegion(spriteRef.current, selection);
+    setClip(next);
+    setNotice(t.copiedSel(next.cells[0].length, next.cells.length));
+  }, [selection, t]);
+
+  /** Pastes with the copied block's top-left corner on the selected cell */
+  const pasteClip = useCallback(() => {
+    if (!clip) {
+      setNotice(t.nothingCopied);
+      return;
+    }
+    const at = selection ? [selection.x0, selection.y0] : [0, 0];
+    const out = pasteRegion(spriteRef.current, clip, at[0], at[1]);
+    if (!out) {
+      setNotice(t.noFreeKey);
+      return;
+    }
+    setPast((p) => [...p.slice(-HISTORY_LIMIT + 1), spriteRef.current.cells]);
+    setFuture([]);
+    setSprite(out.sprite);
+    setSelection(out.rect);
+  }, [clip, selection, t]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -424,13 +505,25 @@ const SpriteEditor: React.FC = () => {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+    if (selection) {
+      ctx.strokeStyle = ZOO_COLORS.boss;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.strokeRect(
+        selection.x0 * zoom + 1,
+        selection.y0 * zoom + 1,
+        (selection.x1 - selection.x0 + 1) * zoom - 2,
+        (selection.y1 - selection.y0 + 1) * zoom - 2
+      );
+      ctx.setLineDash([]);
+    }
     if (hover) {
       const xs = mirror ? [hover[0], width - 1 - hover[0]] : [hover[0]];
       ctx.strokeStyle = ZOO_COLORS.standard;
       ctx.lineWidth = 2;
       xs.forEach((hx) => ctx.strokeRect(hx * zoom + 1, hover[1] * zoom + 1, zoom - 2, zoom - 2));
     }
-  }, [sprite, zoom, showGrid, mirror, hover, width, height]);
+  }, [sprite, zoom, showGrid, mirror, hover, selection, width, height]);
 
   // ---- Keyboard shortcuts ----
   useEffect(() => {
@@ -445,15 +538,23 @@ const SpriteEditor: React.FC = () => {
       } else if ((e.ctrlKey || e.metaKey) && k === 'y') {
         e.preventDefault();
         redo();
+      } else if ((e.ctrlKey || e.metaKey) && k === 'c' && selection) {
+        e.preventDefault();
+        copySelection();
+      } else if ((e.ctrlKey || e.metaKey) && k === 'v' && clip) {
+        e.preventDefault();
+        pasteClip();
+      } else if (k === 'escape') {
+        setSelection(null);
       } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
-        const map: Record<string, Tool> = { b: 'pencil', e: 'eraser', g: 'fill', i: 'picker' };
+        const map: Record<string, Tool> = { b: 'pencil', e: 'eraser', g: 'fill', i: 'picker', s: 'select' };
         if (map[k]) setTool(map[k]);
         if (k === 'm') setMirror((m) => !m);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [undo, redo]);
+  }, [undo, redo, selection, clip, copySelection, pasteClip]);
 
   // ---- Palette ----
   const setColor = (key: string, hex: string) =>
@@ -568,7 +669,10 @@ const SpriteEditor: React.FC = () => {
 
   const changeSize = (w: number, h: number) => {
     const next = resize(sprite.cells, clampSize(w), clampSize(h));
-    if (next.length !== height || next[0].length !== width) commit(next);
+    if (next.length !== height || next[0].length !== width) {
+      commit(next);
+      setSelection(null);
+    }
   };
 
   const groups: Group[] = ['animals', 'mine', 'scenery', 'icons'];
@@ -577,6 +681,7 @@ const SpriteEditor: React.FC = () => {
     { id: 'eraser', icon: <Eraser size={18} /> },
     { id: 'fill', icon: <PaintBucket size={18} /> },
     { id: 'picker', icon: <Pipette size={18} /> },
+    { id: 'select', icon: <SquareDashedMousePointer size={18} /> },
   ];
 
   return (
@@ -728,6 +833,13 @@ const SpriteEditor: React.FC = () => {
             <button type="button" className="editor-tool" onClick={redo} disabled={!future.length} aria-label={t.redo} title={t.redo}>
               <Redo2 size={18} />
             </button>
+            <button type="button" className="editor-tool" onClick={copySelection} disabled={!selection} aria-label={t.copySel} title={t.copySel}>
+              <Copy size={18} />
+            </button>
+            <button type="button" className="editor-tool" onClick={pasteClip} disabled={!clip} aria-label={t.pasteSel} title={t.pasteSel}>
+              <ClipboardPaste size={18} />
+            </button>
+            <span className="editor-sep" />
             <button type="button" className="editor-tool" onClick={() => commit(flipHorizontal(sprite.cells))} aria-label={t.flip} title={t.flip}>
               <FlipHorizontal2 size={18} />
             </button>
@@ -766,7 +878,24 @@ const SpriteEditor: React.FC = () => {
           <section className="editor-panel">
             <div className="editor-panel-head">
               <h2>{t.palette}</h2>
-              <span className={`editor-count ${colorCount > MAX_COLORS ? 'over' : ''}`}>{t.colorsOk(colorCount)}</span>
+              <span className={`editor-count ${colorCount > maxColors ? 'over' : ''}`}>
+                {colorCount} {t.colorsOf}{' '}
+                <input
+                  id="color-limit"
+                  className="editor-limit"
+                  type="number"
+                  min={COLOR_LIMIT_MIN}
+                  max={COLOR_LIMIT_MAX}
+                  value={maxColors}
+                  onChange={(e) => {
+                    const n = Number(e.target.value);
+                    if (Number.isFinite(n) && e.target.value !== '') setMaxColors(clampColorLimit(n));
+                  }}
+                  aria-label={t.colorLimitAria}
+                  title={t.colorLimitNote}
+                />{' '}
+                {t.colorsWord}
+              </span>
             </div>
             <div className="editor-swatches">
               {Object.entries(sprite.palette).map(([key, hex]) => (
@@ -816,7 +945,8 @@ const SpriteEditor: React.FC = () => {
                 <button key={hex} type="button" style={{ background: hex }} onClick={() => addColor(hex)} aria-label={hex} title={hex} />
               ))}
             </div>
-            {colorCount > MAX_COLORS && <p className="editor-warning">{t.colorLimit(colorCount)}</p>}
+            {maxColors !== MAX_COLORS && <p className="editor-muted">{t.colorLimitNote}</p>}
+            {colorCount > maxColors && <p className="editor-warning">{t.colorLimit(colorCount, maxColors)}</p>}
           </section>
 
           <section className="editor-panel">
