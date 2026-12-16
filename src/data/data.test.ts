@@ -47,11 +47,11 @@ describe('curriculum', () => {
     expect(orders).toEqual(orders.map((_, i) => i + 1));
   });
 
-  it('has ten worlds in order, each ending with exactly one boss', () => {
+  it('has ten worlds in order, each with six stages ending in exactly one boss', () => {
     expect(WORLDS).toHaveLength(10);
     WORLDS.forEach((w) => {
       const stages = LESSONS.filter((l) => l.world === w);
-      expect(stages.length, `world ${w}`).toBeGreaterThanOrEqual(3);
+      expect(stages.length, `world ${w}`).toBe(6);
       expect(stages.filter((l) => l.stageMode === 'boss'), `world ${w}`).toHaveLength(1);
       expect(stages[stages.length - 1].stageMode, `world ${w}`).toBe('boss');
       expect(WORLD_INFO[w].name.es && WORLD_INFO[w].name.en).toBeTruthy();
@@ -121,6 +121,25 @@ describe('curriculum', () => {
     LESSONS.forEach((l) => expect(getLessonText(l, 'en', true, 'en-us'), l.id).not.toMatch(/\s{2,}|^\s|\s$/));
   });
 
+  it('practices every new key in its own stage', () => {
+    LESSONS.forEach((l) =>
+      (['es-latam', 'en-us'] as const).forEach((layout) => {
+        const text = getLessonText(l, layout === 'en-us' ? 'en' : 'es', true, layout).toLowerCase();
+        getLessonNewKeys(l, layout)
+          .filter((k) => k !== 'Shift' && k !== '´')
+          .forEach((k) => expect(text, `${l.id} ${layout} "${k}"`).toContain(k));
+      })
+    );
+  });
+
+  it('introduces D and K alone before mixing them with F and J', () => {
+    const [first, second, third] = LESSONS.filter((l) => l.world === 1);
+    expect(first.newKeys).toEqual(['f', 'j']);
+    expect(second.newKeys).toEqual(['d', 'k']);
+    expect(new Set(getLessonText(second, 'es', true))).toEqual(new Set(['d', 'k', ' ']));
+    expect(new Set(getLessonText(third, 'es', true))).toEqual(new Set(['f', 'j', 'd', 'k', ' ']));
+  });
+
   it('teaches ñ on Spanish keyboards and ; on an English one', () => {
     const lesson = LESSONS.find((l) => l.id === 'hr-4-an')!;
     expect(getLessonNewKeys(lesson, 'es-latam')).toEqual(['a', 'ñ']);
@@ -173,6 +192,13 @@ describe('animals and habitats', () => {
     expect(isWorldCleared(2, progress)).toBe(false);
     const { cleared: done, total } = getWorldProgressCount(1, progress);
     expect(done).toBe(total);
+  });
+
+  it('keeps a world cleared by its boss when new stages are added to it', () => {
+    const oldSave = { 'hr-1-fj': cleared('hr-1-fj'), 'hr-5-gh': cleared('hr-5-gh') };
+    expect(isWorldCleared(1, oldSave)).toBe(true);
+    expect(isWorldUnlocked(2, oldSave)).toBe(true);
+    expect(getWorldProgressCount(1, oldSave)).toEqual({ cleared: 2, total: 6 });
   });
 
   it('starts with the turtle and unlocks each world animal by clearing the world before it', () => {

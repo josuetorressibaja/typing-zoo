@@ -49,8 +49,22 @@ export function getStageVisualAnimation(
     case 'hr-2-dk':
       return {
         stepCaptions: [
-          lang === 'es' ? 'F y J fijos → activa D y K' : 'Anchor F & J → add D & K',
-          lang === 'es' ? 'Dedos medios firmes en D y K' : 'Strong middle fingers tap D & K',
+          lang === 'es' ? 'Solo D y K: dedos medios' : 'Only D & K: middle fingers',
+          lang === 'es' ? 'Pulsa D y K con firmeza' : 'Tap D & K firmly',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-middle', fromKeyId: 'd', toKeyId: 'd', holdFinger: 'left-index', holdKeyId: 'f', floatingBadge: 'D•' },
+          { finger: 'right-middle', fromKeyId: 'k', toKeyId: 'k', holdFinger: 'right-index', holdKeyId: 'j', floatingBadge: 'K•' },
+        ],
+        warmupKeys: ['d', 'k', 'd', 'k'],
+      };
+
+    case 'hr-fjdk':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'F y J fijos → suma D y K' : 'Anchor F & J → add D & K',
+          lang === 'es' ? 'Alterna índices y dedos medios' : 'Alternate index and middle fingers',
           tryCaption,
         ],
         beats: [
@@ -59,7 +73,7 @@ export function getStageVisualAnimation(
           { finger: 'left-index', fromKeyId: 'f', toKeyId: 'f' },
           { finger: 'right-index', fromKeyId: 'j', toKeyId: 'j' },
         ],
-        warmupKeys: ['d', 'k', 'f', 'j'],
+        warmupKeys: ['f', 'd', 'j', 'k'],
       };
 
     case 'hr-3-sl':
@@ -156,6 +170,34 @@ export function getStageVisualAnimation(
         warmupKeys: ['w', 'o', 's', 'l'],
       };
 
+    case 'tr-ty':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Índices anclados en F y J' : 'Index fingers on F & J',
+          lang === 'es' ? 'En diagonal: F ↗ T y J ↖ Y' : 'Diagonal: F ↗ T & J ↖ Y',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-index', fromKeyId: 'f', toKeyId: 't', floatingBadge: 'F ↗ T' },
+          { finger: 'right-index', fromKeyId: 'j', toKeyId: 'y', floatingBadge: 'J ↖ Y' },
+        ],
+        warmupKeys: ['t', 'y', 'f', 'j'],
+      };
+
+    case 'tr-qp':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Meñiques listos en la base' : 'Pinkies ready on Home Row',
+          lang === 'es' ? `Sube meñiques: A ↑ Q y ${rightPinkyDisplay} ↑ P` : `Lift pinkies: A ↑ Q & ${rightPinkyDisplay} ↑ P`,
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-pinky', fromKeyId: 'a', toKeyId: 'q', floatingBadge: 'A ↑ Q' },
+          { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: 'p', floatingBadge: `${rightPinkyDisplay} ↑ P` },
+        ],
+        warmupKeys: ['q', 'p', 'a', 'p'],
+      };
+
     case 'tr-4-qpty':
       return {
         stepCaptions: [
@@ -178,61 +220,98 @@ export function getStageVisualAnimation(
       return {
         stepCaptions: [
           lang === 'es' ? 'Ancla F y J en el centro' : 'Anchor F & J in the center',
-          lang === 'es' ? 'Baja índices: F↓V/B y J↓N/M' : 'Curl index down: F↓V/B & J↓N/M',
+          lang === 'es' ? 'Baja recto: F ↓ V y J ↓ M' : 'Straight down: F ↓ V & J ↓ M',
           tryCaption,
         ],
         beats: [
           { finger: 'left-index', fromKeyId: 'f', toKeyId: 'v', floatingBadge: 'F ↓ V' },
-          { finger: 'left-index', fromKeyId: 'f', toKeyId: 'b', floatingBadge: 'F ↘ B' },
-          { finger: 'right-index', fromKeyId: 'j', toKeyId: 'n', floatingBadge: 'J ↙ N' },
           { finger: 'right-index', fromKeyId: 'j', toKeyId: 'm', floatingBadge: 'J ↓ M' },
         ],
-        warmupKeys: ['v', 'b', 'n', 'm'],
+        warmupKeys: ['v', 'm', 'f', 'j'],
+      };
+
+    case 'br-bn':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Índices en F y J' : 'Index fingers on F & J',
+          lang === 'es' ? 'En diagonal: F ↘ B y J ↙ N' : 'Diagonal: F ↘ B & J ↙ N',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-index', fromKeyId: 'f', toKeyId: 'b', floatingBadge: 'F ↘ B' },
+          { finger: 'right-index', fromKeyId: 'j', toKeyId: 'n', floatingBadge: 'J ↙ N' },
+        ],
+        warmupKeys: ['b', 'n', 'f', 'j'],
+      };
+
+    case 'br-c-comma':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Dedos medios en D y K' : 'Middle fingers on D & K',
+          lang === 'es' ? 'Baja: D ↓ C y K ↓ ,' : 'Drop: D ↓ C & K ↓ ,',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-middle', fromKeyId: 'd', toKeyId: 'c', floatingBadge: 'D ↓ C' },
+          { finger: 'right-middle', fromKeyId: 'k', toKeyId: ',', floatingBadge: 'K ↓ ,' },
+        ],
+        warmupKeys: ['c', ',', 'd', 'k'],
       };
 
     case 'br-2-cxz':
       return {
         stepCaptions: [
-          lang === 'es' ? '8 dedos listos en la fila guía' : '8 fingers parked on Home Row',
-          lang === 'es' ? 'Baja D↓C, S↓X, A↓Z, K↓, y L↓.' : 'Curl D↓C, S↓X, A↓Z, K↓, & L↓.',
+          lang === 'es' ? 'Anulares en S y L' : 'Ring fingers on S & L',
+          lang === 'es' ? 'Baja: S ↓ X y L ↓ .' : 'Drop: S ↓ X & L ↓ .',
           tryCaption,
         ],
         beats: [
-          { finger: 'left-middle', fromKeyId: 'd', toKeyId: 'c', floatingBadge: 'D ↓ C' },
           { finger: 'left-ring', fromKeyId: 's', toKeyId: 'x', floatingBadge: 'S ↓ X' },
-          { finger: 'left-pinky', fromKeyId: 'a', toKeyId: 'z', floatingBadge: 'A ↓ Z' },
-          { finger: 'right-middle', fromKeyId: 'k', toKeyId: ',', floatingBadge: 'K ↓ ,' },
           { finger: 'right-ring', fromKeyId: 'l', toKeyId: '.', floatingBadge: 'L ↓ .' },
         ],
-        warmupKeys: ['c', 'x', ',', '.'],
+        warmupKeys: ['x', '.', 's', 'l'],
+      };
+
+    case 'br-z':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Meñique izquierdo en la A' : 'Left pinky on A',
+          lang === 'es' ? 'Baja A ↓ Z y vuelve' : 'Drop A ↓ Z and come back',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-pinky', fromKeyId: 'a', toKeyId: 'z', floatingBadge: 'A ↓ Z' },
+          { finger: 'left-pinky', fromKeyId: 'a', toKeyId: 'a', floatingBadge: '↩ A' },
+        ],
+        warmupKeys: ['z', 'a', 'z', 'a'],
       };
 
     case 'cp-1-shift':
       return {
         stepCaptions: [
-          lang === 'es' ? 'Dos teclas Shift = manos cruzadas' : 'Two Shift keys = opposite hands',
-          lang === 'es' ? 'Sostén Shift contrario + pulsa letra' : 'Hold opposite Shift + tap letter',
+          lang === 'es' ? 'Letra a la izquierda = Shift derecho' : 'Left-hand letter = right Shift',
+          lang === 'es' ? 'Sostén Shift derecho + pulsa letra' : 'Hold right Shift + tap the letter',
           tryCaption,
         ],
         beats: [
-          {
-            finger: 'left-pinky',
-            fromKeyId: 'a',
-            toKeyId: 'a',
-            holdFinger: 'right-pinky',
-            holdKeyId: 'shift-right',
-            floatingBadge: 'Shift Der + A',
-          },
-          {
-            finger: 'right-index',
-            fromKeyId: 'j',
-            toKeyId: 'm',
-            holdFinger: 'left-pinky',
-            holdKeyId: 'shift-left',
-            floatingBadge: 'Shift Izq + M',
-          },
+          { finger: 'left-pinky', fromKeyId: 'a', toKeyId: 'a', holdFinger: 'right-pinky', holdKeyId: 'shift-right', floatingBadge: lang === 'es' ? 'Shift Der + A' : 'R Shift + A' },
+          { finger: 'left-ring', fromKeyId: 's', toKeyId: 's', holdFinger: 'right-pinky', holdKeyId: 'shift-right', floatingBadge: lang === 'es' ? 'Shift Der + S' : 'R Shift + S' },
         ],
-        warmupKeys: ['A', 'M', 'S', 'L'],
+        warmupKeys: ['A', 'S', 'D', 'F'],
+      };
+
+    case 'cp-shift-left':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Letra a la derecha = Shift izquierdo' : 'Right-hand letter = left Shift',
+          lang === 'es' ? 'Sostén Shift izquierdo + pulsa letra' : 'Hold left Shift + tap the letter',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'right-index', fromKeyId: 'j', toKeyId: 'j', holdFinger: 'left-pinky', holdKeyId: 'shift-left', floatingBadge: lang === 'es' ? 'Shift Izq + J' : 'L Shift + J' },
+          { finger: 'right-ring', fromKeyId: 'l', toKeyId: 'l', holdFinger: 'left-pinky', holdKeyId: 'shift-left', floatingBadge: lang === 'es' ? 'Shift Izq + L' : 'L Shift + L' },
+        ],
+        warmupKeys: ['J', 'K', 'L', 'M'],
       };
 
     case 'ac-1-tildes':
@@ -265,20 +344,90 @@ export function getStageVisualAnimation(
             warmupKeys: [';', "'", '-', 'a'],
           };
 
+    case 'ac-tildes-2':
+      return isSpanishKb
+        ? {
+            stepCaptions: [
+              lang === 'es' ? 'Tilde (´): toque rápido sin sostener' : 'Dead-key (´): tap & release first',
+              lang === 'es' ? '① Toca ´ → ② Toca i, o o u' : '① Tap ´ → ② Tap i, o or u',
+              tryCaption,
+            ],
+            beats: [
+              { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: 'dead-acute', floatingBadge: '① ´' },
+              { finger: 'right-middle', fromKeyId: 'k', toKeyId: 'i', floatingBadge: '② → í' },
+              { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: 'dead-acute', floatingBadge: '① ´' },
+              { finger: 'right-ring', fromKeyId: 'l', toKeyId: 'o', floatingBadge: '② → ó' },
+            ],
+            warmupKeys: ['í', 'ó', 'ú', 'a'],
+          }
+        : {
+            stepCaptions: [
+              lang === 'es' ? 'Meñique derecho en ;' : 'Right pinky anchored on ;',
+              lang === 'es' ? 'Punto y coma sin mirar' : 'Semicolons without looking',
+              tryCaption,
+            ],
+            beats: [{ finger: 'right-pinky', fromKeyId: ';', toKeyId: ';', floatingBadge: ';' }],
+            warmupKeys: [';', 'a', ';', 'l'],
+          };
+
+    case 'ac-hyphen':
+      return {
+        stepCaptions: [
+          lang === 'es' ? `Meñique derecho en ${rightPinkyDisplay}` : `Right pinky on ${rightPinkyDisplay}`,
+          lang === 'es' ? 'Alcanza el guion y vuelve' : 'Reach the hyphen and come back',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: '-', floatingBadge: `${rightPinkyDisplay} → -` },
+          { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: rightPinkyId, floatingBadge: `↩ ${rightPinkyDisplay}` },
+        ],
+        warmupKeys: ['-', 'a', '-', 'e'],
+      };
+
     case 'num-1-row':
       return {
         stepCaptions: [
-          lang === 'es' ? 'Mantén F y J como referencia' : 'Keep F & J tactile tethers',
-          lang === 'es' ? 'Sube dos filas hacia 1 – 0' : 'Reach up two rows for 1 – 0',
+          lang === 'es' ? 'Mantén F y J como referencia' : 'Keep F & J as your anchors',
+          lang === 'es' ? 'Índices arriba: 4 5 y 6 7' : 'Index fingers up: 4 5 & 6 7',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-index', fromKeyId: 'f', toKeyId: '4', floatingBadge: 'F ↑↑ 4' },
+          { finger: 'left-index', fromKeyId: 'f', toKeyId: '5', floatingBadge: 'F ↗ 5' },
+          { finger: 'right-index', fromKeyId: 'j', toKeyId: '6', floatingBadge: 'J ↖ 6' },
+          { finger: 'right-index', fromKeyId: 'j', toKeyId: '7', floatingBadge: 'J ↑↑ 7' },
+        ],
+        warmupKeys: ['4', '5', '6', '7'],
+      };
+
+    case 'num-38':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Dedos medios y anulares listos' : 'Middle and ring fingers ready',
+          lang === 'es' ? 'D ↑ 3, K ↑ 8, S ↑ 2, L ↑ 9' : 'D ↑ 3, K ↑ 8, S ↑ 2, L ↑ 9',
+          tryCaption,
+        ],
+        beats: [
+          { finger: 'left-middle', fromKeyId: 'd', toKeyId: '3', floatingBadge: 'D ↑↑ 3' },
+          { finger: 'right-middle', fromKeyId: 'k', toKeyId: '8', floatingBadge: 'K ↑↑ 8' },
+          { finger: 'left-ring', fromKeyId: 's', toKeyId: '2', floatingBadge: 'S ↑↑ 2' },
+          { finger: 'right-ring', fromKeyId: 'l', toKeyId: '9', floatingBadge: 'L ↑↑ 9' },
+        ],
+        warmupKeys: ['3', '8', '2', '9'],
+      };
+
+    case 'num-10':
+      return {
+        stepCaptions: [
+          lang === 'es' ? 'Meñiques listos en la base' : 'Pinkies ready on Home Row',
+          lang === 'es' ? `A ↑ 1 y ${rightPinkyDisplay} ↑ 0` : `A ↑ 1 & ${rightPinkyDisplay} ↑ 0`,
           tryCaption,
         ],
         beats: [
           { finger: 'left-pinky', fromKeyId: 'a', toKeyId: '1', floatingBadge: 'A ↑↑ 1' },
-          { finger: 'left-index', fromKeyId: 'f', toKeyId: '4', floatingBadge: 'F ↑↑ 4' },
-          { finger: 'right-index', fromKeyId: 'j', toKeyId: '7', floatingBadge: 'J ↑↑ 7' },
           { finger: 'right-pinky', fromKeyId: rightPinkyId, toKeyId: '0', floatingBadge: `${rightPinkyDisplay} ↑↑ 0` },
         ],
-        warmupKeys: ['1', '4', '7', '0'],
+        warmupKeys: ['1', '0', '1', '0'],
       };
 
     default:

@@ -85,6 +85,10 @@ export interface Lesson {
   xpReward: number;
   exercises: Record<Language, string[]>;
   accentsOptional?: boolean;
+  /** New keys that depend on the keyboard: Spanish layouts vs. the English one */
+  layoutNewKeys?: { es: string[]; en: string[] };
+  /** Pick the exercise language by keyboard (Spanish text on Spanish layouts) instead of by course */
+  textByLayout?: boolean;
 }
 
 export interface KeyMetric {
