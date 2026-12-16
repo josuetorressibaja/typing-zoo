@@ -260,6 +260,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
             <div>
               <strong>{t.settings_sandbox}</strong>
               <p className="stat-sub-note">{t.settings_sandbox_note}</p>
+              <p className="stat-sub-note sandbox-warning">{t.settings_sandbox_warning}</p>
             </div>
             <input
               type="checkbox"

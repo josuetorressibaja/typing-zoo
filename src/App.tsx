@@ -86,6 +86,9 @@ export const App: React.FC = () => {
   const [tutorialLesson, setTutorialLesson] = useState<Lesson | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [unlockAllSandbox, setUnlockAllSandbox] = useState(false);
+  // Free exploration is only a preview: while it is on, finished stages are not saved
+  const sandboxRef = useRef(false);
+  sandboxRef.current = unlockAllSandbox;
   const [toastBanner, setToastBanner] = useState<{
     animal: AnimalId;
     label: string;
@@ -293,6 +296,7 @@ export const App: React.FC = () => {
       sessionKeyMetrics: Record<string, KeyMetric>,
       coinsEarned: number
     ) => {
+      if (sandboxRef.current) return;
       setProfile((prev) => {
         const today = getTodayIso();
         let nextStreak = prev.streakDays;

@@ -169,6 +169,7 @@ export interface TranslationDictionary {
   settings_auto_tutorial_note: string;
   settings_sandbox: string;
   settings_sandbox_note: string;
+  settings_sandbox_warning: string;
   settings_reset_btn: string;
   settings_reset_confirm: string;
   account_title: string;
@@ -351,6 +352,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_auto_tutorial_note: 'Opens the finger-placement & ergonomic guide the first time you enter a stage.',
     settings_sandbox: 'Sandbox Mode (Unlock all habitats & animals)',
     settings_sandbox_note: 'Preview every natural habitat and play with any Zoo animal immediately.',
+    settings_sandbox_warning: 'While it is on, nothing you play is saved: no stages, stars, XP, coins or stats.',
     settings_reset_btn: 'Reset all saved progress',
     settings_reset_confirm: 'Are you sure?',
     account_title: 'Account',
@@ -531,6 +533,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_auto_tutorial_note: 'Abre la guía de postura y colocación de dedos la primera vez que entras a un nivel.',
     settings_sandbox: 'Modo Exploración Libre (Desbloquear hábitats y animales)',
     settings_sandbox_note: 'Prueba cualquier bioma y elige cualquier animal del Zoo de inmediato.',
+    settings_sandbox_warning: 'Mientras esté activo, no se guarda nada de lo que juegues: ni niveles, ni estrellas, XP, monedas o estadísticas.',
     settings_reset_btn: 'Borrar progreso guardado',
     settings_reset_confirm: '¿Seguro?',
     account_title: 'Cuenta',

@@ -2062,6 +2062,11 @@ select {
   color: var(--text-muted);
 }
 
+.stat-sub-note.sandbox-warning {
+  color: var(--zoo-orange-text);
+  font-weight: 700;
+}
+
 .stats-two-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
