@@ -71,27 +71,24 @@ export function defaultScale(rows: string[]): number {
   return Math.max(4, Math.floor(256 / side));
 }
 
-export function spriteToPng(palette: Record<string, string>, rows: string[], scale = defaultScale(rows)): Uint8Array {
-  const w = Math.max(...rows.map((r) => r.length));
-  const h = rows.length;
-  const W = w * scale;
-  const H = h * scale;
+type Rgba = [number, number, number, number];
 
-  const rgba = (key: string): [number, number, number, number] => {
-    const hex = palette[key];
-    if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return [0, 0, 0, 0];
-    const n = parseInt(hex.slice(1), 16);
-    return [n >> 16, (n >> 8) & 0xff, n & 0xff, 255];
-  };
+function hexToRgba(hex: string | undefined): Rgba {
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return [0, 0, 0, 0];
+  const n = parseInt(hex.slice(1), 16);
+  return [n >> 16, (n >> 8) & 0xff, n & 0xff, 255];
+}
 
+/** Compresses image data into a zlib stream; node:zlib's deflateSync fits, and the default stores it as is */
+export type Deflate = (data: Uint8Array) => Uint8Array;
+
+/** Encodes an RGBA image, asking `pixel` for the color of every point */
+export function encodePng(W: number, H: number, pixel: (x: number, y: number) => Rgba, deflate: Deflate = zlibStored): Uint8Array {
   // Each scanline starts with filter type 0 (none)
   const raw = new Uint8Array(H * (1 + W * 4));
   for (let y = 0; y < H; y++) {
     const line = y * (1 + W * 4);
-    const row = rows[Math.floor(y / scale)];
-    for (let x = 0; x < W; x++) {
-      raw.set(rgba(row[Math.floor(x / scale)] ?? '.'), line + 1 + x * 4);
-    }
+    for (let x = 0; x < W; x++) raw.set(pixel(x, y), line + 1 + x * 4);
   }
 
   const header = new Uint8Array(13);
@@ -104,7 +101,7 @@ export function spriteToPng(palette: Record<string, string>, rows: string[], sca
   const parts = [
     new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', header),
-    chunk('IDAT', zlibStored(raw)),
+    chunk('IDAT', deflate(raw)),
     chunk('IEND', new Uint8Array(0)),
   ];
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -112,6 +109,84 @@ export function spriteToPng(palette: Record<string, string>, rows: string[], sca
   parts.forEach((p) => {
     out.set(p, o);
     o += p.length;
+  });
+  return out;
+}
+
+export function spriteToPng(
+  palette: Record<string, string>,
+  rows: string[],
+  scale = defaultScale(rows),
+  deflate?: Deflate
+): Uint8Array {
+  const w = Math.max(...rows.map((r) => r.length));
+  return encodePng(
+    w * scale,
+    rows.length * scale,
+    (x, y) => hexToRgba(palette[rows[Math.floor(y / scale)][Math.floor(x / scale)] ?? '.']),
+    deflate
+  );
+}
+
+/**
+ * A sprite centered on a solid background, as used for the app icons and the link preview.
+ * `scale` is the size of one sprite pixel; the sprite is centered in a width×height canvas.
+ */
+export function spriteOnBackground(
+  palette: Record<string, string>,
+  rows: string[],
+  width: number,
+  height: number,
+  scale: number,
+  background: string,
+  deflate?: Deflate
+): Uint8Array {
+  const w = Math.max(...rows.map((r) => r.length));
+  const ox = Math.floor((width - w * scale) / 2);
+  const oy = Math.floor((height - rows.length * scale) / 2);
+  const bg = hexToRgba(background);
+  return encodePng(width, height, (x, y) => {
+    const sx = Math.floor((x - ox) / scale);
+    const sy = Math.floor((y - oy) / scale);
+    if (x < ox || y < oy || sy >= rows.length || sx >= w) return bg;
+    const c = hexToRgba(palette[rows[sy][sx] ?? '.']);
+    return c[3] ? c : bg;
+  }, deflate);
+}
+
+/** The sprite as an SVG with one path per color, crisp at any size */
+export function spriteToSvg(palette: Record<string, string>, rows: string[]): string {
+  const w = Math.max(...rows.map((r) => r.length));
+  const paths = Object.entries(palette)
+    .map(([key, hex]) => {
+      const d = rows
+        .flatMap((row, y) => [...row].map((c, x) => (c === key ? `M${x},${y}h1v1h-1z` : '')))
+        .join('');
+      return d ? `  <path fill="${hex}" d="${d}"/>` : '';
+    })
+    .filter(Boolean);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${rows.length}" shape-rendering="crispEdges">\n${paths.join('\n')}\n</svg>\n`;
+}
+
+/** An .ico that holds PNG images (supported by every current browser) */
+export function pngsToIco(images: { size: number; png: Uint8Array }[]): Uint8Array {
+  const headerSize = 6 + images.length * 16;
+  const total = headerSize + images.reduce((n, i) => n + i.png.length, 0);
+  const out = new Uint8Array(total);
+  const v = new DataView(out.buffer);
+  v.setUint16(2, 1, true); // type: icon
+  v.setUint16(4, images.length, true);
+  let offset = headerSize;
+  images.forEach((img, i) => {
+    const e = 6 + i * 16;
+    out[e] = img.size >= 256 ? 0 : img.size;
+    out[e + 1] = img.size >= 256 ? 0 : img.size;
+    v.setUint16(e + 4, 1, true); // color planes
+    v.setUint16(e + 6, 32, true); // bits per pixel
+    v.setUint32(e + 8, img.png.length, true);
+    v.setUint32(e + 12, offset, true);
+    out.set(img.png, offset);
+    offset += img.png.length;
   });
   return out;
 }

@@ -1,6 +1,7 @@
 /// <reference types="vitest/config" />
 import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { deflateSync } from 'node:zlib';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { SPRITE_SOURCES, isValidSpritePayload, writeSpriteToSource } from './src/utils/spriteSource';
@@ -14,6 +15,8 @@ import { spriteToPng, versionPaths } from './src/utils/spritePng';
  * dated <id>.<date>.png; saving the same drawing again adds nothing.
  * It only exists while `npm run dev` runs, never in the production build.
  */
+const deflate = (data: Uint8Array) => deflateSync(data, { level: 9 });
+
 function spriteSavePlugin(): Plugin {
   return {
     name: 'typing-zoo-sprite-save',
@@ -50,10 +53,10 @@ function spriteSavePlugin(): Plugin {
               Array.isArray(original.rows) &&
               original.rows.every((r) => typeof r === 'string')
             ) {
-              await writeFile(resolve(root, paths.original), spriteToPng(original.palette as Record<string, string>, original.rows as string[]));
+              await writeFile(resolve(root, paths.original), spriteToPng(original.palette as Record<string, string>, original.rows as string[], undefined, deflate));
             }
             // Only keep a new version when it differs from the newest picture already there
-            const png = spriteToPng(payload.palette, payload.rows);
+            const png = spriteToPng(payload.palette, payload.rows, undefined, deflate);
             const folder = dirname(resolve(root, paths.version));
             const versions = (await readdir(folder)).filter((f) => f.startsWith(`${payload.id}.`) && f !== `${payload.id}.png`).sort();
             const newest = versions.length ? versions[versions.length - 1] : `${payload.id}.png`;

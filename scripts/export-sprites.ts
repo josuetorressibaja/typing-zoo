@@ -3,6 +3,7 @@
 //   npm run sprites:export [-- --force]
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { deflateSync } from 'node:zlib';
 import { PIXEL_GRIDS } from '../src/components/AnimalSprite';
 import { ICONS, SCENERY, type PixelGrid } from '../src/components/PixelArt';
 import { spriteToPng, versionPaths } from '../src/utils/spritePng';
@@ -24,7 +25,7 @@ for (const [group, sprites] of Object.entries(groups)) {
       continue;
     }
     mkdirSync(dirname(original), { recursive: true });
-    writeFileSync(original, spriteToPng(grid.palette, grid.rows));
+    writeFileSync(original, spriteToPng(grid.palette, grid.rows, undefined, (d) => deflateSync(d, { level: 9 })));
     written++;
   }
 }
