@@ -149,7 +149,6 @@ export interface TranslationDictionary {
   settings_title: string;
   profile_title: string;
   settings_close_aria: string;
-  settings_player_name: string;
   settings_ui_idiom: string;
   settings_ui_idiom_note: string;
   settings_kb_layout: string;
@@ -332,7 +331,6 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_title: 'Settings',
     profile_title: 'Profile & Account',
     settings_close_aria: 'Close settings',
-    settings_player_name: 'Player Name',
     settings_ui_idiom: 'Page Idiom (UI & Tutorials Language)',
     settings_ui_idiom_note: 'Changes interface and tutorial explanations without altering your keyboard layout.',
     settings_kb_layout: 'Physical Keyboard Distribution',
@@ -513,7 +511,6 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_title: 'Ajustes',
     profile_title: 'Perfil y Cuenta',
     settings_close_aria: 'Cerrar configuración',
-    settings_player_name: 'Nombre del Jugador',
     settings_ui_idiom: 'Idioma de la Página (Interfaz y Tutoriales)',
     settings_ui_idiom_note: 'Cambia los menús y explicaciones sin alterar la distribución de tu teclado.',
     settings_kb_layout: 'Distribución de tu Teclado Físico',

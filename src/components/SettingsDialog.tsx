@@ -10,7 +10,7 @@ export type SettingsSection = 'profile' | 'settings';
 
 interface SettingsDialogProps {
   open: boolean;
-  /** Profile: account, name, keyboard and progress. Settings: languages, sound, theme and play options */
+  /** Profile: account, keyboard and progress. Settings: languages, sound, theme and play options */
   section: SettingsSection;
   profile: UserProfileState;
   unlockAll: boolean;
@@ -39,15 +39,10 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
   onSignOut,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [nameDraft, setNameDraft] = useState(profile.username);
   const [confirmReset, setConfirmReset] = useState(false);
 
   const lang = profile.settings.uiLanguage;
   const t = useTranslations(lang);
-
-  useEffect(() => {
-    setNameDraft(profile.username);
-  }, [profile.username]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -95,13 +90,6 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
     };
   }, [onClose]);
 
-  const commitUsername = () => {
-    const trimmed = nameDraft.trim();
-    if (trimmed) {
-      onUpdateProfile({ username: trimmed });
-    }
-  };
-
   return (
     <dialog
       ref={dialogRef}
@@ -127,30 +115,6 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
           {section === 'profile' ? (
             <>
           <AccountPanel lang={lang} account={account} onSignIn={onSignIn} onSignOut={onSignOut} />
-
-          {/* Player Name */}
-          <div className="setting-group">
-            <label htmlFor="player-name-input">{t.settings_player_name}</label>
-            <div className="inline-input-row">
-              <input
-                id="player-name-input"
-                type="text"
-                value={nameDraft}
-                maxLength={24}
-                onChange={(e) => setNameDraft(e.target.value)}
-                onBlur={commitUsername}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    event.preventDefault();
-                    if (event.nativeEvent.isComposing || event.keyCode === 229) {
-                      return;
-                    }
-                    commitUsername();
-                  }
-                }}
-              />
-            </div>
-          </div>
 
           {/* 2. Independent Physical Keyboard Distribution */}
           <div className="setting-group">
