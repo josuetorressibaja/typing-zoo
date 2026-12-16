@@ -120,6 +120,75 @@ export function flipHorizontal(cells: string[][]): string[][] {
   return cells.map((row) => row.slice().reverse());
 }
 
+/** A rectangle of cells, both corners included */
+export interface CellRect {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/** The rectangle between two corners, whichever way it was dragged, kept inside the canvas */
+export function rectBetween(cells: string[][], a: [number, number], b: [number, number]): CellRect {
+  const maxX = cells[0].length - 1;
+  const maxY = cells.length - 1;
+  const clamp = (n: number, max: number) => Math.min(max, Math.max(0, n));
+  return {
+    x0: clamp(Math.min(a[0], b[0]), maxX),
+    y0: clamp(Math.min(a[1], b[1]), maxY),
+    x1: clamp(Math.max(a[0], b[0]), maxX),
+    y1: clamp(Math.max(a[1], b[1]), maxY),
+  };
+}
+
+/** What Ctrl+C keeps: the copied cells and the colors they point at, so they paste into any sprite */
+export interface PixelClip {
+  cells: string[][];
+  palette: Record<string, string>;
+}
+
+export function copyRegion(sprite: EditableSprite, rect: CellRect): PixelClip {
+  const cells = sprite.cells.slice(rect.y0, rect.y1 + 1).map((row) => row.slice(rect.x0, rect.x1 + 1));
+  const used = usedKeys(cells);
+  const palette = Object.fromEntries(Object.entries(sprite.palette).filter(([k]) => used.has(k)));
+  return { cells, palette };
+}
+
+/**
+ * Pastes a copied block with its top-left corner at (x, y), row by row from left to right,
+ * exactly as it was selected (transparent cells included). Whatever falls outside the canvas
+ * is cut off. Colors the sprite does not have yet are added to its palette.
+ */
+export function pasteRegion(
+  sprite: EditableSprite,
+  clip: PixelClip,
+  x: number,
+  y: number
+): { sprite: EditableSprite; rect: CellRect } | null {
+  const palette = { ...sprite.palette };
+  const keyMap: Record<string, string> = { [EMPTY]: EMPTY };
+  for (const [key, hex] of Object.entries(clip.palette)) {
+    const same = Object.entries(palette).find(([, v]) => v.toLowerCase() === hex.toLowerCase())?.[0];
+    if (same) {
+      keyMap[key] = same;
+      continue;
+    }
+    const free = !(key in palette) ? key : nextFreeKey(palette);
+    if (!free) return null;
+    palette[free] = hex.toLowerCase();
+    keyMap[key] = free;
+  }
+
+  const cells = sprite.cells.map((row) => row.slice());
+  clip.cells.forEach((row, dy) =>
+    row.forEach((key, dx) => {
+      if (inside(cells, x + dx, y + dy)) cells[y + dy][x + dx] = keyMap[key] ?? EMPTY;
+    })
+  );
+  const rect = rectBetween(cells, [x, y], [x + clip.cells[0].length - 1, y + clip.cells.length - 1]);
+  return { sprite: { ...sprite, palette, cells }, rect };
+}
+
 /** Turns any name into a safe object key for the source code, e.g. "Mi Búho 2" -> "miBuho2" */
 export function toIdentifier(name: string): string {
   const words = name

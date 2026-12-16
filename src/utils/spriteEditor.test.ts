@@ -5,6 +5,9 @@ import {
   EMPTY,
   MAX_COLORS,
   blankSprite,
+  copyRegion,
+  pasteRegion,
+  rectBetween,
   floodFill,
   flipHorizontal,
   fromPixelGrid,
@@ -85,6 +88,51 @@ describe('sprite editor helpers', () => {
     expect(parseSourceCode('hola')).toBeNull();
     const parsed = parseSourceCode("x: { palette: { K: OUTLINE }, rows: ['KZ'] }");
     expect(parsed!.cells[0].join('')).toBe('K.');
+  });
+});
+
+describe('copy and paste', () => {
+  const sprite = {
+    name: 'test',
+    palette: { K: '#2b2b2b', W: '#fbfbf7' },
+    cells: grid(['KW....', 'WK....', '......', '......']),
+  };
+
+  it('builds the same rectangle whichever way it is dragged, inside the canvas', () => {
+    expect(rectBetween(sprite.cells, [1, 1], [0, 0])).toEqual({ x0: 0, y0: 0, x1: 1, y1: 1 });
+    expect(rectBetween(sprite.cells, [4, 2], [9, 9])).toEqual({ x0: 4, y0: 2, x1: 5, y1: 3 });
+  });
+
+  it('pastes the block from its top-left corner, reading left to right and top to bottom', () => {
+    const clip = copyRegion(sprite, { x0: 0, y0: 0, x1: 1, y1: 1 });
+    expect(clip.cells).toEqual(grid(['KW', 'WK']));
+    const out = pasteRegion(sprite, clip, 3, 2)!;
+    expect(out.sprite.cells.map((r) => r.join(''))).toEqual(['KW....', 'WK....', '...KW.', '...WK.']);
+    expect(out.rect).toEqual({ x0: 3, y0: 2, x1: 4, y1: 3 });
+    expect(sprite.cells[2].join('')).toBe('......');
+  });
+
+  it('cuts off what falls outside the canvas', () => {
+    const clip = copyRegion(sprite, { x0: 0, y0: 0, x1: 1, y1: 1 });
+    const out = pasteRegion(sprite, clip, 5, 3)!;
+    expect(out.sprite.cells[3].join('')).toBe('.....K');
+    expect(out.rect).toEqual({ x0: 5, y0: 3, x1: 5, y1: 3 });
+  });
+
+  it('keeps the transparent cells of the selection', () => {
+    const clip = copyRegion(sprite, { x0: 1, y0: 0, x1: 2, y1: 0 });
+    const out = pasteRegion(sprite, clip, 0, 1)!;
+    expect(out.sprite.cells[1].join('')).toBe('W.....');
+  });
+
+  it('brings the copied colors into another sprite', () => {
+    const clip = copyRegion(sprite, { x0: 0, y0: 0, x1: 1, y1: 0 });
+    const other = { name: 'o', palette: { K: '#ff0000', W: '#fbfbf7' }, cells: grid(['....']) };
+    const out = pasteRegion(other, clip, 0, 0)!;
+    const outline = Object.entries(out.sprite.palette).find(([, v]) => v === '#2b2b2b')![0];
+    expect(outline).not.toBe('K');
+    expect(out.sprite.cells[0].join('')).toBe(`${outline}W..`);
+    expect(out.sprite.palette.K).toBe('#ff0000');
   });
 });
 
