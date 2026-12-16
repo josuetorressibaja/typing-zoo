@@ -132,7 +132,7 @@ const STRINGS = {
     copy: 'Copiar código',
     saveGame: 'Guardar en el juego',
     saveGameHint: 'Sobrescribe el sprite original en el código. Solo funciona con npm run dev.',
-    savedGame: (file: string) => `Guardado en ${file}. El juego ya lo usa.`,
+    savedGame: (file: string) => `Guardado en ${file}. El juego ya lo usa, y la versión quedó en sprites/.`,
     saveGameFailed: (why: string) => `No se pudo guardar en el juego: ${why}`,
     animalRule: `Los animales deben medir 16×16 y usar ${MAX_COLORS} colores como máximo.`,
     copied: '¡Copiado!',
@@ -193,7 +193,7 @@ const STRINGS = {
     copy: 'Copy code',
     saveGame: 'Save to the game',
     saveGameHint: 'Overwrites the original sprite in the code. Only works with npm run dev.',
-    savedGame: (file: string) => `Saved to ${file}. The game uses it now.`,
+    savedGame: (file: string) => `Saved to ${file}. The game uses it now, and the version is kept in sprites/.`,
     saveGameFailed: (why: string) => `Could not save to the game: ${why}`,
     animalRule: `Animals must be 16×16 and use at most ${MAX_COLORS} colors.`,
     copied: 'Copied!',
@@ -259,6 +259,13 @@ function writeStore(store: Store) {
   } catch {
     // Private mode or full storage: the editor keeps working, it just will not remember
   }
+}
+
+/** The sprite as the game has it now, kept as the original picture before the first save */
+function gameGrid(group: string, id: string): PixelGrid | undefined {
+  const source: Record<string, PixelGrid> =
+    group === 'animals' ? PIXEL_GRIDS : group === 'scenery' ? (SCENERY as Record<string, PixelGrid>) : (ICONS as Record<string, PixelGrid>);
+  return source[id];
 }
 
 const Thumb: React.FC<{ grid: PixelGrid; size?: number }> = ({ grid, size = 34 }) => {
@@ -609,7 +616,7 @@ const SpriteEditor: React.FC = () => {
       const res = await fetch('/__sprites/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ group: origin.group, id: origin.id, ...grid }),
+        body: JSON.stringify({ group: origin.group, id: origin.id, ...grid, original: gameGrid(origin.group, origin.id) }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? res.statusText);

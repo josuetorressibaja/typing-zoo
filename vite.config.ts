@@ -1,13 +1,16 @@
 /// <reference types="vitest/config" />
-import { readFile, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { SPRITE_SOURCES, isValidSpritePayload, writeSpriteToSource } from './src/utils/spriteSource';
+import { spriteToPng, versionPaths } from './src/utils/spritePng';
 
 /**
  * Dev-only endpoint behind the sprite editor's "Save to the game" button. It rewrites the
  * sprite inside its .tsx file, and Vite's hot reload shows the change in the game at once.
+ * It also keeps pictures in sprites/<group>/: <id>.png is the original (written once, from the
+ * version the game had before its first save) and every save adds a dated <id>.<date>.png.
  * It only exists while `npm run dev` runs, never in the production build.
  */
 function spriteSavePlugin(): Plugin {
@@ -33,7 +36,23 @@ function spriteSavePlugin(): Plugin {
             const path = resolve(server.config.root, file);
             const source = await readFile(path, 'utf8');
             await writeFile(path, writeSpriteToSource(source, exportName, payload.id, payload.palette, payload.rows));
-            reply(200, { file });
+
+            const paths = versionPaths(payload.group, payload.id, new Date());
+            const root = server.config.root;
+            const exists = (p: string) => access(resolve(root, p)).then(() => true, () => false);
+            await mkdir(dirname(resolve(root, paths.version)), { recursive: true });
+            const original = (payload as { original?: { palette?: unknown; rows?: unknown } }).original;
+            if (
+              !(await exists(paths.original)) &&
+              original &&
+              typeof original.palette === 'object' &&
+              Array.isArray(original.rows) &&
+              original.rows.every((r) => typeof r === 'string')
+            ) {
+              await writeFile(resolve(root, paths.original), spriteToPng(original.palette as Record<string, string>, original.rows as string[]));
+            }
+            await writeFile(resolve(root, paths.version), spriteToPng(payload.palette, payload.rows));
+            reply(200, { file, version: paths.version });
           } catch (err) {
             reply(500, { error: err instanceof Error ? err.message : String(err) });
           }
