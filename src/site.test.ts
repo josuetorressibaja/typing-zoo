@@ -21,11 +21,11 @@ describe('index.html', () => {
     ['og:title', 'og:description', 'og:url', 'og:type', 'og:image'].forEach((p) =>
       expect(html, p).toMatch(new RegExp(`<meta property="${p}" content="[^"]+"`))
     );
-    expect(html).toContain(`<meta property="og:image" content="${SITE}og-image.png" />`);
+    expect(html).toContain(`<meta property="og:image" content="${SITE}og-image.png?v=lion" />`);
   });
 
   it('links every icon and the manifest, and each one exists in public/', () => {
-    const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="\/([^"]+)"/g)].map((m) => m[1]);
+    const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="\/([^"?]+)(?:\?v=\w+)?"/g)].map((m) => m[1]);
     expect(links.sort()).toEqual(['apple-touch-icon.png', 'favicon.ico', 'favicon.svg', 'site.webmanifest']);
     links.forEach((f) => expect(existsSync(join(ROOT, 'public', f)), f).toBe(true));
   });
