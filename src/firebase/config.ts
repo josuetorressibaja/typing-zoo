@@ -26,7 +26,11 @@ export interface FirebaseWebConfig {
 
 export const FIREBASE_CONFIG: FirebaseWebConfig | null = {
   apiKey: 'AIzaSyBTOtsL0fhHfkpwHQnA3aTFMXRlH7YFrCU',
-  authDomain: 'typing-zoo-e6e40.firebaseapp.com',
+  // The site's own domain (served by Firebase Hosting, which also serves
+  // /__/auth/handler) so Google's sign-in screen names it instead of
+  // typing-zoo-e6e40.firebaseapp.com. Its handler URL is an authorized
+  // redirect URI of the project's OAuth web client.
+  authDomain: 'typing.josuetorressibaja.com',
   projectId: 'typing-zoo-e6e40',
   storageBucket: 'typing-zoo-e6e40.firebasestorage.app',
   messagingSenderId: '953117729319',
