@@ -147,6 +147,7 @@ export interface TranslationDictionary {
 
   // Settings Modal
   settings_title: string;
+  profile_title: string;
   settings_close_aria: string;
   settings_player_name: string;
   settings_ui_idiom: string;
@@ -211,7 +212,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     kb_layout_name_spain: 'Spanish (Spain — Ñ, ´ next to Ñ)',
     kb_layout_name_us: 'English (US QWERTY — ; next to L)',
     accents_toggle_title: 'Toggle written accents in optional exercises',
-    aria_open_settings: 'Open profile and keyboard settings',
+    aria_open_settings: 'Settings: language, sound and theme',
 
     zoo_selector_title: 'Zoo Companions',
     zoo_selector_subtitle: 'Pass all levels in a habitat world to unlock the next biome & animal!',
@@ -328,7 +329,8 @@ export const I18N: Record<Language, TranslationDictionary> = {
     stats_fail_timeout: 'Timeout',
     stats_fail_accuracy: 'Accuracy',
 
-    settings_title: 'Profile, Language & Keyboard',
+    settings_title: 'Settings',
+    profile_title: 'Profile & Account',
     settings_close_aria: 'Close settings',
     settings_player_name: 'Player Name',
     settings_ui_idiom: 'Page Idiom (UI & Tutorials Language)',
@@ -365,7 +367,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_signed_out: 'Signed out. This device is back in guest mode.',
     account_sync_error: 'Your account could not be synced. Your progress is still on this device.',
     account_sign_in_error: 'Could not sign in.',
-    account_open_aria: 'Account',
+    account_open_aria: 'Profile and account',
     settings_reset_yes: 'Yes, reset everything',
     settings_reset_cancel: 'Cancel',
 
@@ -391,7 +393,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     kb_layout_name_spain: 'Español (España — Ñ, ´ junto a Ñ)',
     kb_layout_name_us: 'Inglés (US QWERTY — ; junto a L)',
     accents_toggle_title: 'Alternar tildes en los ejercicios opcionales',
-    aria_open_settings: 'Abrir perfil y configuración de teclado',
+    aria_open_settings: 'Ajustes: idioma, sonido y tema',
 
     zoo_selector_title: 'Compañeros del Zoo',
     zoo_selector_subtitle: '¡Supera todos los niveles de un mundo para desbloquear el siguiente bioma y su animal!',
@@ -508,7 +510,8 @@ export const I18N: Record<Language, TranslationDictionary> = {
     stats_fail_timeout: 'Tiempo',
     stats_fail_accuracy: 'Precisión',
 
-    settings_title: 'Perfil, Idioma y Teclado',
+    settings_title: 'Ajustes',
+    profile_title: 'Perfil y Cuenta',
     settings_close_aria: 'Cerrar configuración',
     settings_player_name: 'Nombre del Jugador',
     settings_ui_idiom: 'Idioma de la Página (Interfaz y Tutoriales)',
@@ -545,7 +548,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_signed_out: 'Sesión cerrada. Este dispositivo vuelve a modo invitado.',
     account_sync_error: 'No se pudo sincronizar tu cuenta. Tu progreso sigue en este dispositivo.',
     account_sign_in_error: 'No se pudo iniciar sesión.',
-    account_open_aria: 'Cuenta',
+    account_open_aria: 'Perfil y cuenta',
     settings_reset_yes: 'Sí, reiniciar de cero',
     settings_reset_cancel: 'Cancelar',
 

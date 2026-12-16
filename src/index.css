@@ -602,41 +602,6 @@ select {
   gap: 6px;
 }
 
-.idiom-pill-group {
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px 4px 2px 7px;
-  background: var(--surface-card);
-  border: 2px solid var(--border-subtle);
-  border-radius: 0;
-  user-select: none;
-}
-
-.idiom-globe-icon {
-  color: var(--text-muted);
-  margin-right: 2px;
-}
-
-.idiom-pill-option {
-  height: 100%;
-  border: none;
-  border-radius: 0;
-  padding: 0 8px;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: 'Silkscreen', monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.idiom-pill-option.active {
-  background: var(--pixel-ink);
-  color: var(--bg-page);
-}
-
 .util-icon-btn {
   width: 34px;
   height: 34px;
@@ -653,7 +618,8 @@ select {
   border-color: var(--pixel-ink);
 }
 
-.account-nav-btn {
+.account-nav-btn,
+.title-account-btn {
   overflow: hidden;
   padding: 0;
 }

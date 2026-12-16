@@ -4,7 +4,6 @@ import {
   AnimalId,
   KeyboardLayoutId,
   KeyMetric,
-  Language,
   Lesson,
   SessionRecord,
   UserProfileState,
@@ -32,7 +31,7 @@ import { AnimalAvatarSvg } from './components/AnimalSprite';
 import { LessonTutorialView } from './components/LessonTutorialView';
 import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
-import { SettingsDialog } from './components/SettingsDialog';
+import { SettingsDialog, SettingsSection } from './components/SettingsDialog';
 import { AccountAvatar, AccountView } from './components/AccountPanel';
 import { HelpCircle, Home, Keyboard, Settings } from 'lucide-react';
 
@@ -84,6 +83,11 @@ export const App: React.FC = () => {
   const [playingLesson, setPlayingLesson] = useState<Lesson | null>(null);
   const [tutorialLesson, setTutorialLesson] = useState<Lesson | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsSection, setSettingsSection] = useState<SettingsSection>('settings');
+  const openDialog = useCallback((section: SettingsSection) => {
+    setSettingsSection(section);
+    setSettingsOpen(true);
+  }, []);
   const [unlockAllSandbox, setUnlockAllSandbox] = useState(false);
   // Free exploration is only a preview: while it is on, finished stages are not saved
   const sandboxRef = useRef(false);
@@ -201,13 +205,6 @@ export const App: React.FC = () => {
   const updateProfile = useCallback((patch: Partial<UserProfileState>) => {
     setProfile((prev) => ({ ...prev, ...patch }));
   }, []);
-
-  const handlePageLanguageChange = useCallback(
-    (nextLang: Language) => {
-      updateSettings({ uiLanguage: nextLang });
-    },
-    [updateSettings]
-  );
 
   const handleKeyboardLayoutChange = useCallback(
     (nextLayout: KeyboardLayoutId) => {
@@ -449,18 +446,10 @@ export const App: React.FC = () => {
               setScreen('hub');
             }, 'hub-main-root')
           }
-          onChangeLang={handlePageLanguageChange}
+          accountUser={accountView.user}
           onChangeKeyboardLayout={handleKeyboardLayoutChange}
-          onToggleSound={() =>
-            updateSettings({
-              soundProfile: profile.settings.soundProfile === 'off' ? 'mechanical' : 'off',
-            })
-          }
-          onToggleTheme={() =>
-            updateSettings({
-              theme: profile.settings.theme === 'midnight' ? 'light' : 'midnight',
-            })
-          }
+          onOpenProfile={() => openDialog('profile')}
+          onOpenSettings={() => openDialog('settings')}
         />
       ) : (
         <>
@@ -586,7 +575,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className={`util-icon-btn account-nav-btn ${accountView.user ? 'signed-in' : ''}`}
-                  onClick={() => setSettingsOpen(true)}
+                  onClick={() => openDialog('profile')}
                   aria-label={accountView.user ? `${t.account_open_aria} · ${accountView.user.name}` : t.account_open_aria}
                   title={accountView.user ? `${t.account_open_aria} · ${accountView.user.name}` : t.account_open_aria}
                 >
@@ -596,7 +585,7 @@ export const App: React.FC = () => {
                 <button
                   type="button"
                   className="util-icon-btn"
-                  onClick={() => setSettingsOpen(true)}
+                  onClick={() => openDialog('settings')}
                   aria-label={t.aria_open_settings}
                   title={t.aria_open_settings}
                 >
@@ -713,6 +702,7 @@ export const App: React.FC = () => {
 
       <SettingsDialog
         open={settingsOpen}
+        section={settingsSection}
         profile={profile}
         unlockAll={unlockAllSandbox}
         onClose={() => setSettingsOpen(false)}

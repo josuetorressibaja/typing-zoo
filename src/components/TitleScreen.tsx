@@ -2,10 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AnimalId, KeyboardLayoutId, Language, SoundProfile } from '../types';
 import { ANIMALS } from '../data/animals';
 import { soundEngine } from '../utils/sound';
-import { LanguageSwitch } from './LanguageSwitch';
+import { AccountAvatar } from './AccountPanel';
+import { AccountUser } from '../utils/account';
 import { AnimalMapGraphic } from './AnimalSprite';
 import { Scenery } from './PixelArt';
-import { ArrowRight, Keyboard, Moon, Play, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react';
+import { ArrowRight, Keyboard, Play, Settings, Sparkles } from 'lucide-react';
 
 interface TitleScreenProps {
   lang: Language;
@@ -20,10 +21,10 @@ interface TitleScreenProps {
   onStartGame: () => void;
   onOpenOnboarding: () => void;
   onQuickPractice: () => void;
-  onChangeLang: (lang: Language) => void;
+  accountUser: AccountUser | null;
   onChangeKeyboardLayout: (layout: KeyboardLayoutId) => void;
-  onToggleSound: () => void;
-  onToggleTheme: () => void;
+  onOpenProfile: () => void;
+  onOpenSettings: () => void;
 }
 
 export const TitleScreen: React.FC<TitleScreenProps> = ({
@@ -39,10 +40,10 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   onStartGame,
   onOpenOnboarding,
   onQuickPractice,
-  onChangeLang,
+  accountUser,
   onChangeKeyboardLayout,
-  onToggleSound,
-  onToggleTheme,
+  onOpenProfile,
+  onOpenSettings,
 }) => {
   const [isJumping, setIsJumping] = useState(false);
   const [jumpCount, setJumpCount] = useState(0);
@@ -96,19 +97,17 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         <div className="dino-top-controls">
-          <LanguageSwitch lang={lang} onChange={onChangeLang} />
-
           <button
             type="button"
-            className="pixel-icon-btn"
+            className="pixel-icon-btn title-account-btn"
             onClick={(e) => {
               if (e.detail > 0) e.currentTarget.blur();
-              onToggleSound();
+              onOpenProfile();
             }}
-            aria-label={lang === 'es' ? 'Sonido' : 'Sound'}
-            title={lang === 'es' ? 'Sonido' : 'Sound'}
+            aria-label={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
+            title={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
           >
-            {soundProfile === 'off' ? <VolumeX size={17} /> : <Volume2 size={17} />}
+            <AccountAvatar user={accountUser} />
           </button>
 
           <button
@@ -116,12 +115,12 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             className="pixel-icon-btn"
             onClick={(e) => {
               if (e.detail > 0) e.currentTarget.blur();
-              onToggleTheme();
+              onOpenSettings();
             }}
-            aria-label={lang === 'es' ? 'Modo Día / Noche' : 'Day / Night Mode'}
-            title={lang === 'es' ? 'Invertir Día / Noche' : 'Invert Day / Night'}
+            aria-label={lang === 'es' ? 'Ajustes: idioma, sonido y tema' : 'Settings: language, sound and theme'}
+            title={lang === 'es' ? 'Ajustes: idioma, sonido y tema' : 'Settings: language, sound and theme'}
           >
-            {theme === 'midnight' ? <Sun size={17} /> : <Moon size={17} />}
+            <Settings size={17} />
           </button>
         </div>
       </div>

@@ -132,9 +132,8 @@ typing-zoo/
 │   │   ├── SpriteEditor.tsx         # Pixel editor at #editor
 │   │   ├── CharacterSelectorBar.tsx
 │   │   ├── StatsView.tsx
-│   │   ├── SettingsDialog.tsx
-│   │   ├── AccountPanel.tsx         # Sign in with Google, inside the settings dialog
-│   │   └── LanguageSwitch.tsx
+│   │   ├── SettingsDialog.tsx       # Profile (account, name, keyboard) and settings (language, sound, theme)
+│   │   └── AccountPanel.tsx         # Sign in with Google, inside the profile dialog
 │   ├── data/
 │   │   ├── curriculum.ts            # Worlds, stages and exercises (ES/EN)
 │   │   ├── data.test.ts             # Curriculum, keyboard, animal and translation checks

@@ -6,8 +6,12 @@ import { AnimalAvatarSvg } from './AnimalSprite';
 import { AccountPanel, AccountView } from './AccountPanel';
 import { Lock, X } from 'lucide-react';
 
+export type SettingsSection = 'profile' | 'settings';
+
 interface SettingsDialogProps {
   open: boolean;
+  /** Profile: account, name, keyboard and progress. Settings: languages, sound, theme and play options */
+  section: SettingsSection;
   profile: UserProfileState;
   unlockAll: boolean;
   onClose: () => void;
@@ -22,6 +26,7 @@ interface SettingsDialogProps {
 
 export const SettingsDialog: React.FC<SettingsDialogProps> = ({
   open,
+  section,
   profile,
   unlockAll,
   onClose,
@@ -106,7 +111,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
     >
       <div className="modal-inner">
         <div className="modal-header">
-          <h1 id="settings-dialog-title">{t.settings_title}</h1>
+          <h1 id="settings-dialog-title">{section === 'profile' ? t.profile_title : t.settings_title}</h1>
           <button
             type="button"
             className="icon-close-btn"
@@ -119,6 +124,8 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
         </div>
 
         <div className="modal-body">
+          {section === 'profile' ? (
+            <>
           <AccountPanel lang={lang} account={account} onSignIn={onSignIn} onSignOut={onSignOut} />
 
           {/* Player Name */}
@@ -143,20 +150,6 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 }}
               />
             </div>
-          </div>
-
-          {/* 1. Independent Page Idiom (i18n) */}
-          <div className="setting-group">
-            <label htmlFor="ui-idiom-select">{t.settings_ui_idiom}</label>
-            <select
-              id="ui-idiom-select"
-              value={profile.settings.uiLanguage}
-              onChange={(e) => onUpdateSettings({ uiLanguage: e.target.value as Language })}
-            >
-              <option value="en">English (EN)</option>
-              <option value="es">Español (ES)</option>
-            </select>
-            <p className="stat-sub-note">{t.settings_ui_idiom_note}</p>
           </div>
 
           {/* 2. Independent Physical Keyboard Distribution */}
@@ -191,19 +184,6 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
               />
             </div>
           )}
-
-          {/* 3. Independent Practice Prose Language */}
-          <div className="setting-group">
-            <label htmlFor="course-lang-select">{t.settings_practice_lang}</label>
-            <select
-              id="course-lang-select"
-              value={profile.settings.courseLanguage}
-              onChange={(e) => onUpdateSettings({ courseLanguage: e.target.value as Language })}
-            >
-              <option value="es">Español</option>
-              <option value="en">English</option>
-            </select>
-          </div>
 
           {/* Zoo Companion Selector */}
           <div className="setting-group">
@@ -240,6 +220,70 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
                 );
               })}
             </div>
+          </div>
+
+          {/* Danger Zone Reset */}
+          <div className="setting-danger-zone">
+            {!confirmReset ? (
+              <button
+                type="button"
+                className="btn-danger-outline"
+                onClick={() => setConfirmReset(true)}
+              >
+                {t.settings_reset_btn}
+              </button>
+            ) : (
+              <div className="confirm-reset-row">
+                <span>{t.settings_reset_confirm}</span>
+                <button
+                  type="button"
+                  className="btn-danger-solid"
+                  onClick={() => {
+                    onResetProgress();
+                    setConfirmReset(false);
+                    dialogRef.current?.close();
+                  }}
+                >
+                  {t.settings_reset_yes}
+                </button>
+                <button
+                  type="button"
+                  className="btn-dark-secondary"
+                  onClick={() => setConfirmReset(false)}
+                >
+                  {t.settings_reset_cancel}
+                </button>
+              </div>
+            )}
+          </div>
+            </>
+          ) : (
+            <>
+          {/* 1. Independent Page Idiom (i18n) */}
+          <div className="setting-group">
+            <label htmlFor="ui-idiom-select">{t.settings_ui_idiom}</label>
+            <select
+              id="ui-idiom-select"
+              value={profile.settings.uiLanguage}
+              onChange={(e) => onUpdateSettings({ uiLanguage: e.target.value as Language })}
+            >
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+            </select>
+            <p className="stat-sub-note">{t.settings_ui_idiom_note}</p>
+          </div>
+
+          {/* 3. Independent Practice Prose Language */}
+          <div className="setting-group">
+            <label htmlFor="course-lang-select">{t.settings_practice_lang}</label>
+            <select
+              id="course-lang-select"
+              value={profile.settings.courseLanguage}
+              onChange={(e) => onUpdateSettings({ courseLanguage: e.target.value as Language })}
+            >
+              <option value="es">Español</option>
+              <option value="en">English</option>
+            </select>
           </div>
 
           {/* Sound Profile */}
@@ -299,40 +343,8 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
             />
           </div>
 
-          {/* Danger Zone Reset */}
-          <div className="setting-danger-zone">
-            {!confirmReset ? (
-              <button
-                type="button"
-                className="btn-danger-outline"
-                onClick={() => setConfirmReset(true)}
-              >
-                {t.settings_reset_btn}
-              </button>
-            ) : (
-              <div className="confirm-reset-row">
-                <span>{t.settings_reset_confirm}</span>
-                <button
-                  type="button"
-                  className="btn-danger-solid"
-                  onClick={() => {
-                    onResetProgress();
-                    setConfirmReset(false);
-                    dialogRef.current?.close();
-                  }}
-                >
-                  {t.settings_reset_yes}
-                </button>
-                <button
-                  type="button"
-                  className="btn-dark-secondary"
-                  onClick={() => setConfirmReset(false)}
-                >
-                  {t.settings_reset_cancel}
-                </button>
-              </div>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </div>
     </dialog>
