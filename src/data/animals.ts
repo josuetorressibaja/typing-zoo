@@ -99,10 +99,13 @@ export const ANIMALS: AnimalCharacter[] = [
   },
 ];
 
+/**
+ * A world is cleared once its boss is beaten. The boss only opens after every other stage,
+ * so this matches clearing them all, and it keeps older saves open when new stages are added.
+ */
 export function isWorldCleared(world: WorldId, lessonProgress: Record<string, LessonProgress>): boolean {
-  const stagesInWorld = LESSONS.filter((l) => l.world === world);
-  if (stagesInWorld.length === 0) return false;
-  return stagesInWorld.every((stage) => Boolean(lessonProgress[stage.id]?.cleared));
+  const boss = LESSONS.find((l) => l.world === world && l.stageMode === 'boss');
+  return Boolean(boss && lessonProgress[boss.id]?.cleared);
 }
 
 /** World 1 is always open; every other world opens once the one before it is cleared */

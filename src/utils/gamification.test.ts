@@ -92,6 +92,10 @@ describe('isLessonUnlocked', () => {
   it('unlocks everything when unlockAll is on', () => {
     expect(isLessonUnlocked(ordered[ordered.length - 1], {}, true)).toBe(true);
   });
+
+  it('keeps a cleared lesson open even if a new stage before it is not', () => {
+    expect(isLessonUnlocked(ordered[5], { [ordered[5].id]: cleared(ordered[5].id) })).toBe(true);
+  });
 });
 
 describe('evaluateStageAttempt', () => {

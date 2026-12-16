@@ -131,7 +131,8 @@ export function isLessonUnlocked(
   lessonProgress: Record<string, LessonProgress>,
   unlockAll = false
 ): boolean {
-  if (unlockAll || lesson.order === 1) return true;
+  // A stage already cleared stays open, even if a new stage was added before it
+  if (unlockAll || lesson.order === 1 || lessonProgress[lesson.id]?.cleared) return true;
   const prev = LESSONS.find((l) => l.order === lesson.order - 1);
   if (!prev) return true;
   return Boolean(lessonProgress[prev.id]?.cleared);
