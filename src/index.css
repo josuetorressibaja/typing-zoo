@@ -1,11 +1,12 @@
 /* ==================== CHROME-DINO MONOCHROME + SUBTLE BIOME TINT SYSTEM ==================== */
 :root {
-  /* Dino Day Mode (#f7f7f7 paper + #535353 charcoal pixel ink) */
-  --bg-page-light: #f7f7f7;
-  --surface-card-light: #ffffff;
-  --surface-elevated-light: #eeeeee;
-  --surface-key-light: #e5e5e5;
-  --border-subtle-light: #d0d0d0;
+  /* Day Mode: the same soft cool grays as the portfolio instead of pure white,
+     keeping the order card > page > elevated > key (#535353 charcoal pixel ink) */
+  --bg-page-light: #e5e9ee;
+  --surface-card-light: #edf0f4;
+  --surface-elevated-light: #dce1e8;
+  --surface-key-light: #d5dbe2;
+  --border-subtle-light: #cbd3dd;
   --border-box-light: #535353;
   --text-main-light: #333333;
   --text-pending-light: #6e6e6e;
@@ -13,7 +14,7 @@
   --pixel-ink-light: #2b2b2b;
   --pixel-cloud-light: #b5b5b5;
   --pixel-shadow-light: #2b2b2b;
-  --scrollbar-track-light: #ebebeb;
+  --scrollbar-track-light: #dce1e8;
   --scrollbar-thumb-light: #8a8a8a;
 
   /* Dino Night Mode (#141619 obsidian + #e4e4e7 crisp light-gray pixel ink) */

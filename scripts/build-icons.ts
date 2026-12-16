@@ -7,7 +7,8 @@ import { pngsToIco, spriteOnBackground, spriteToPng, spriteToSvg } from '../src/
 
 /** The companion on the icons: the lion */
 const ICON_ANIMAL = 'lion';
-const BACKGROUND = '#f7f7f7';
+/** The light theme's page gray, shared with the portfolio */
+const BACKGROUND = '#e5e9ee';
 const deflate = (data: Uint8Array) => deflateSync(data, { level: 9 });
 
 const { palette, rows } = PIXEL_GRIDS[ICON_ANIMAL];

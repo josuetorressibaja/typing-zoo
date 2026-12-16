@@ -419,7 +419,7 @@
 }
 
 .editor-preview.day {
-  background: #f7f3e6;
+  background: var(--bg-page-light);
 }
 
 .editor-preview.night {
