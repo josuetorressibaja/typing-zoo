@@ -1,5 +1,5 @@
 /// <reference types="vitest/config" />
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -10,7 +10,8 @@ import { spriteToPng, versionPaths } from './src/utils/spritePng';
  * Dev-only endpoint behind the sprite editor's "Save to the game" button. It rewrites the
  * sprite inside its .tsx file, and Vite's hot reload shows the change in the game at once.
  * It also keeps pictures in sprites/<group>/: <id>.png is the original (written once, from the
- * version the game had before its first save) and every save adds a dated <id>.<date>.png.
+ * version the game had before its first save) and every save that changes the drawing adds a
+ * dated <id>.<date>.png; saving the same drawing again adds nothing.
  * It only exists while `npm run dev` runs, never in the production build.
  */
 function spriteSavePlugin(): Plugin {
@@ -51,8 +52,15 @@ function spriteSavePlugin(): Plugin {
             ) {
               await writeFile(resolve(root, paths.original), spriteToPng(original.palette as Record<string, string>, original.rows as string[]));
             }
-            await writeFile(resolve(root, paths.version), spriteToPng(payload.palette, payload.rows));
-            reply(200, { file, version: paths.version });
+            // Only keep a new version when it differs from the newest picture already there
+            const png = spriteToPng(payload.palette, payload.rows);
+            const folder = dirname(resolve(root, paths.version));
+            const versions = (await readdir(folder)).filter((f) => f.startsWith(`${payload.id}.`) && f !== `${payload.id}.png`).sort();
+            const newest = versions.length ? versions[versions.length - 1] : `${payload.id}.png`;
+            const previous = await readFile(resolve(folder, newest)).catch(() => null);
+            const same = previous !== null && Buffer.compare(previous, Buffer.from(png)) === 0;
+            if (!same) await writeFile(resolve(root, paths.version), png);
+            reply(200, { file, version: same ? null : paths.version });
           } catch (err) {
             reply(500, { error: err instanceof Error ? err.message : String(err) });
           }
