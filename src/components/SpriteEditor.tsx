@@ -50,7 +50,6 @@ import {
   toSourceCode,
   usedKeys,
 } from '../utils/spriteEditor';
-import { SPRITE_SOURCES } from '../utils/spriteSource';
 import { PIXEL_GRIDS } from './AnimalSprite';
 import { ICONS, PixelArt, PixelGrid, SCENERY, ZOO_COLORS } from './PixelArt';
 import './SpriteEditor.css';
@@ -132,7 +131,7 @@ const STRINGS = {
     copy: 'Copiar código',
     saveGame: 'Guardar en el juego',
     saveGameHint: 'Sobrescribe el sprite original en el código. Solo funciona con npm run dev.',
-    savedGame: (file: string) => `Guardado en ${file}. El juego ya lo usa, y la versión quedó en sprites/.`,
+    savedGame: 'Sprite guardado.',
     saveGameFailed: (why: string) => `No se pudo guardar en el juego: ${why}`,
     animalRule: `Los animales deben medir 16×16 y usar ${MAX_COLORS} colores como máximo.`,
     copied: '¡Copiado!',
@@ -193,7 +192,7 @@ const STRINGS = {
     copy: 'Copy code',
     saveGame: 'Save to the game',
     saveGameHint: 'Overwrites the original sprite in the code. Only works with npm run dev.',
-    savedGame: (file: string) => `Saved to ${file}. The game uses it now, and the version is kept in sprites/.`,
+    savedGame: 'Sprite saved.',
     saveGameFailed: (why: string) => `Could not save to the game: ${why}`,
     animalRule: `Animals must be 16×16 and use at most ${MAX_COLORS} colors.`,
     copied: 'Copied!',
@@ -621,7 +620,7 @@ const SpriteEditor: React.FC = () => {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? res.statusText);
       setCleanSnapshot(JSON.stringify(sprite));
-      setNotice(t.savedGame(body.file ?? SPRITE_SOURCES[origin.group].file));
+      setNotice(t.savedGame);
     } catch (err) {
       setNotice(t.saveGameFailed(err instanceof Error ? err.message : String(err)));
     }
