@@ -7,7 +7,7 @@
 [![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-orange?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-purple?style=flat-square)](#languages-and-keyboard-layouts)
 [![CI](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/typing-zoo/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-190%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
+[![Tests](https://img.shields.io/badge/Tests-194%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
 A gamified touch typing game where the student travels across a zoo map, one world at a time, learning the keyboard row by row. Every stage teaches a few new keys, and every world has its own animal companion.
@@ -87,7 +87,8 @@ A small Piskel-style pixel editor for drawing and tweaking the game's sprites, a
 - Edit the palette with a color picker or the zoo colors. It warns when a sprite goes over the color limit, counting the outline. The game's sprites keep four colors, but the limit can be raised for your own sprites.
 - Preview the sprite at its in-game size on day and night backgrounds, and as a locked silhouette.
 - Save drafts in the browser under "My sprites", copy the code ready to paste into `PIXEL_GRIDS`, `SCENERY` or `ICONS`, paste code back in, or download a PNG.
-- **Save to the game:** while running `npm run dev`, this button writes the sprite straight back into `AnimalSprite.tsx` or `PixelArt.tsx`, and the game reloads with it. The change is a normal code change you can review and commit. It does nothing in the production build.
+- **Save to the game:** while running `npm run dev`, this button writes the sprite straight back into `AnimalSprite.tsx` or `PixelArt.tsx`, and the game reloads with it. The change is a normal code change you can review and commit. It also keeps a picture of every version in `sprites/<group>/`: `<id>.png` is the original and stays as it is, and each save adds a dated `<id>.<date>.png`. It does nothing in the production build.
+- **Sprite pictures:** `npm run sprites:export` writes the originals for any sprite that does not have one yet (`-- --force` replaces them with what the code has now).
 
 ### Languages and Keyboard Layouts
 
@@ -107,6 +108,12 @@ typing-zoo/
 │   ├── og-image.png                 # Link preview image (1200×630)
 │   ├── site.webmanifest
 │   └── robots.txt, sitemap.xml      # Search engine files for typing.josuetorressibaja.com
+├── scripts/
+│   └── export-sprites.ts            # npm run sprites:export: a PNG of every sprite into sprites/
+├── sprites/                         # Pictures of every sprite: <id>.png is the original, <id>.<date>.png each later save
+│   ├── animals/
+│   ├── scenery/
+│   └── icons/
 ├── src/
 │   ├── main.tsx                     # Entry point, opens the sprite editor at #editor
 │   ├── App.tsx                      # Game flow: title, onboarding, map, lessons, stats
@@ -146,6 +153,8 @@ typing-zoo/
 │   │   ├── spriteEditor.test.ts     # Editor helpers and checks over every sprite
 │   │   ├── spriteSource.ts          # Writes an edited sprite back into its source file
 │   │   ├── spriteSource.test.ts
+│   │   ├── spritePng.ts             # Sprite to PNG, with no dependencies
+│   │   ├── spritePng.test.ts
 │   │   └── sound.ts                 # Web Audio key sounds
 │   ├── firebase/
 │   │   └── config.ts                # Firebase web settings (null = guest mode only)
@@ -193,7 +202,7 @@ npm run preview
 
 ### Test
 
-Run the 190 unit tests once, or keep them running while you edit:
+Run the 194 unit tests once, or keep them running while you edit:
 
 ```bash
 npm test
