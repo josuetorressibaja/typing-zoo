@@ -79,7 +79,7 @@ Thirteen companions:
 
 ### Sprite Editor
 
-A small Piskel-style pixel editor for drawing and tweaking the game's sprites, at `/#editor` (for example `http://localhost:5173/#editor`), linked from the brush button at the end of the companion bar. It loads as its own chunk, so players who never open it never download it.
+A small Piskel-style pixel editor for drawing and tweaking the game's sprites, at `/#editor` (for example `http://localhost:5173/#editor`), linked from the brush button at the end of the companion bar. It is the game's last reward: the button stays locked until the secret Arctic world is cleared, and a locked `#editor` link just opens the game. `npm run dev` always opens it, for editing the game's own sprites. It loads as its own chunk, so players who never open it never download it.
 
 - Open any companion, scenery piece or icon, or start a blank 16×16 canvas (4 to 32 pixels per side).
 - Pencil, eraser, bucket fill and color picker, a mirror mode for symmetric animals, flip, and undo/redo (`B`, `E`, `G`, `I`, `M`, `Ctrl+Z`, `Ctrl+Y`).

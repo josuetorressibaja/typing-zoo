@@ -9,6 +9,7 @@ import {
   getMaxRecordedWpm,
   getWorldProgressCount,
   isAnimalUnlocked,
+  isEditorUnlocked,
   isGameFinished,
   isWorldCleared,
   isWorldUnlocked,
@@ -192,6 +193,11 @@ describe('animals and habitats', () => {
     expect(isWorldCleared(2, progress)).toBe(false);
     const { cleared: done, total } = getWorldProgressCount(1, progress);
     expect(done).toBe(total);
+  });
+
+  it('opens the sprite workshop only after the secret Arctic world', () => {
+    expect(isEditorUnlocked(clearUpTo(9))).toBe(false);
+    expect(isEditorUnlocked(clearUpTo(10))).toBe(true);
   });
 
   it('keeps a world cleared by its boss when new stages are added to it', () => {

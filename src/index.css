@@ -860,6 +860,16 @@ select {
   border-color: var(--pixel-ink);
 }
 
+.zoo-editor-link.locked {
+  position: relative;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.zoo-editor-link.locked:hover {
+  border-color: var(--border-subtle);
+}
+
 @media (max-width: 560px) {
   .world-tab {
     flex: 0 0 auto;

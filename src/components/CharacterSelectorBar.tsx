@@ -1,6 +1,13 @@
 import React from 'react';
 import { AnimalId, Language, LessonProgress, SessionRecord } from '../types';
-import { ANIMALS, AnimalCharacter, getBestBossWpm, getWorldProgressCount, isAnimalUnlocked } from '../data/animals';
+import {
+  ANIMALS,
+  AnimalCharacter,
+  getBestBossWpm,
+  getWorldProgressCount,
+  isAnimalUnlocked,
+  isEditorUnlocked,
+} from '../data/animals';
 import { useTranslations } from '../i18n';
 import { AnimalAvatarSvg } from './AnimalSprite';
 import { Lock, Paintbrush } from 'lucide-react';
@@ -77,9 +84,18 @@ export const CharacterSelectorBar: React.FC<CharacterSelectorBarProps> = ({
           );
         })}
       </div>
-      <a className="zoo-editor-link" href="#editor" title={t.zoo_editor_link} aria-label={t.zoo_editor_link}>
-        <Paintbrush size={16} />
-      </a>
+      {import.meta.env.DEV || isEditorUnlocked(lessonProgress) ? (
+        <a className="zoo-editor-link" href="#editor" title={t.zoo_editor_link} aria-label={t.zoo_editor_link}>
+          <Paintbrush size={16} />
+        </a>
+      ) : (
+        <span className="zoo-editor-link locked" role="img" title={t.zoo_editor_locked} aria-label={t.zoo_editor_locked}>
+          <Paintbrush size={16} />
+          <span className="zoo-lock-pill">
+            <Lock size={10} />
+          </span>
+        </span>
+      )}
     </div>
   );
 };

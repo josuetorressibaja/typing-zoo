@@ -70,6 +70,7 @@ export interface TranslationDictionary {
   map_reward_done: string;
   zoo_secret_name: string;
   zoo_editor_link: string;
+  zoo_editor_locked: string;
 
   // Pre-Level Tutorial & Finger Placement Guide
   tut_badge: string;
@@ -257,6 +258,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     map_reward_done: 'You finished the zoo!',
     zoo_secret_name: '???',
     zoo_editor_link: 'Sprite workshop',
+    zoo_editor_locked: 'The sprite workshop opens when you beat the very last secret world',
 
     tut_badge: 'TECHNIQUE & ERGONOMICS BRIEFING',
     tut_how_to_begin: '1. How to Place Your Hands & Begin',
@@ -436,6 +438,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     map_reward_done: '¡Terminaste el zoo!',
     zoo_secret_name: '???',
     zoo_editor_link: 'Taller de sprites',
+    zoo_editor_locked: 'El taller de sprites se abre al superar el último mundo secreto',
 
     tut_badge: 'TUTORIAL DE TÉCNICA Y ERGONOMÍA',
     tut_how_to_begin: '1. Cómo Colocar tus Dedos y Empezar',

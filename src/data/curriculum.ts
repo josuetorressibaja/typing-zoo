@@ -1491,8 +1491,8 @@ const STAGES: StageDraft[] = [
     category: 'code',
     title: { es: 'Servidor Ártico de Tux', en: "Tux's Arctic Server" },
     subtitle: {
-      es: '¡El reto secreto final! Arranca el servidor de Tux y conviértete en leyenda',
-      en: 'The final secret challenge! Boot up Tux’s server and become a legend',
+      es: '¡El reto secreto final! Arranca el servidor de Tux y abre el Taller de sprites',
+      en: 'The final secret challenge! Boot up Tux’s server and open the Sprite workshop',
     },
     targetKeys: ['(', ')', ':', '/', '*', '-', '=', '.'],
     newKeys: [],

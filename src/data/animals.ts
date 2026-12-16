@@ -113,6 +113,11 @@ export function isWorldUnlocked(world: WorldId, lessonProgress: Record<string, L
   return unlockAll || world === 1 || isWorldCleared((world - 1) as WorldId, lessonProgress);
 }
 
+/** The sprite workshop is the last reward: it opens after the secret Arctic world */
+export function isEditorUnlocked(lessonProgress: Record<string, LessonProgress>): boolean {
+  return isWorldCleared(10, lessonProgress);
+}
+
 /** Clearing the final world finishes the game */
 export function isGameFinished(lessonProgress: Record<string, LessonProgress>): boolean {
   return isWorldCleared(FINAL_WORLD, lessonProgress);
