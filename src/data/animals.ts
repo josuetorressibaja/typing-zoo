@@ -113,9 +113,12 @@ export function isWorldUnlocked(world: WorldId, lessonProgress: Record<string, L
   return unlockAll || world === 1 || isWorldCleared((world - 1) as WorldId, lessonProgress);
 }
 
-/** The sprite workshop is the last reward: it opens after the secret Arctic world */
+/** Most stars a stage can give */
+export const MAX_STARS = 3;
+
+/** The sprite workshop is the game's last reward: an achievement for 3 stars on every stage, secret world included */
 export function isEditorUnlocked(lessonProgress: Record<string, LessonProgress>): boolean {
-  return isWorldCleared(10, lessonProgress);
+  return LESSONS.every((l) => (lessonProgress[l.id]?.stars ?? 0) >= MAX_STARS);
 }
 
 /** Clearing the final world finishes the game */

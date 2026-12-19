@@ -195,9 +195,15 @@ describe('animals and habitats', () => {
     expect(done).toBe(total);
   });
 
-  it('opens the sprite workshop only after the secret Arctic world', () => {
-    expect(isEditorUnlocked(clearUpTo(9))).toBe(false);
-    expect(isEditorUnlocked(clearUpTo(10))).toBe(true);
+  it('opens the sprite workshop only with 3 stars on every stage', () => {
+    const allCleared: Record<string, LessonProgress> = clearUpTo(10);
+    expect(isEditorUnlocked(allCleared)).toBe(false);
+    const allThreeStars = Object.fromEntries(
+      LESSONS.map((l) => [l.id, { ...cleared(l.id), stars: 3 }])
+    );
+    expect(isEditorUnlocked(allThreeStars)).toBe(true);
+    const oneShort = { ...allThreeStars, [LESSONS[0].id]: { ...cleared(LESSONS[0].id), stars: 2 } };
+    expect(isEditorUnlocked(oneShort)).toBe(false);
   });
 
   it('keeps a world cleared by its boss when new stages are added to it', () => {

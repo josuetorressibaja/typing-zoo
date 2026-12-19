@@ -8,7 +8,7 @@ import {
   UserProfileState,
 } from '../types';
 import { LESSONS } from '../data/curriculum';
-import { ANIMALS, isGameFinished, isWorldCleared } from '../data/animals';
+import { ANIMALS, isEditorUnlocked, isGameFinished, isWorldCleared } from '../data/animals';
 import { resolveInitialLanguage } from '../i18n';
 
 const STORAGE_KEY = 'typingzoo_profile_v1';
@@ -123,6 +123,15 @@ export const ACHIEVEMENTS: Achievement[] = [
     animal: 'penguin',
     title: { es: 'Hacker del Ártico', en: 'Arctic Hacker' },
     description: { es: 'Supera el mundo secreto de Tux', en: "Clear Tux's secret world" },
+  },
+  {
+    id: 'sprite-workshop',
+    animal: 'panda',
+    title: { es: 'Taller de Sprites', en: 'Sprite Workshop' },
+    description: {
+      es: 'Consigue 3 estrellas en todos los niveles y abre el creador de personajes',
+      en: 'Get 3 stars on every stage and open the character creator',
+    },
   },
 ];
 
@@ -359,6 +368,9 @@ export function checkNewAchievements(
   }
   if (!has('arctic-hacker') && isWorldCleared(10, state.lessonProgress)) {
     newlyUnlocked.push('arctic-hacker');
+  }
+  if (!has('sprite-workshop') && isEditorUnlocked(state.lessonProgress)) {
+    newlyUnlocked.push('sprite-workshop');
   }
 
   return newlyUnlocked;
