@@ -622,6 +622,7 @@ export const App: React.FC = () => {
               />
             ) : playingLesson ? (
               <TypingArena
+                animal={profile.selectedAnimal}
                 mode="lesson"
                 lesson={playingLesson}
                 rankInfo={rankInfo}
@@ -656,6 +657,7 @@ export const App: React.FC = () => {
               />
             ) : activeTab === 'practice' ? (
               <TypingArena
+                animal={profile.selectedAnimal}
                 mode="free-practice"
                 rankInfo={rankInfo}
                 settings={profile.settings}
@@ -666,6 +668,7 @@ export const App: React.FC = () => {
               />
             ) : activeTab === 'smart' ? (
               <TypingArena
+                animal={profile.selectedAnimal}
                 mode="smart-drill"
                 rankInfo={rankInfo}
                 settings={profile.settings}

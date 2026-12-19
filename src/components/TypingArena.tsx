@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import {
+  AnimalId,
   KeyMetric,
   Lesson,
   SessionRecord,
@@ -13,6 +14,7 @@ import { useTranslations } from '../i18n';
 import { soundEngine } from '../utils/sound';
 import { VisualKeyboard } from './VisualKeyboard';
 import { PixelIcon } from './PixelArt';
+import { AnimalAvatarSvg, PIXEL_GRIDS } from './AnimalSprite';
 import {
   ArrowRight,
   BookOpen,
@@ -41,6 +43,52 @@ interface TypingArenaProps {
   onBackToMap: () => void;
   onOpenTutorial?: () => void;
   onNextLesson?: (next: Lesson) => void;
+  /** The player's companion, which hops above the word being typed */
+  animal?: AnimalId;
+}
+
+/** Size of the companion that hops above the text, in px */
+const HOPPER_SIZE = 32;
+/** Space between the companion's feet and the top of the word, in px */
+const HOPPER_GAP = 3;
+
+/** Space under the sprite's feet inside AnimalAvatarSvg, in px: the viewBox margin plus any empty bottom rows */
+function hopperFootPad(animal: AnimalId): number {
+  const rows = PIXEL_GRIDS[animal]?.rows ?? [];
+  let emptyRows = 0;
+  for (let r = rows.length - 1; r >= 0 && /^\.*$/.test(rows[r]); r -= 1) emptyRows += 1;
+  // viewBox is 46 units tall, ends 1.4 units under the sprite, and each sprite pixel is 2.6 units
+  return ((1.4 + emptyRows * 2.6) / 46) * HOPPER_SIZE;
+}
+
+let measureCtx: CanvasRenderingContext2D | null = null;
+
+/** How far below the top of a letter's box the word's ink starts, in px */
+function inkOffset(word: string, el: HTMLElement): number {
+  measureCtx ??= document.createElement('canvas').getContext('2d');
+  if (!measureCtx) return 0;
+  const style = getComputedStyle(el);
+  measureCtx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  const m = measureCtx.measureText(word);
+  if (!m.fontBoundingBoxAscent) return 0;
+  // The box's top sits at the font's ascent above the baseline; the ink starts at the tallest letter.
+  const boxHeight = el.getBoundingClientRect().height;
+  const fontHeight = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+  const ascentInBox = m.fontBoundingBoxAscent + (boxHeight - fontHeight) / 2;
+  return Math.max(0, ascentInBox - m.actualBoundingBoxAscent);
+}
+
+/** Start and end (inclusive) of the word the cursor is in; on a space, the word just before it */
+function currentWordRange(text: string, cursor: number): [number, number] | null {
+  if (!text) return null;
+  let i = Math.min(cursor, text.length - 1);
+  while (i > 0 && /\s/.test(text[i])) i -= 1;
+  if (/\s/.test(text[i])) return null;
+  let start = i;
+  while (start > 0 && !/\s/.test(text[start - 1])) start -= 1;
+  let end = i;
+  while (end < text.length - 1 && !/\s/.test(text[end + 1])) end += 1;
+  return [start, end];
 }
 
 function formatClock(totalSeconds: number): string {
@@ -61,6 +109,7 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
   onBackToMap,
   onOpenTutorial,
   onNextLesson,
+  animal,
 }) => {
   const lang = settings.uiLanguage;
   const courseLang = settings.courseLanguage;
@@ -138,6 +187,9 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
   const mistakesMapRef = useRef<Record<string, number>>({});
   const activeCharRef = useRef<HTMLSpanElement | null>(null);
   const textBoxRef = useRef<HTMLDivElement | null>(null);
+  const textDisplayRef = useRef<HTMLDivElement | null>(null);
+  const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const [hopperPos, setHopperPos] = useState<{ left: number; top: number } | null>(null);
 
   const resetAttempt = useCallback((regenerate = false) => {
     setTyped('');
@@ -286,6 +338,42 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
       }
     }
   }, [typed.length]);
+
+  // Keep the companion centered above the current word, a few px over its letters.
+  const placeHopper = useCallback(() => {
+    const display = textDisplayRef.current;
+    const range = animal ? currentWordRange(targetText, typed.length) : null;
+    if (!display || !range || !animal) {
+      setHopperPos(null);
+      return;
+    }
+    const first = charRefs.current[range[0]];
+    const last = charRefs.current[range[1]];
+    if (!first || !last) return;
+    const base = display.getBoundingClientRect();
+    const a = first.getBoundingClientRect();
+    const b = last.getBoundingClientRect();
+    // A word that wraps onto two lines: center over the letter being typed instead.
+    const cursorEl = charRefs.current[Math.min(typed.length, range[1])] ?? first;
+    const c = cursorEl.getBoundingClientRect();
+    const sameLine = Math.abs(a.top - b.top) < 2;
+    const centerX = sameLine ? (a.left + b.right) / 2 : (c.left + c.right) / 2;
+    const word = targetText.slice(range[0], range[1] + 1);
+    const inkTop = (sameLine ? a.top : c.top) + inkOffset(word, first);
+    setHopperPos({
+      left: centerX - base.left - HOPPER_SIZE / 2,
+      top: inkTop - base.top - HOPPER_SIZE + hopperFootPad(animal) - HOPPER_GAP,
+    });
+  }, [animal, targetText, typed.length]);
+
+  useLayoutEffect(() => {
+    placeHopper();
+  }, [placeHopper]);
+
+  useEffect(() => {
+    window.addEventListener('resize', placeHopper);
+    return () => window.removeEventListener('resize', placeHopper);
+  }, [placeHopper]);
 
   const processIncomingText = (nextVal: string) => {
     if (finishedResult) return;
@@ -560,7 +648,18 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
           }}
         />
 
-        <div className="typing-text-display" aria-live="off">
+        <div className="typing-text-display" aria-live="off" ref={textDisplayRef}>
+          {animal && hopperPos && (
+            <span
+              className={`word-hopper ${finishedResult ? 'resting' : ''}`}
+              style={{ left: hopperPos.left, top: hopperPos.top }}
+              aria-hidden="true"
+            >
+              <span className="word-hopper-bounce">
+                <AnimalAvatarSvg animal={animal} size={HOPPER_SIZE} />
+              </span>
+            </span>
+          )}
           {targetText.split('').map((char, idx) => {
             let stateClass = 'char-pending';
             if (idx < typed.length) {
@@ -572,7 +671,10 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
             return (
               <span
                 key={idx}
-                ref={idx === typed.length ? activeCharRef : null}
+                ref={(el) => {
+                  charRefs.current[idx] = el;
+                  if (idx === typed.length) activeCharRef.current = el;
+                }}
                 className={`t-char ${stateClass} ${
                   char === ' ' && stateClass === 'char-wrong' ? 'space-wrong' : ''
                 }`}

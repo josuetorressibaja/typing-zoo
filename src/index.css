@@ -1204,9 +1204,9 @@ select {
   border: 3px solid var(--pixel-ink);
   box-shadow: 5px 5px 0 var(--pixel-shadow);
   border-radius: 0;
-  padding: 32px 36px;
+  padding: 24px 36px;
   min-height: 180px;
-  max-height: 245px;
+  max-height: 300px;
   overflow-y: auto;
   cursor: text;
 }
@@ -1220,11 +1220,52 @@ select {
 }
 
 .typing-text-display {
+  position: relative;
   font-size: 1.58rem;
-  line-height: 1.68;
+  /* Tall lines leave room for the companion hopping above the current word */
+  line-height: 2.9;
   font-weight: 500;
   user-select: none;
   word-break: break-word;
+}
+
+/* The player's companion, hopping a few px above the word being typed */
+.word-hopper {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 0;
+  transition:
+    left 0.18s ease-out,
+    top 0.18s ease-out;
+}
+
+.word-hopper-bounce {
+  display: block;
+  animation: word-hop 0.56s ease-in-out infinite;
+}
+
+.word-hopper.resting .word-hopper-bounce {
+  animation: none;
+}
+
+@keyframes word-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-hopper {
+    transition: none;
+  }
+  .word-hopper-bounce {
+    animation: none;
+  }
 }
 
 .t-char {
