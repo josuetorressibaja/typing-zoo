@@ -48,9 +48,9 @@ interface TypingArenaProps {
 }
 
 /** Size of the companion that hops above the text, in px */
-const HOPPER_SIZE = 32;
+const HOPPER_SIZE = 38;
 /** Space between the companion's feet and the top of the word, in px */
-const HOPPER_GAP = 3;
+const HOPPER_GAP = 5;
 
 /** Space under the sprite's feet inside AnimalAvatarSvg, in px: the viewBox margin plus any empty bottom rows */
 function hopperFootPad(animal: AnimalId): number {
@@ -327,15 +327,16 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     return () => window.removeEventListener('keydown', onGlobalKey);
   }, [resetAttempt]);
 
+  // Scroll so the line being typed always sits where the first line does,
+  // leaving every line the same free space above it for the hopping companion.
   useEffect(() => {
-    if (activeCharRef.current && textBoxRef.current) {
-      const charEl = activeCharRef.current;
-      const boxEl = textBoxRef.current;
-      const offsetTop = charEl.offsetTop;
-      const targetScroll = Math.max(0, offsetTop - 54);
-      if (Math.abs(boxEl.scrollTop - targetScroll) > 36) {
-        boxEl.scrollTo({ top: targetScroll, behavior: 'smooth' });
-      }
+    const charEl = activeCharRef.current;
+    const firstEl = charRefs.current[0];
+    const boxEl = textBoxRef.current;
+    if (!charEl || !firstEl || !boxEl) return;
+    const targetScroll = Math.max(0, charEl.offsetTop - firstEl.offsetTop);
+    if (Math.abs(boxEl.scrollTop - targetScroll) > 2) {
+      boxEl.scrollTo({ top: targetScroll, behavior: 'smooth' });
     }
   }, [typed.length]);
 

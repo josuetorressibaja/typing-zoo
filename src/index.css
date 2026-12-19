@@ -1204,9 +1204,9 @@ select {
   border: 3px solid var(--pixel-ink);
   box-shadow: 5px 5px 0 var(--pixel-shadow);
   border-radius: 0;
-  padding: 24px 36px;
-  min-height: 180px;
-  max-height: 300px;
+  padding: 20px 36px;
+  min-height: 190px;
+  max-height: 320px;
   overflow-y: auto;
   cursor: text;
 }
@@ -1223,7 +1223,7 @@ select {
   position: relative;
   font-size: 1.58rem;
   /* Tall lines leave room for the companion hopping above the current word */
-  line-height: 2.9;
+  line-height: 3.4;
   font-weight: 500;
   user-select: none;
   word-break: break-word;
