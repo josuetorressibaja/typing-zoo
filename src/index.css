@@ -2440,3 +2440,35 @@ dialog::backdrop {
 .icon-danger {
   color: var(--zoo-red-text);
 }
+
+/* ==================== CREDITS ==================== */
+.site-footer {
+  text-align: center;
+  padding: 0 16px 28px;
+  margin-top: -24px;
+}
+
+.site-credit {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.site-credit a {
+  color: var(--text-main);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.site-credit a:hover,
+.site-credit a:focus-visible {
+  color: var(--zoo-orange);
+}
+
+.title-credit {
+  text-align: center;
+  margin-top: 20px;
+}

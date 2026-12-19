@@ -7,6 +7,7 @@ import { AccountUser } from '../utils/account';
 import { AnimalMapGraphic } from './AnimalSprite';
 import { Scenery } from './PixelArt';
 import { ArrowRight, Keyboard, Play, Settings, Sparkles } from 'lucide-react';
+import { SiteCredit } from './SiteCredit';
 
 interface TitleScreenProps {
   lang: Language;
@@ -284,6 +285,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           </div>
         </div>
       </div>
+
+      <SiteCredit lang={lang} className="site-credit title-credit" />
     </section>
   );
 };

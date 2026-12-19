@@ -31,6 +31,7 @@ import { AnimalAvatarSvg } from './components/AnimalSprite';
 import { LessonTutorialView } from './components/LessonTutorialView';
 import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
+import { SiteCredit } from './components/SiteCredit';
 import { SettingsDialog, SettingsSection } from './components/SettingsDialog';
 import { AccountAvatar, AccountView } from './components/AccountPanel';
 import { HelpCircle, Home, Keyboard, Settings } from 'lucide-react';
@@ -688,6 +689,9 @@ export const App: React.FC = () => {
               />
             )}
           </main>
+          <footer className="site-footer">
+            <SiteCredit lang={lang} className="site-credit" withName />
+          </footer>
         </>
       )}
 
