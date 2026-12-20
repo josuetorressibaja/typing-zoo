@@ -191,12 +191,17 @@ select {
 
 /* ==================== CHROME-DINO INSPIRED TITLE SCREEN ==================== */
 .dino-title-screen {
+  /* One design pixel, scaled so the whole screen fits the window: the layout is
+     drawn for about 1080x800 and grows or shrinks with the window's width and height */
+  --px: clamp(0.62px, min(100vw / 1080, 100dvh / 800), 2.2px);
+  box-sizing: border-box;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px 24px 44px;
-  max-width: 1040px;
+  padding: calc(20 * var(--px)) calc(24 * var(--px)) calc(44 * var(--px));
+  max-width: calc(1040 * var(--px));
   margin: 0 auto;
   outline: none;
 }
@@ -205,53 +210,53 @@ select {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: calc(16 * var(--px));
   flex-wrap: wrap;
 }
 
 .dino-hi-readout {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: calc(8 * var(--px));
   font-family: 'Press Start 2P', 'Silkscreen', monospace;
-  font-size: 0.88rem;
+  font-size: calc(14.08 * var(--px));
   color: var(--pixel-ink);
   letter-spacing: 0.08em;
 }
 
 .dino-hi-unit {
-  font-size: 0.65rem;
+  font-size: calc(10.4 * var(--px));
   color: var(--text-muted);
 }
 
 .dino-top-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8 * var(--px));
 }
 
 .pixel-icon-btn {
-  width: 36px;
-  height: 36px;
+  width: calc(36 * var(--px));
+  height: calc(36 * var(--px));
   display: grid;
   place-items: center;
   background: var(--surface-card);
   color: var(--pixel-ink);
-  border: 2px solid var(--pixel-ink);
-  box-shadow: 3px 3px 0 var(--pixel-shadow);
+  border: calc(2 * var(--px)) solid var(--pixel-ink);
+  box-shadow: calc(3 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-shadow);
   border-radius: 0;
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .pixel-icon-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--pixel-shadow);
+  transform: translate(calc(-1 * var(--px)), calc(-1 * var(--px)));
+  box-shadow: calc(4 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-shadow);
 }
 
 .pixel-icon-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--pixel-shadow);
+  transform: translate(calc(2 * var(--px)), calc(2 * var(--px)));
+  box-shadow: var(--px) var(--px) 0 var(--pixel-shadow);
 }
 
 .dino-center-stage {
@@ -259,8 +264,8 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  padding: 18px 0;
+  gap: calc(20 * var(--px));
+  padding: calc(18 * var(--px)) 0;
 }
 
 /* Stacked Blocky Pixel-Cased Logo ("DINO / GAME" style!) */
@@ -269,7 +274,7 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: calc(6 * var(--px));
   text-align: center;
   user-select: none;
 }
@@ -277,24 +282,24 @@ select {
 .dino-word-top,
 .dino-word-bottom {
   font-family: 'Press Start 2P', 'Silkscreen', monospace;
-  font-size: clamp(2rem, 5.6vw, 3.6rem);
+  font-size: calc(58 * var(--px));
   line-height: 1.12;
   letter-spacing: 0.06em;
-  padding: 4px 12px;
+  padding: calc(4 * var(--px)) calc(12 * var(--px));
   /* Chibi sprite outline: the same dark ink as the animals, with a chunky drop shadow */
   color: #fbfbf7;
-  -webkit-text-stroke: 3px #2b2b2b;
+  -webkit-text-stroke: calc(3 * var(--px)) #2b2b2b;
   paint-order: stroke fill;
   text-shadow:
-    3px 0 0 #2b2b2b,
-    -3px 0 0 #2b2b2b,
-    0 3px 0 #2b2b2b,
-    0 -3px 0 #2b2b2b,
-    3px 3px 0 #2b2b2b,
-    -3px -3px 0 #2b2b2b,
-    3px -3px 0 #2b2b2b,
-    -3px 3px 0 #2b2b2b,
-    0 8px 0 #2b2b2b;
+    calc(3 * var(--px)) 0 0 #2b2b2b,
+    calc(-3 * var(--px)) 0 0 #2b2b2b,
+    0 calc(3 * var(--px)) 0 #2b2b2b,
+    0 calc(-3 * var(--px)) 0 #2b2b2b,
+    calc(3 * var(--px)) calc(3 * var(--px)) 0 #2b2b2b,
+    calc(-3 * var(--px)) calc(-3 * var(--px)) 0 #2b2b2b,
+    calc(3 * var(--px)) calc(-3 * var(--px)) 0 #2b2b2b,
+    calc(-3 * var(--px)) calc(3 * var(--px)) 0 #2b2b2b,
+    0 calc(8 * var(--px)) 0 #2b2b2b;
 }
 
 /* Z O O in the habitat colors: forest green, desert orange, golden yellow */
@@ -315,23 +320,23 @@ select {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: calc(6 * var(--px));
 }
 
 .pixel-keycap {
   position: relative;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
+  min-width: calc(34 * var(--px));
+  height: calc(34 * var(--px));
+  padding: 0 calc(8 * var(--px));
   display: grid;
   place-items: center;
   background: var(--surface-card);
   color: var(--pixel-ink);
-  border: 2px solid var(--pixel-ink);
-  box-shadow: 0 3px 0 var(--pixel-ink);
+  border: calc(2 * var(--px)) solid var(--pixel-ink);
+  box-shadow: 0 calc(3 * var(--px)) 0 var(--pixel-ink);
   border-radius: 0;
   font-family: 'Silkscreen', 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-size: calc(12.8 * var(--px));
   font-weight: 700;
 }
 
@@ -342,15 +347,15 @@ select {
 
 .pixel-bump-dot {
   position: absolute;
-  bottom: 3px;
-  width: 10px;
-  height: 2px;
+  bottom: calc(3 * var(--px));
+  width: calc(10 * var(--px));
+  height: calc(2 * var(--px));
   background: currentColor;
 }
 
 .dino-kb-selector-row {
   display: flex;
-  gap: 6px;
+  gap: calc(6 * var(--px));
   flex-wrap: wrap;
   justify-content: center;
 }
@@ -358,11 +363,11 @@ select {
 .pixel-pill-choice {
   background: var(--surface-card);
   color: var(--text-muted);
-  border: 2px solid var(--border-subtle);
+  border: calc(2 * var(--px)) solid var(--border-subtle);
   border-radius: 0;
-  padding: 5px 11px;
+  padding: calc(5 * var(--px)) calc(11 * var(--px));
   font-family: 'Silkscreen', 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
+  font-size: calc(11.52 * var(--px));
   font-weight: 700;
   cursor: pointer;
 }
@@ -376,9 +381,9 @@ select {
 /* Dedicated Chrome-Dino Horizon Diorama */
 .dino-horizon-diorama {
   width: 100%;
-  max-width: 920px;
+  max-width: calc(920 * var(--px));
   cursor: pointer;
-  padding: 6px 0;
+  padding: calc(6 * var(--px)) 0;
 }
 
 .dino-horizon-svg {
@@ -444,72 +449,72 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  margin-top: 4px;
+  gap: calc(12 * var(--px));
+  margin-top: calc(4 * var(--px));
 }
 
 .pixel-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: calc(12 * var(--px));
   font-family: 'Silkscreen', monospace;
-  font-size: 1.08rem;
+  font-size: calc(17.28 * var(--px));
   font-weight: 700;
   /* Chibi sprite button: forest green fill, dark outline and a chunky shadow */
   background: #5cb85c;
   color: #2b2b2b;
-  border: 3px solid #2b2b2b;
-  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  border: calc(3 * var(--px)) solid #2b2b2b;
+  box-shadow: calc(5 * var(--px)) calc(5 * var(--px)) 0 var(--pixel-shadow);
   border-radius: 0;
-  padding: 14px 32px;
+  padding: calc(14 * var(--px)) calc(32 * var(--px));
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .pixel-btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--pixel-shadow);
+  transform: translate(calc(-2 * var(--px)), calc(-2 * var(--px)));
+  box-shadow: calc(7 * var(--px)) calc(7 * var(--px)) 0 var(--pixel-shadow);
 }
 
 .pixel-btn-primary:active {
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--pixel-shadow);
+  transform: translate(calc(3 * var(--px)), calc(3 * var(--px)));
+  box-shadow: calc(2 * var(--px)) calc(2 * var(--px)) 0 var(--pixel-shadow);
 }
 
 .dino-secondary-btns {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: calc(10 * var(--px));
   flex-wrap: wrap;
 }
 
 .pixel-btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: calc(7 * var(--px));
   font-family: 'Silkscreen', monospace;
-  font-size: 0.78rem;
+  font-size: calc(12.48 * var(--px));
   font-weight: 700;
   background: var(--surface-card);
   color: var(--pixel-ink);
-  border: 2px solid var(--pixel-ink);
-  box-shadow: 3px 3px 0 var(--pixel-shadow);
+  border: calc(2 * var(--px)) solid var(--pixel-ink);
+  box-shadow: calc(3 * var(--px)) calc(3 * var(--px)) 0 var(--pixel-shadow);
   border-radius: 0;
-  padding: 9px 15px;
+  padding: calc(9 * var(--px)) calc(15 * var(--px));
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
 .pixel-btn-secondary:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--pixel-shadow);
+  transform: translate(calc(-1 * var(--px)), calc(-1 * var(--px)));
+  box-shadow: calc(4 * var(--px)) calc(4 * var(--px)) 0 var(--pixel-shadow);
 }
 
 .pixel-btn-secondary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--pixel-shadow);
+  transform: translate(calc(2 * var(--px)), calc(2 * var(--px)));
+  box-shadow: var(--px) var(--px) 0 var(--pixel-shadow);
 }
 
 /* ==================== TOP NAVBAR ==================== */
@@ -2441,34 +2446,42 @@ dialog::backdrop {
   color: var(--zoo-red-text);
 }
 
-/* ==================== CREDITS ==================== */
-.site-footer {
+/* ==================== CREDITS (title screen only) ==================== */
+.title-credit {
+  margin: calc(22 * var(--px)) 0 0;
   text-align: center;
-  padding: 0 16px 28px;
-  margin-top: -24px;
-}
-
-.site-credit {
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-size: calc(12 * var(--px));
+  font-weight: 400;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
-.site-credit a {
-  color: var(--text-main);
+.title-credit a {
+  color: var(--pixel-ink);
   font-weight: 700;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: calc(2 * var(--px));
+  text-underline-offset: calc(3 * var(--px));
 }
 
-.site-credit a:hover,
-.site-credit a:focus-visible {
+.title-credit a:hover,
+.title-credit a:focus-visible {
   color: var(--zoo-orange);
 }
 
-.title-credit {
-  text-align: center;
-  margin-top: 20px;
+/* Lucide icons on the title screen follow its design pixel */
+.pixel-btn-primary > svg {
+  width: calc(19 * var(--px));
+  height: calc(19 * var(--px));
+}
+
+.pixel-btn-secondary > svg {
+  width: calc(15 * var(--px));
+  height: calc(15 * var(--px));
+}
+
+.pixel-icon-btn > svg {
+  width: calc(17 * var(--px));
+  height: calc(17 * var(--px));
 }
