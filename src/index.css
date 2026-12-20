@@ -1182,10 +1182,12 @@ select {
 }
 
 .metric-value {
-  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
+  /* Press Start 2P draws every digit with clear gaps; Silkscreen's bold 4 turned into a blob */
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
   color: var(--pixel-ink);
 }
 
@@ -2023,8 +2025,10 @@ select {
 }
 
 .result-stats-strip strong {
-  font-family: 'Silkscreen', monospace;
-  font-size: 1.05rem;
+  font-family: 'Press Start 2P', 'Silkscreen', monospace;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .result-cta-row {
