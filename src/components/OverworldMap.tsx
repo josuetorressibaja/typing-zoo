@@ -4,10 +4,38 @@ import { getLessonNewKeys, getWorldLessons, LESSONS, WORLD_IDS, WORLD_INFO } fro
 import { isGameFinished, isWorldCleared, isWorldUnlocked } from '../data/animals';
 import { isLessonUnlocked } from '../utils/gamification';
 import { useTranslations } from '../i18n';
-import { AnimalAvatarSvg, AnimalMapGraphic } from './AnimalSprite';
+import { AnimalAvatarSvg, AnimalMapGraphic, PIXEL_GRIDS } from './AnimalSprite';
 import { CharacterSelectorBar } from './CharacterSelectorBar';
 import { OUTLINE, PixelArt, SCENERY, Scenery, SceneryId, ZOO_COLORS } from './PixelArt';
 import { Decor, SCENE, WORLD_SCENES, stagePositions } from './worldScenes';
+
+/** Room between the companion's feet and the top of the stage tile, in map units */
+const HERO_GAP = 3;
+
+/**
+ * Shift that puts the drawn pixels of an animal (not its whole 16x16 grid, which has
+ * empty margins) centered on x = 0 with its feet on y = 0.
+ */
+function spriteOffset(animal: AnimalId): { x: number; y: number } {
+  const rows = (PIXEL_GRIDS[animal] ?? PIXEL_GRIDS.turtle).rows;
+  let minCol = Infinity;
+  let maxCol = -Infinity;
+  let maxRow = -1;
+  rows.forEach((row, r) => {
+    [...row].forEach((ch, c) => {
+      if (ch === '.') return;
+      minCol = Math.min(minCol, c);
+      maxCol = Math.max(maxCol, c);
+      maxRow = r;
+    });
+  });
+  if (maxRow < 0) return { x: 0, y: 0 };
+  // AnimalMapGraphic draws pixel (c, r) at (-21 + c * 2.6, -20 + r * 2.6)
+  const PX = 2.6;
+  const center = -21 + ((minCol + maxCol + 1) / 2) * PX;
+  const feet = -20 + (maxRow + 1) * PX;
+  return { x: -center, y: -feet };
+}
 import { Lock, Play, Star } from 'lucide-react';
 
 interface OverworldMapProps {
@@ -138,6 +166,8 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
   const nextWorld = visibleWorlds[visibleWorlds.indexOf(viewWorld) + 1];
   const selectedPos =
     selectedLesson.world === viewWorld ? positions[worldStages.findIndex((l) => l.id === selectedLesson.id)] : null;
+  const heroOffset = useMemo(() => spriteOffset(selectedAnimal), [selectedAnimal]);
+  const selectedHalf = selectedLesson.stageMode === 'boss' ? 17 : 14;
 
   return (
     <section className="overworld-wrapper" aria-label={t.map_aria_label}>
@@ -320,19 +350,6 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
                 }}
                 style={{ cursor: unlocked ? 'pointer' : 'not-allowed' }}
               >
-                {isSelected && (
-                  <rect
-                    x={-half - 7}
-                    y={-half - 7}
-                    width={(half + 7) * 2}
-                    height={(half + 7) * 2}
-                    fill="none"
-                    stroke="var(--pixel-ink)"
-                    strokeWidth="3"
-                    strokeDasharray="6 4"
-                  />
-                )}
-
                 {isBoss && renderPixelBossLandmark(scene.landmark, unlocked, cleared)}
 
                 <PixelArt grid={SCENERY.tile} anchor="center" px={(half * 2) / 12} colors={{ F: nodeColor }} />
@@ -365,7 +382,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
             <g
               className="map-hero-avatar"
               style={{
-                transform: `translate(${selectedPos.x}px, ${selectedPos.y - 34}px)`,
+                transform: `translate(${selectedPos.x + heroOffset.x}px, ${selectedPos.y - selectedHalf - HERO_GAP + heroOffset.y}px)`,
                 transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
                 pointerEvents: 'none',
               }}
