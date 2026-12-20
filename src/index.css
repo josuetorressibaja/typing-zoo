@@ -1,13 +1,13 @@
-/* Silkscreen's bold 4 is a solid blob that doesn't read as a 4. This face swaps in
-   the regular 4 (the browser thickens it to match the bold digits) and nothing else;
-   put it first in every Silkscreen stack. */
+/* Silkscreen's bold 4 and % are solid blobs (the % looks like a Z). This face swaps
+   in the regular glyphs (the browser thickens them to match the bold ones) and nothing
+   else; put it first in every Silkscreen stack. */
 @font-face {
   font-family: 'Silkscreen Four';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url(https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNlaw.woff2) format('woff2');
-  unicode-range: U+0034;
+  unicode-range: U+0025, U+0034;
 }
 
 /* ==================== CHROME-DINO MONOCHROME + SUBTLE BIOME TINT SYSTEM ==================== */
