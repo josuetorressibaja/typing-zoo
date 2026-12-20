@@ -3,7 +3,7 @@ import { FingerId, KeyboardLayoutId, KeyDef, Language, SoundProfile } from '../t
 import { FINGER_INFO, KEYBOARD_LAYOUTS } from '../data/keyboards';
 import { soundEngine } from '../utils/sound';
 import { AnimalAvatarSvg } from './AnimalSprite';
-import { ArrowLeft, ArrowRight, Check, Pause, Play } from 'lucide-react';
+import { ArrowLeft, Check, Pause, Play } from 'lucide-react';
 
 interface OnboardingPrologueProps {
   lang: Language;
@@ -29,7 +29,7 @@ interface PositionedKey extends KeyDef {
  * BEFORE they enter any level — with minimal micro-captions and zero walls of text:
  *  - Scene 0: Choose your physical keyboard & watch Ñ / ; / ´ morph live
  *  - Scene 1: Step-by-step interactive finger placement (F&J bumps -> D&K -> S&L -> A&Ñ/; -> Space + Eyes Up!)
- *  - Scene 2: Animated Snap-Back Magnet & Opposite-Hand Shift (+ Dead-Key ´ for Spanish KB)
+ *  - Scene 2: Three key moves (reach and return, opposite-hand Shift, two-tap accents), each with a little screen showing what gets typed
  *  - Scene 3: Animated Zoo Progression (Accuracy Gate -> Beat Countdown Timer -> Unlock Biome Animals!)
  */
 export const OnboardingPrologue: React.FC<OnboardingPrologueProps> = ({
@@ -60,6 +60,22 @@ export const OnboardingPrologue: React.FC<OnboardingPrologueProps> = ({
     }, 650);
     return () => window.clearInterval(t);
   }, [paused]);
+
+  // Enter goes to the next step, and on the last one into the map.
+  // A focused button already handles Enter itself, so leave those alone.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.isComposing || e.repeat) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest('button, a, select, textarea')) return;
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      if (scene < 3) setScene((s) => Math.min(3, s + 1) as 0 | 1 | 2 | 3);
+      else onFinishOnboarding();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [scene, onFinishOnboarding]);
 
   // Reset finger calibration when keyboard layout changes
   useEffect(() => {
@@ -194,7 +210,7 @@ export const OnboardingPrologue: React.FC<OnboardingPrologueProps> = ({
   const sceneTitles =
     lang === 'es'
       ? ['① Tu Teclado', '② Tus 10 Dedos', '③ Movimientos', '④ Reglas del Zoo']
-      : ['① Your Keyboard', '② Place 10 Fingers', '③ Finger Rules', '④ Zoo Rules'];
+      : ['① Your Keyboard', '② Place 10 Fingers', '③ Key Moves', '④ Zoo Rules'];
 
   return (
     <section
@@ -526,191 +542,170 @@ export const OnboardingPrologue: React.FC<OnboardingPrologueProps> = ({
         </div>
       )}
 
-      {/* ==================== SCENE 2: ANIMATED FINGER RULES (SNAP-BACK + SHIFT + ACCENT) ==================== */}
+      {/* ==================== SCENE 2: THREE KEY MOVES, EACH WITH A SCREEN SHOWING WHAT GETS TYPED ==================== */}
       {scene === 2 && (
         <div className="prologue-scene-body">
           <h2 className="prologue-visual-heading">
             {lang === 'es'
-              ? '3 movimientos clave (mira las animaciones)'
-              : '3 golden finger rules (watch the animations)'}
+              ? '3 movimientos clave: mira qué se escribe en cada pantallita'
+              : '3 key moves: watch what each little screen types'}
           </h2>
 
           <div className="mini-animations-grid-3">
-            {/* Mini-Anim 1: Snap-Back Magnet to Home Row */}
-            <div className="mini-anim-card">
-              <span className="mini-anim-tag">
-                {lang === 'es' ? 'Estira y Vuelve a Base' : 'Reach & Snap Back'}
-              </span>
-              <svg viewBox="0 0 240 165" className="mini-anim-svg">
-                {/* Top key R */}
-                <rect x="92" y="18" width="56" height="46" rx="9" fill={tick % 2 === 1 ? '#5cb85c' : 'var(--surface-key)'} stroke="#5cb85c" strokeWidth="2.5" />
-                <text x="120" y="47" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  R
-                </text>
-                {/* Home key F• */}
-                <rect x="92" y="96" width="56" height="46" rx="9" fill="rgba(92,184,92,0.22)" stroke="#f4c430" strokeWidth="2.5" />
-                <text x="120" y="124" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  F•
-                </text>
-                <path d="M 80 118 Q 62 78 82 42" fill="none" stroke="#f4c430" strokeWidth="2.5" strokeDasharray="5 4" />
-                <path d="M 160 42 Q 178 78 158 118" fill="none" stroke="#38bdf8" strokeWidth="2.5" strokeDasharray="5 4" />
-                {/* Animated Finger */}
-                <g
-                  className="animated-finger-node"
-                  style={{
-                    transform: `translate(120px, ${tick % 2 === 1 ? 42 : 118}px)`,
-                  }}
-                >
-                  <rect x="-12" y="-8" width="24" height="48" rx="12" fill="#5cb85c" fillOpacity="0.65" stroke="#ffffff" strokeWidth="2" />
-                  <circle cx="0" cy="2" r="5.5" fill="#ffffff" />
-                </g>
-              </svg>
-            </div>
-
-            {/* Mini-Anim 2: Opposite-Hand Shift */}
-            <div className="mini-anim-card">
-              <span className="mini-anim-tag">
-                ⇧ {lang === 'es' ? 'Shift de Mano Contraria' : 'Opposite-Hand Shift'}
-              </span>
-              <svg viewBox="0 0 240 165" className="mini-anim-svg">
-                {/* Left side */}
-                <rect
-                  x="22"
-                  y="32"
-                  width="54"
-                  height="44"
-                  rx="8"
-                  fill={tick % 2 === 0 ? '#f43f5e' : 'var(--surface-key)'}
-                  stroke="#f43f5e"
-                  strokeWidth="2"
-                />
-                <text x="49" y="60" textAnchor="middle" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  A
-                </text>
-
-                <rect
-                  x="16"
-                  y="96"
-                  width="74"
-                  height="42"
-                  rx="8"
-                  fill={tick % 2 === 1 ? '#3b82f6' : 'var(--surface-key)'}
-                  stroke="#3b82f6"
-                  strokeWidth="2"
-                />
-                <text x="53" y="122" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  ⇧ IZQ
-                </text>
-
-                {/* Right side */}
-                <rect
-                  x="164"
-                  y="32"
-                  width="54"
-                  height="44"
-                  rx="8"
-                  fill={tick % 2 === 1 ? '#06b6d4' : 'var(--surface-key)'}
-                  stroke="#06b6d4"
-                  strokeWidth="2"
-                />
-                <text x="191" y="60" textAnchor="middle" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  M
-                </text>
-
-                <rect
-                  x="150"
-                  y="96"
-                  width="74"
-                  height="42"
-                  rx="8"
-                  fill={tick % 2 === 0 ? '#ec4899' : 'var(--surface-key)'}
-                  stroke="#ec4899"
-                  strokeWidth="2"
-                />
-                <text x="187" y="122" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                  DER ⇧
-                </text>
-
-                {/* Diagonal cross chord line */}
-                {tick % 2 === 0 ? (
-                  <line x1="65" y1="62" x2="165" y2="108" stroke="#f4c430" strokeWidth="3" strokeDasharray="5 4" />
-                ) : (
-                  <line x1="175" y1="62" x2="75" y2="108" stroke="#38bdf8" strokeWidth="3" strokeDasharray="5 4" />
-                )}
-              </svg>
-            </div>
-
-            {/* Mini-Anim 3: Dead-Key Tilde (ES) OR Punctuation Flow (EN-US) */}
-            <div className="mini-anim-card">
-              <span className="mini-anim-tag">
-                {isSpanishKb
-                  ? lang === 'es'
-                    ? '´ ① Toca Tilde → ② Vocal'
-                    : '´ ① Tap Accent → ② Vowel'
-                  : lang === 'es'
-                  ? 'Mira una palabra adelante'
-                  : 'Read One Word Ahead'}
-              </span>
-              <svg viewBox="0 0 240 165" className="mini-anim-svg">
-                {isSpanishKb ? (
-                  <>
-                    <rect
-                      x="30"
-                      y="48"
-                      width="56"
-                      height="50"
-                      rx="9"
-                      fill={tick % 3 === 0 ? '#ec4899' : 'var(--surface-key)'}
-                      stroke="#ec4899"
-                      strokeWidth="2.2"
-                    />
-                    <text x="58" y="80" textAnchor="middle" fontSize="22" fontWeight="800" fill="var(--text-main)">
-                      ´
+            {/* Move 1: reach for a key and come straight back to the home row */}
+            {(() => {
+              const phase = tick % 4; // 0 on F, 1 reach and press R, 2 back on F, 3 rest
+              const onR = phase === 1;
+              const typed = phase === 0 ? '' : 'r';
+              return (
+                <div className="mini-anim-card">
+                  <span className="mini-anim-tag">
+                    {lang === 'es' ? '① Estira y vuelve a casa' : '① Reach, then go home'}
+                  </span>
+                  <svg viewBox="0 0 240 190" className="mini-anim-svg" aria-hidden="true">
+                    <text x="120" y="14" textAnchor="middle" fontSize="11" fontWeight="800" fill={onR ? '#e08a3c' : 'var(--zoo-green-text)'} fontFamily="JetBrains Mono, monospace">
+                      {onR
+                        ? lang === 'es' ? 'ESTIRA A LA R' : 'REACH TO R'
+                        : lang === 'es' ? 'DE VUELTA EN F' : 'BACK ON F'}
                     </text>
-                    <text x="58" y="36" textAnchor="middle" fontSize="11" fontWeight="800" fill="#f4c430">
-                      ①
+                    <rect x="92" y="24" width="56" height="44" fill={onR ? '#e08a3c' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                    <rect x="92" y="86" width="56" height="44" fill={onR ? 'var(--surface-key)' : 'rgba(92,184,92,0.35)'} stroke="var(--border-subtle)" />
+                    <path d="M 82 108 Q 66 78 82 48" fill="none" stroke="#e08a3c" strokeWidth="2.5" strokeDasharray="5 4" />
+                    <path d="M 158 48 Q 174 78 158 108" fill="none" stroke="#5cb85c" strokeWidth="2.5" strokeDasharray="5 4" />
+                    {/* Fingertip under the letters, so they stay readable */}
+                    <g className="animated-finger-node" style={{ transform: `translate(120px, ${onR ? 46 : 108}px)` }}>
+                      <rect x="-14" y="-12" width="28" height="24" fill="#5cb85c" fillOpacity="0.55" stroke="#ffffff" strokeWidth="2" />
+                    </g>
+                    <text x="120" y="52" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">R</text>
+                    <text x="120" y="114" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">F</text>
+                    <rect x="111" y="123" width="18" height="3" fill="var(--text-main)" />
+                    <rect x="40" y="148" width="160" height="34" fill="#2b2b2b" stroke="var(--border-subtle)" />
+                    <text x="54" y="171" fontSize="15" fontWeight="800" fill="#4ade80" fontFamily="JetBrains Mono, monospace">
+                      {'> '}{typed}{phase === 0 ? '_' : ''}
                     </text>
+                  </svg>
+                  <p className="mini-anim-caption">
+                    {lang === 'es'
+                      ? 'El dedo sale de su tecla base solo para pulsar y regresa enseguida.'
+                      : 'A finger leaves its home key only to press, then comes right back.'}
+                  </p>
+                </div>
+              );
+            })()}
 
-                    <text x="108" y="78" textAnchor="middle" fontSize="18" fill="var(--text-muted)">
-                      +
+            {/* Move 2: capitals hold Shift with the opposite hand */}
+            {(() => {
+              const capitalA = tick % 4 < 2; // A uses right Shift, M uses left Shift
+              const pressed = tick % 2 === 1;
+              const letterX = capitalA ? 49 : 191;
+              const shiftX = capitalA ? 187 : 53;
+              return (
+                <div className="mini-anim-card">
+                  <span className="mini-anim-tag">
+                    {lang === 'es' ? '② Mayúsculas: la otra mano' : '② Capitals: the other hand'}
+                  </span>
+                  <svg viewBox="0 0 240 190" className="mini-anim-svg" aria-hidden="true">
+                    <text x="120" y="14" textAnchor="middle" fontSize="11" fontWeight="800" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace">
+                      {lang === 'es' ? 'MANO IZQ.' : 'LEFT HAND'}
+                      {'   ·   '}
+                      {lang === 'es' ? 'MANO DER.' : 'RIGHT HAND'}
                     </text>
+                    <line x1="120" y1="22" x2="120" y2="136" stroke="var(--border-subtle)" strokeWidth="2" strokeDasharray="3 4" />
+                    <rect x="22" y="30" width="54" height="42" fill={capitalA && pressed ? '#f43f5e' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                    <text x="49" y="57" textAnchor="middle" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">A</text>
+                    <rect x="164" y="30" width="54" height="42" fill={!capitalA && pressed ? '#06b6d4' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                    <text x="191" y="57" textAnchor="middle" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">M</text>
+                    <rect x="16" y="92" width="74" height="40" fill={!capitalA ? '#3b82f6' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                    <text x="53" y="117" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">⇧ Shift</text>
+                    <rect x="150" y="92" width="74" height="40" fill={capitalA ? '#ec4899' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                    <text x="187" y="117" textAnchor="middle" fontSize="12" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">Shift ⇧</text>
+                    <line x1={letterX} y1="72" x2={shiftX} y2="92" stroke="#f4c430" strokeWidth="3" strokeDasharray="5 4" />
+                    <rect x="40" y="148" width="160" height="34" fill="#2b2b2b" stroke="var(--border-subtle)" />
+                    <text x="54" y="171" fontSize="15" fontWeight="800" fill="#4ade80" fontFamily="JetBrains Mono, monospace">
+                      {'> '}{pressed ? (capitalA ? 'A' : 'M') : '_'}
+                    </text>
+                  </svg>
+                  <p className="mini-anim-caption">
+                    {lang === 'es'
+                      ? 'Una mano sostiene Shift y la otra pulsa la letra: A usa el Shift derecho, M el izquierdo.'
+                      : 'One hand holds Shift while the other presses the letter: A uses the right Shift, M the left.'}
+                  </p>
+                </div>
+              );
+            })()}
 
-                    <rect
-                      x="130"
-                      y="48"
-                      width="56"
-                      height="50"
-                      rx="9"
-                      fill={tick % 3 === 1 ? '#5cb85c' : 'var(--surface-key)'}
-                      stroke="#5cb85c"
-                      strokeWidth="2.2"
-                    />
-                    <text x="158" y="79" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                      {tick % 3 === 2 ? 'Á' : 'A'}
-                    </text>
-                    <text x="158" y="36" textAnchor="middle" fontSize="11" fontWeight="800" fill="#4ade80">
-                      {tick % 3 === 2 ? '✓ Á!' : '②'}
-                    </text>
-                  </>
-                ) : (
-                  <>
-                    <rect x="20" y="55" width="200" height="52" rx="10" fill="var(--surface-key)" stroke="var(--border-subtle)" strokeWidth="2" />
-                    <text x="42" y="87" fontSize="17" fontWeight="800" fill="#4ade80" fontFamily="JetBrains Mono, monospace">
-                      fast
-                    </text>
-                    <text x="98" y="87" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">
-                      flow
-                    </text>
-                    <circle
-                      cx={tick % 2 === 0 ? 118 : 168}
-                      cy="42"
-                      r="12"
-                      fill="#38bdf8"
-                    />
-                  </>
-                )}
-              </svg>
-            </div>
+            {/* Move 3: accents are two taps (Spanish keyboards); reading ahead on US keyboards */}
+            {isSpanishKb ? (
+              (() => {
+                const phase = tick % 4; // 0 nothing, 1 accent key tapped, 2 vowel tapped, 3 done
+                const screen = phase === 0 ? '_' : phase === 1 ? '´' : 'á';
+                return (
+                  <div className="mini-anim-card">
+                    <span className="mini-anim-tag">
+                      {lang === 'es' ? '③ Tildes: dos toques' : '③ Accents: two taps'}
+                    </span>
+                    <svg viewBox="0 0 240 190" className="mini-anim-svg" aria-hidden="true">
+                      <text x="58" y="22" textAnchor="middle" fontSize="11" fontWeight="800" fill={phase === 1 ? '#ec4899' : 'var(--text-muted)'} fontFamily="JetBrains Mono, monospace">
+                        {lang === 'es' ? '1º TILDE' : '1st ACCENT'}
+                      </text>
+                      <rect x="30" y="34" width="56" height="50" fill={phase === 1 ? '#ec4899' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                      <text x="58" y="68" textAnchor="middle" fontSize="24" fontWeight="800" fill="var(--text-main)">´</text>
+                      <text x="120" y="66" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--text-muted)">→</text>
+                      <text x="182" y="22" textAnchor="middle" fontSize="11" fontWeight="800" fill={phase === 2 ? 'var(--zoo-green-text)' : 'var(--text-muted)'} fontFamily="JetBrains Mono, monospace">
+                        {lang === 'es' ? '2º VOCAL' : '2nd VOWEL'}
+                      </text>
+                      <rect x="154" y="34" width="56" height="50" fill={phase === 2 ? '#5cb85c' : 'var(--surface-key)'} stroke="var(--border-subtle)" />
+                      <text x="182" y="66" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">A</text>
+                      <text x="120" y="118" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace">
+                        {phase === 1
+                          ? lang === 'es' ? 'la tilde espera a la vocal…' : 'the accent waits for a vowel…'
+                          : phase >= 2
+                          ? lang === 'es' ? '¡se juntan en una sola letra!' : 'they join into one letter!'
+                          : lang === 'es' ? 'no se mantiene: se suelta' : "don't hold it: tap and release"}
+                      </text>
+                      <rect x="40" y="148" width="160" height="34" fill="#2b2b2b" stroke="var(--border-subtle)" />
+                      <text x="54" y="171" fontSize="15" fontWeight="800" fill={phase === 1 ? '#fbbf24' : '#4ade80'} fontFamily="JetBrains Mono, monospace">
+                        {'> '}{screen}
+                      </text>
+                    </svg>
+                    <p className="mini-anim-caption">
+                      {lang === 'es'
+                        ? 'Toca la tecla ´ y suéltala; no aparece nada hasta que pulsas la vocal: ´ + a = á.'
+                        : 'Tap the ´ key and let go; nothing shows until you press the vowel: ´ + a = á.'}
+                    </p>
+                  </div>
+                );
+              })()
+            ) : (
+              (() => {
+                const ahead = tick % 2 === 1;
+                return (
+                  <div className="mini-anim-card">
+                    <span className="mini-anim-tag">
+                      {lang === 'es' ? '③ Lee una palabra adelante' : '③ Read one word ahead'}
+                    </span>
+                    <svg viewBox="0 0 240 190" className="mini-anim-svg" aria-hidden="true">
+                      <text x="120" y="22" textAnchor="middle" fontSize="11" fontWeight="800" fill="var(--text-muted)" fontFamily="JetBrains Mono, monospace">
+                        {lang === 'es' ? 'TUS OJOS' : 'YOUR EYES'}
+                      </text>
+                      <circle cx={ahead ? 176 : 92} cy="44" r="10" fill="#38bdf8" className="animated-finger-node" />
+                      <rect x="20" y="64" width="200" height="50" fill="var(--surface-key)" stroke="var(--border-subtle)" />
+                      <text x="44" y="96" fontSize="17" fontWeight="800" fill="#4ade80" fontFamily="JetBrains Mono, monospace">fast</text>
+                      <text x="150" y="96" fontSize="17" fontWeight="800" fill="var(--text-main)" fontFamily="JetBrains Mono, monospace">flow</text>
+                      <rect x="40" y="148" width="160" height="34" fill="#2b2b2b" stroke="var(--border-subtle)" />
+                      <text x="54" y="171" fontSize="15" fontWeight="800" fill="#4ade80" fontFamily="JetBrains Mono, monospace">
+                        {'> '}{ahead ? 'fast fl' : 'fas'}
+                      </text>
+                    </svg>
+                    <p className="mini-anim-caption">
+                      {lang === 'es'
+                        ? 'Mientras tus dedos terminan una palabra, tus ojos ya leen la siguiente.'
+                        : 'While your fingers finish one word, your eyes already read the next.'}
+                    </p>
+                  </div>
+                );
+              })()
+            )}
           </div>
         </div>
       )}
@@ -807,12 +802,12 @@ export const OnboardingPrologue: React.FC<OnboardingPrologueProps> = ({
             onClick={() => setScene((s) => Math.min(3, s + 1) as 0 | 1 | 2 | 3)}
           >
             {lang === 'es' ? 'Siguiente paso' : 'Next step'}
-            <ArrowRight size={18} />
+            <kbd className="enter-kbd">↵</kbd>
           </button>
         ) : (
           <button type="button" className="chunky-go-btn" onClick={onFinishOnboarding}>
             {lang === 'es' ? '¡Entrar al Mapa del Zoo!' : 'Enter the Zoo Map!'}
-            <ArrowRight size={20} />
+            <kbd className="enter-kbd">↵</kbd>
           </button>
         )}
       </div>

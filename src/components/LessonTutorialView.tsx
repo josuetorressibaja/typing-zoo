@@ -371,7 +371,9 @@ export const LessonTutorialView: React.FC<LessonTutorialViewProps> = ({
         onKeyDown={(e) => {
           if (e.key === 'Enter' && !e.nativeEvent.isComposing && e.keyCode !== 229) {
             e.preventDefault();
-            onStartLesson();
+            // Enter walks through the steps, and on the last one starts the stage
+            if (step < 2) setStep((step + 1) as 0 | 1 | 2);
+            else onStartLesson();
           }
         }}
       />
@@ -432,7 +434,7 @@ export const LessonTutorialView: React.FC<LessonTutorialViewProps> = ({
           </button>
 
           <button type="button" className="btn-primary-play compact-play" onClick={onStartLesson}>
-            {lang === 'es' ? 'Jugar ya' : 'Skip & Play'} <kbd className="enter-kbd">↵</kbd>
+            {lang === 'es' ? 'Jugar ya' : 'Skip & Play'}
           </button>
         </div>
       </div>
@@ -458,6 +460,12 @@ export const LessonTutorialView: React.FC<LessonTutorialViewProps> = ({
               {stepLabels[idx]}
             </button>
           ))}
+          <span className="enter-step-hint">
+            <kbd className="enter-kbd">↵</kbd>
+            {step < 2
+              ? lang === 'es' ? 'siguiente' : 'next'
+              : lang === 'es' ? 'jugar' : 'play'}
+          </span>
         </div>
 
         <div className="micro-caption-and-keys" onClick={() => inputRef.current?.focus()}>
