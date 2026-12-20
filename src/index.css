@@ -1,3 +1,15 @@
+/* Silkscreen's bold 4 is a solid blob that doesn't read as a 4. This face swaps in
+   the regular 4 (the browser thickens it to match the bold digits) and nothing else;
+   put it first in every Silkscreen stack. */
+@font-face {
+  font-family: 'Silkscreen Four';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/silkscreen/v6/m8JXjfVPf62XiF7kO-i9YLNlaw.woff2) format('woff2');
+  unicode-range: U+0034;
+}
+
 /* ==================== CHROME-DINO MONOCHROME + SUBTLE BIOME TINT SYSTEM ==================== */
 :root {
   /* Day Mode: the same soft cool grays as the portfolio instead of pure white,
@@ -335,7 +347,7 @@ select {
   border: calc(2 * var(--px)) solid var(--pixel-ink);
   box-shadow: 0 calc(3 * var(--px)) 0 var(--pixel-ink);
   border-radius: 0;
-  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', 'JetBrains Mono', monospace;
   font-size: calc(12.8 * var(--px));
   font-weight: 700;
 }
@@ -366,7 +378,7 @@ select {
   border: calc(2 * var(--px)) solid var(--border-subtle);
   border-radius: 0;
   padding: calc(5 * var(--px)) calc(11 * var(--px));
-  font-family: 'Silkscreen', 'JetBrains Mono', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', 'JetBrains Mono', monospace;
   font-size: calc(11.52 * var(--px));
   font-weight: 700;
   cursor: pointer;
@@ -458,7 +470,7 @@ select {
   align-items: center;
   justify-content: center;
   gap: calc(12 * var(--px));
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: calc(17.28 * var(--px));
   font-weight: 700;
   /* Chibi sprite button: forest green fill, dark outline and a chunky shadow */
@@ -494,7 +506,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: calc(7 * var(--px));
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: calc(12.48 * var(--px));
   font-weight: 700;
   background: var(--surface-card);
@@ -604,7 +616,7 @@ select {
 }
 
 .brand-text {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -620,7 +632,7 @@ select {
   background: none;
   border: 2px solid transparent;
   color: var(--text-muted);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.78rem;
   font-weight: 700;
   padding: 6px 10px;
@@ -814,7 +826,7 @@ select {
 }
 
 .world-tab-num {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-weight: 700;
   font-size: 0.72rem;
 }
@@ -922,7 +934,7 @@ select {
 .stage-code-pill {
   background: var(--pixel-ink);
   color: var(--bg-page);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-weight: 700;
   font-size: 0.74rem;
   padding: 4px 9px;
@@ -935,7 +947,7 @@ select {
   flex-wrap: wrap;
   gap: 10px;
   margin: 0 0 10px;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1.08rem;
   font-weight: 700;
 }
@@ -969,7 +981,7 @@ select {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.84rem;
   font-weight: 700;
   background: var(--zoo-green);
@@ -1059,7 +1071,7 @@ select {
 .stage-tag-chip {
   background: var(--pixel-ink);
   color: var(--bg-page);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.74rem;
   font-weight: 700;
   padding: 3px 8px;
@@ -1072,7 +1084,7 @@ select {
 }
 
 .stage-banner-name {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.9rem;
 }
 
@@ -1168,7 +1180,7 @@ select {
 }
 
 .metric-label {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -1213,7 +1225,7 @@ select {
 }
 
 .metric-rank-title {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 10px;
@@ -1390,7 +1402,7 @@ select {
 }
 
 .kb-active-dist-tag {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.72rem;
   color: var(--text-muted);
   background: var(--surface-elevated);
@@ -1525,7 +1537,7 @@ select {
 .anim-stage-title,
 .prologue-visual-heading {
   margin: 0;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1.05rem;
   font-weight: 700;
 }
@@ -1555,7 +1567,7 @@ select {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 5px 8px;
@@ -1616,7 +1628,7 @@ select {
   border: 2px solid var(--border-subtle);
   background: var(--surface-card);
   color: var(--text-muted);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   padding: 6px 11px;
   border-radius: 0;
   font-size: 0.72rem;
@@ -1814,7 +1826,7 @@ select {
 }
 
 .pkb-title {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-weight: 700;
   font-size: 0.8rem;
 }
@@ -1886,7 +1898,7 @@ select {
 }
 
 .mini-anim-tag {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
@@ -1930,7 +1942,7 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.86rem;
   font-weight: 700;
   background: var(--zoo-green);
@@ -1996,7 +2008,7 @@ select {
 
 .result-title-block h3 {
   margin: 0;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2094,13 +2106,13 @@ select {
   align-items: center;
   gap: 8px;
   color: var(--text-muted);
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.78rem;
   margin-bottom: 8px;
 }
 
 .stat-big-num {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1.9rem;
   font-weight: 700;
 }
@@ -2144,7 +2156,7 @@ select {
 
 .stat-panel-card h3 {
   margin: 0 0 8px;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -2219,7 +2231,7 @@ select {
 }
 
 .ach-title {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -2247,7 +2259,7 @@ select {
 }
 
 .history-table th {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   color: var(--text-muted);
   font-size: 0.72rem;
 }
@@ -2297,7 +2309,7 @@ dialog::backdrop {
 
 .modal-header h1 {
   margin: 0;
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 1rem;
   font-weight: 700;
 }
@@ -2376,7 +2388,7 @@ dialog::backdrop {
 
 .setting-group label,
 .setting-label {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.76rem;
   font-weight: 700;
 }
@@ -2492,14 +2504,14 @@ dialog::backdrop {
 }
 
 .toast-label {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--zoo-gold-text);
 }
 
 .toast-title {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
   font-weight: 700;
   font-size: 0.86rem;
 }
@@ -2521,7 +2533,7 @@ dialog::backdrop {
 .title-credit {
   margin: calc(22 * var(--px)) 0 0;
   text-align: center;
-  font-family: 'Silkscreen', 'Press Start 2P', monospace;
+  font-family: 'Silkscreen Four', 'Silkscreen', 'Press Start 2P', monospace;
   font-size: calc(12 * var(--px));
   font-weight: 400;
   letter-spacing: 0.04em;

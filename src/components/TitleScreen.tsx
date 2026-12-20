@@ -221,7 +221,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
               textAnchor="middle"
               fill="var(--text-muted)"
               fontSize="9.5"
-              fontFamily="Silkscreen, monospace"
+              fontFamily="'Silkscreen Four', Silkscreen, monospace"
             >
               [SPACE]
             </text>

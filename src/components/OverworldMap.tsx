@@ -223,7 +223,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
             fill={world.color}
             fontSize="14"
             fontWeight="700"
-            fontFamily="Silkscreen, monospace"
+            fontFamily="'Silkscreen Four', Silkscreen, monospace"
             stroke="var(--surface-card)"
             strokeWidth="4"
             paintOrder="stroke"
@@ -352,7 +352,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
                 </g>
 
                 {prog && prog.stars > 0 && (
-                  <text y="46" textAnchor="middle" fontSize="10.5" fill="#ca8a04" fontFamily="Silkscreen, monospace">
+                  <text y="46" textAnchor="middle" fontSize="10.5" fill="#ca8a04" fontFamily="'Silkscreen Four', Silkscreen, monospace">
                     {'★'.repeat(prog.stars)}
                   </text>
                 )}
@@ -386,7 +386,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
                 fill="var(--text-main)"
                 fontSize="13"
                 fontWeight="700"
-                fontFamily="Silkscreen, monospace"
+                fontFamily="'Silkscreen Four', Silkscreen, monospace"
               >
                 {t.map_world_locked}
               </text>
