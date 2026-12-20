@@ -290,6 +290,13 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     [lesson, mode, lang, t, targetText, settings.soundProfile, onSessionComplete]
   );
 
+  // Latest typing state for the clock below, so it can read it without restarting.
+  const clockStateRef = useRef({ typed, totalKeystrokes, errorCount, maxCombo, finalizeSession });
+  clockStateRef.current = { typed, totalKeystrokes, errorCount, maxCombo, finalizeSession };
+
+  // The clock only restarts when an attempt starts or ends, not on every keystroke:
+  // otherwise a held key (auto-repeat fires ~30 times a second) kept resetting the
+  // 100 ms tick and the clock froze until the key was released.
   useEffect(() => {
     if (!startedAt || finishedResult) return;
 
@@ -299,21 +306,13 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
 
       if (countdownLimitSec !== null && nowSec >= countdownLimitSec) {
         window.clearInterval(timer);
-        finalizeSession(typed, countdownLimitSec, totalKeystrokes, errorCount, maxCombo, true);
+        const c = clockStateRef.current;
+        c.finalizeSession(c.typed, countdownLimitSec, c.totalKeystrokes, c.errorCount, c.maxCombo, true);
       }
     }, 100);
 
     return () => window.clearInterval(timer);
-  }, [
-    startedAt,
-    finishedResult,
-    countdownLimitSec,
-    typed,
-    totalKeystrokes,
-    errorCount,
-    maxCombo,
-    finalizeSession,
-  ]);
+  }, [startedAt, finishedResult, countdownLimitSec]);
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
