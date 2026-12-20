@@ -286,7 +286,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
       </div>
 
-      <SiteCredit lang={lang} className="site-credit title-credit" />
+      <SiteCredit lang={lang} />
     </section>
   );
 };

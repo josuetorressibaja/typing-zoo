@@ -4,14 +4,9 @@ import { Language } from '../types';
 const AUTHOR_NAME = 'Josué Torres Sibaja';
 const AUTHOR_LINKEDIN = 'https://www.linkedin.com/in/josuetorressibaja/';
 
-/** "Created by" line linking to the author's LinkedIn, as in his other projects */
-export const SiteCredit: React.FC<{ lang: Language; className?: string; withName?: boolean }> = ({
-  lang,
-  className = 'site-credit',
-  withName = false,
-}) => (
-  <p className={className}>
-    {withName && 'Typing Zoo · '}
+/** "Created by" line on the title screen, linking to the author's LinkedIn as in his other projects */
+export const SiteCredit: React.FC<{ lang: Language }> = ({ lang }) => (
+  <p className="title-credit">
     {lang === 'es' ? 'Creado por ' : 'Created by '}
     <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener">
       {AUTHOR_NAME}
