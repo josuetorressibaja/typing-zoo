@@ -517,6 +517,45 @@ select {
   box-shadow: var(--px) var(--px) 0 var(--pixel-shadow);
 }
 
+/* ==================== BIG SCREENS ====================
+   The game is laid out for laptop windows; on big monitors the hub, its dialogs
+   and toasts grow like a browser zoom so they don't look tiny in the middle.
+   The title screen scales itself with --px instead. */
+:root {
+  --ui-zoom: 1;
+}
+
+@media (min-width: 1600px) and (min-height: 860px) {
+  :root {
+    --ui-zoom: 1.15;
+  }
+}
+
+@media (min-width: 1900px) and (min-height: 1000px) {
+  :root {
+    --ui-zoom: 1.3;
+  }
+}
+
+@media (min-width: 2300px) and (min-height: 1180px) {
+  :root {
+    --ui-zoom: 1.4;
+  }
+}
+
+@media (min-width: 2900px) and (min-height: 1500px) {
+  :root {
+    --ui-zoom: 1.8;
+  }
+}
+
+.top-navbar,
+.main-container,
+.native-modal-dialog,
+.achievement-toast {
+  zoom: var(--ui-zoom);
+}
+
 /* ==================== TOP NAVBAR ==================== */
 .top-navbar {
   border-bottom: 2px solid var(--border-subtle);
@@ -1532,6 +1571,16 @@ select {
   font-size: 0.78rem;
 }
 
+.enter-step-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
 .enter-kbd {
   background: rgba(128, 128, 128, 0.25);
   padding: 1px 5px;
@@ -1719,10 +1768,16 @@ select {
   }
 }
 
+.prologue-deck-card {
+  container-type: inline-size;
+}
+
+/* Every step is as tall as the keyboard steps, so the card keeps one size while you move through it */
 .prologue-scene-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-height: calc(33.5cqi + 120px);
 }
 
 .prologue-kb-cards-row {
@@ -1795,6 +1850,7 @@ select {
 }
 
 .mini-animations-grid-3 {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
@@ -1814,7 +1870,17 @@ select {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
+}
+
+.mini-anim-caption {
+  margin: 0;
+  max-width: 300px;
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text-muted);
 }
 
 .mini-anim-tag {
@@ -1826,12 +1892,13 @@ select {
 
 .mini-anim-svg {
   width: 100%;
-  max-width: 240px;
+  max-width: 280px;
   height: auto;
 }
 
 .zoo-unlock-preview-box {
-  height: 155px;
+  flex: 1;
+  min-height: 155px;
   display: flex;
   flex-direction: column;
   align-items: center;

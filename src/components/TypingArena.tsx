@@ -64,7 +64,7 @@ function hopperFootPad(animal: AnimalId): number {
 let measureCtx: CanvasRenderingContext2D | null = null;
 
 /** How far below the top of a letter's box the word's ink starts, in px */
-function inkOffset(word: string, el: HTMLElement): number {
+function inkOffset(word: string, el: HTMLElement, zoom: number): number {
   measureCtx ??= document.createElement('canvas').getContext('2d');
   if (!measureCtx) return 0;
   const style = getComputedStyle(el);
@@ -72,7 +72,7 @@ function inkOffset(word: string, el: HTMLElement): number {
   const m = measureCtx.measureText(word);
   if (!m.fontBoundingBoxAscent) return 0;
   // The box's top sits at the font's ascent above the baseline; the ink starts at the tallest letter.
-  const boxHeight = el.getBoundingClientRect().height;
+  const boxHeight = el.getBoundingClientRect().height / zoom;
   const fontHeight = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
   const ascentInBox = m.fontBoundingBoxAscent + (boxHeight - fontHeight) / 2;
   return Math.max(0, ascentInBox - m.actualBoundingBoxAscent);
@@ -352,6 +352,8 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     const last = charRefs.current[range[1]];
     if (!first || !last) return;
     const base = display.getBoundingClientRect();
+    // On big screens the page is zoomed (--ui-zoom): rects come zoomed, positions are set unzoomed
+    const zoom = display.offsetWidth ? base.width / display.offsetWidth : 1;
     const a = first.getBoundingClientRect();
     const b = last.getBoundingClientRect();
     // A word that wraps onto two lines: center over the letter being typed instead.
@@ -360,10 +362,10 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     const sameLine = Math.abs(a.top - b.top) < 2;
     const centerX = sameLine ? (a.left + b.right) / 2 : (c.left + c.right) / 2;
     const word = targetText.slice(range[0], range[1] + 1);
-    const inkTop = (sameLine ? a.top : c.top) + inkOffset(word, first);
+    const inkTop = ((sameLine ? a.top : c.top) - base.top) / zoom + inkOffset(word, first, zoom);
     setHopperPos({
-      left: centerX - base.left - HOPPER_SIZE / 2,
-      top: inkTop - base.top - HOPPER_SIZE + hopperFootPad(animal) - HOPPER_GAP,
+      left: (centerX - base.left) / zoom - HOPPER_SIZE / 2,
+      top: inkTop - HOPPER_SIZE + hopperFootPad(animal) - HOPPER_GAP,
     });
   }, [animal, targetText, typed.length]);
 
