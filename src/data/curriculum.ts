@@ -1443,6 +1443,10 @@ const STAGES: StageDraft[] = [
       es: 'Mantén la precisión de principio a fin en un texto largo',
       en: 'Keep your accuracy from start to finish in a long text',
     },
+    intro: {
+      es: 'Un texto más largo que los anteriores, para entrenar la resistencia. Lo difícil no es la velocidad, sino mantener la misma precisión en la última frase que en la primera.',
+      en: "A longer text than before, to build endurance. The hard part isn't speed, but keeping the same accuracy in the last sentence as in the first.",
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 40,
@@ -1473,6 +1477,10 @@ const STAGES: StageDraft[] = [
       es: 'Mayúsculas, números y signos en un mismo párrafo',
       en: 'Capitals, numbers and marks in a single paragraph',
     },
+    intro: {
+      es: 'Un párrafo con todo mezclado: mayúsculas, números, preguntas y exclamaciones, como los textos que escribes de verdad. Lee por delante para que nada te tome por sorpresa.',
+      en: 'A paragraph with everything mixed in: capitals, numbers, questions and exclamations, like the texts you type in real life. Read ahead so nothing catches you off guard.',
+    },
     targetKeys: [...COMMON, '1', '2', '3', '5', '?', '!'],
     newKeys: [],
     targetWpm: 41,
@@ -1501,6 +1509,10 @@ const STAGES: StageDraft[] = [
       es: '¡Sigue la corriente sin detenerte hasta la cascada!',
       en: 'Follow the current without stopping, all the way to the waterfall!',
     },
+    intro: {
+      es: 'Contrarreloj con una frase larga y casi sin pausas. Busca un ritmo continuo, como la corriente: si te trabas, sigue adelante sin quedarte en el error.',
+      en: 'A timed stage with one long sentence and almost no pauses. Look for a continuous rhythm, like the current: if you stumble, move on instead of dwelling on it.',
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 42,
@@ -1522,6 +1534,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Tildes, comillas y guiones dentro de un texto largo',
       en: 'Quotes, hyphens and apostrophes inside a long text',
+    },
+    intro: {
+      es: 'Un texto largo con comillas y guiones, los signos que más cortan el ritmo. Relaja los meñiques, que aquí son los que más trabajan, y mantén el paso.',
+      en: 'A long text with quotes and dashes, the marks that break your rhythm the most. Relax your pinkies, which do most of the work here, and keep the pace.',
     },
     targetKeys: [...COMMON, '"', '-', '!'],
     newKeys: [],
@@ -1551,6 +1567,10 @@ const STAGES: StageDraft[] = [
       es: '¡Llega al mar antes de que baje la marea!',
       en: 'Reach the sea before the tide goes out!',
     },
+    intro: {
+      es: 'La última carrera antes del jefe final. Pide más velocidad que cualquier nivel anterior, así que confía en tus dedos y no mires el teclado.',
+      en: "The last sprint before the final boss. It asks for more speed than any stage before it, so trust your fingers and don't look at the keyboard.",
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 44,
@@ -1572,6 +1592,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Jefe final! Supera la Gran Cascada para terminar el juego... y quizá descubrir un secreto',
       en: 'Final boss! Beat the Great Waterfall to finish the game... and maybe find a secret',
+    },
+    intro: {
+      es: 'El jefe final del juego: una frase muy larga con todo lo que aprendiste, desde la fila guía hasta los números. Respira, mantén el ritmo y termina antes de 00:00.',
+      en: 'The final boss of the game: one very long sentence with everything you learned, from the home row to the numbers. Breathe, keep the beat and finish before 00:00.',
     },
     targetKeys: [...VOWELS, '1', '2', '3', ',', '.'],
     newKeys: [],
