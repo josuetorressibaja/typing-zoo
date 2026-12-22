@@ -1105,6 +1105,10 @@ const STAGES: StageDraft[] = [
       es: 'Las sílabas y palabras más comunes, hasta que salgan solas',
       en: 'The most common letter pairs and words, until they flow on their own',
     },
+    intro: {
+      es: 'Desde aquí no hay letras nuevas: ahora entrenas la fluidez. Practicas las palabras y grupos de letras más comunes, para que los dedos los escriban de un solo impulso.',
+      en: 'From here on there are no new letters: now you train fluency. You practice the most common words and letter pairs, so your fingers type them in a single motion.',
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 34,
@@ -1125,6 +1129,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Grupos de tres letras que aparecen en todas partes',
       en: 'Three-letter groups that show up everywhere',
+    },
+    intro: {
+      es: 'Los mismos grupos de tres letras aparecen en muchísimas palabras. Si los escribes como una sola unidad, y no letra por letra, todas esas palabras salen más rápido.',
+      en: 'The same groups of three letters appear in a huge number of words. When you type them as one unit instead of letter by letter, all those words come out faster.',
     },
     targetKeys: COMMON,
     newKeys: [],
@@ -1148,6 +1156,10 @@ const STAGES: StageDraft[] = [
       es: 'Letras dobles sin trabarte: ll, rr, cc, ee, oo',
       en: 'Double letters without stumbling: ll, ss, ff, ee, oo',
     },
+    intro: {
+      es: 'Las letras dobles se pulsan dos veces con el mismo dedo. El truco es dar dos toques cortos y parejos, sin dejar la tecla hundida ni acelerar el segundo.',
+      en: 'Double letters are two presses with the same finger. The trick is two short, even taps, without holding the key down or rushing the second one.',
+    },
     targetKeys: ['l', 'r', 'c', 'e', 'o', 's', 'f', 'p', 'm'],
     newKeys: [],
     targetWpm: 35,
@@ -1170,6 +1182,10 @@ const STAGES: StageDraft[] = [
       es: '¡Salta de nenúfar en nenúfar antes de que el cocodrilo te alcance!',
       en: 'Hop from lily pad to lily pad before the crocodile catches up!',
     },
+    intro: {
+      es: 'Contrarreloj con palabras cortas y muy comunes. Como ya las conoces, intenta no pensar en las letras: mira la palabra completa y déjala salir.',
+      en: 'A timed stage with short, very common words. You already know them, so try not to think about letters: look at the whole word and let it flow.',
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 36,
@@ -1190,6 +1206,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Frases cortas completas, con mayúscula y punto',
       en: 'Short full sentences, with a capital and a period',
+    },
+    intro: {
+      es: 'Frases muy cortas, cada una con mayúscula al inicio y punto al final. Practicas ese cierre y arranque: punto, espacio, Shift y seguir sin pausa.',
+      en: 'Very short sentences, each with a capital at the start and a period at the end. You practice that finish and restart: period, space, Shift, and on without a pause.',
     },
     targetKeys: COMMON,
     newKeys: [],
@@ -1212,6 +1232,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera el Manglar para desbloquear el Bosque y al Oso!',
       en: 'Beat the Mangrove to unlock the Forest and the Bear!',
+    },
+    intro: {
+      es: 'El jefe del Pantano te da frases largas con signos en medio. Si fallas una letra, no te frenes: recupera el ritmo en la palabra siguiente y llega al final antes de 00:00.',
+      en: "The Swamp boss gives you long sentences with marks in the middle. If you miss a letter, don't freeze: get your rhythm back on the next word and reach the end before 00:00.",
     },
     targetKeys: COMMON,
     newKeys: [],
