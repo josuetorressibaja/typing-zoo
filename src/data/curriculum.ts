@@ -947,6 +947,10 @@ const STAGES: StageDraft[] = [
       es: 'Los índices suben dos filas: 4 y 5 a la izquierda, 6 y 7 a la derecha',
       en: 'Index fingers reach two rows up: 4 and 5 on the left, 6 and 7 on the right',
     },
+    intro: {
+      es: 'Subes a la fila de los números. Los índices cubren cuatro: 4 y 5 el izquierdo, 6 y 7 el derecho. Es un salto de dos filas, así que vuelve a F y J después de cada número.',
+      en: "You go up to the number row. Your index fingers cover four numbers: 4 and 5 with the left, 6 and 7 with the right. It's a two-row jump, so return to F and J after each one.",
+    },
     targetKeys: ['4', '5', '6', '7'],
     newKeys: ['4', '5', '6', '7'],
     targetWpm: 29,
@@ -968,6 +972,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Los dedos medios suben a 3 y 8; los anulares, a 2 y 9',
       en: 'Middle fingers reach 3 and 8; ring fingers reach 2 and 9',
+    },
+    intro: {
+      es: 'Los dedos medios toman el 3 y el 8, y los anulares, el 2 y el 9. Cada dedo sube casi en línea recta desde su lugar en la fila guía.',
+      en: 'Your middle fingers take 3 and 8, and your ring fingers take 2 and 9. Each finger goes up almost in a straight line from its place on the home row.',
     },
     targetKeys: ['2', '3', '8', '9', '4', '5', '6', '7'],
     newKeys: ['3', '8', '2', '9'],
@@ -991,6 +999,10 @@ const STAGES: StageDraft[] = [
       es: 'Los meñiques cierran la fila: 1 a la izquierda y 0 a la derecha',
       en: 'Your pinkies finish the row: 1 on the left and 0 on the right',
     },
+    intro: {
+      es: 'Los meñiques cierran la fila con el 1 y el 0. Con ellos ya tienes los diez números, y vas a escribir cantidades y años completos.',
+      en: "Your pinkies finish the row with 1 and 0. That gives you all ten numbers, and you'll type full amounts and years.",
+    },
     targetKeys: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
     newKeys: ['1', '0'],
     targetWpm: 30,
@@ -1012,6 +1024,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Cuenta la manada antes de que cruce el río!',
       en: 'Count the herd before it crosses the river!',
+    },
+    intro: {
+      es: 'Contrarreloj con números dentro de las frases. Lo difícil es pasar de las letras a los números y volver sin perder la posición: usa las marcas de F y J para ubicarte.',
+      en: 'A timed stage with numbers inside sentences. The hard part is going from letters to numbers and back without losing your place: use the ridges on F and J to find it.',
     },
     targetKeys: ['1', '2', '3', '4', '5', '7', '9', '0'],
     newKeys: [],
@@ -1035,6 +1051,10 @@ const STAGES: StageDraft[] = [
       es: 'Precios, descuentos y fechas con Shift sobre los números',
       en: 'Prices, discounts and dates with Shift over the numbers',
     },
+    intro: {
+      es: 'Precios, descuentos y fechas con los símbolos $, % y /. Abajo ves qué dedo usa cada uno y si lleva Shift en tu teclado. Van pegados al número, sin espacio.',
+      en: 'Prices, discounts and dates with the symbols $, % and /. Below you can see which finger types each one and whether it needs Shift on your keyboard. They go right against the number.',
+    },
     targetKeys: ['$', '%', '/', '1', '2', '3', '5', '7'],
     newKeys: ['$', '%', '/'],
     targetWpm: 32,
@@ -1056,6 +1076,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera el Baobab para desbloquear el Pantano y al Cocodrilo!',
       en: 'Beat the Baobab to unlock the Swamp and the Crocodile!',
+    },
+    intro: {
+      es: 'El jefe de la Sabana mezcla cantidades, medidas y porcentajes en frases largas. Lee el número completo antes de escribirlo, y así no te detienes en cada cifra. Termina antes de 00:00.',
+      en: "The Savanna boss mixes amounts, measures and percentages in long sentences. Read the whole number before typing it, so you don't stop at every digit. Finish before 00:00.",
     },
     targetKeys: ['1', '2', '3', '4', '5', '8', '0', '%'],
     newKeys: [],
