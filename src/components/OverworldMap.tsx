@@ -13,27 +13,20 @@ import { Decor, SCENE, WORLD_SCENES, stagePositions } from './worldScenes';
 const HERO_GAP = 3;
 
 /**
- * Shift that puts the drawn pixels of an animal (not its whole 16x16 grid, which has
- * empty margins) centered on x = 0 with its feet on y = 0.
+ * Shift that puts an animal's feet (the lowest drawn row of its grid) centered on x = 0
+ * and resting on y = 0. Centering the whole drawing instead leaves the body to one side
+ * when a head, beak or tail sticks out, as on the turtle.
  */
 function spriteOffset(animal: AnimalId): { x: number; y: number } {
   const rows = (PIXEL_GRIDS[animal] ?? PIXEL_GRIDS.turtle).rows;
-  let minCol = Infinity;
-  let maxCol = -Infinity;
-  let maxRow = -1;
-  rows.forEach((row, r) => {
-    [...row].forEach((ch, c) => {
-      if (ch === '.') return;
-      minCol = Math.min(minCol, c);
-      maxCol = Math.max(maxCol, c);
-      maxRow = r;
-    });
-  });
-  if (maxRow < 0) return { x: 0, y: 0 };
+  let feetRow = rows.length - 1;
+  while (feetRow >= 0 && /^\.*$/.test(rows[feetRow])) feetRow -= 1;
+  if (feetRow < 0) return { x: 0, y: 0 };
+  const feetCols = [...rows[feetRow]].flatMap((ch, c) => (ch === '.' ? [] : [c]));
   // AnimalMapGraphic draws pixel (c, r) at (-21 + c * 2.6, -20 + r * 2.6)
   const PX = 2.6;
-  const center = -21 + ((minCol + maxCol + 1) / 2) * PX;
-  const feet = -20 + (maxRow + 1) * PX;
+  const center = -21 + ((feetCols[0] + feetCols[feetCols.length - 1] + 1) / 2) * PX;
+  const feet = -20 + (feetRow + 1) * PX;
   return { x: -center, y: -feet };
 }
 import { Lock, Play, Star } from 'lucide-react';
