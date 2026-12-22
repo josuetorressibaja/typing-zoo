@@ -181,6 +181,7 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
   } | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const resultRef = useRef<HTMLDivElement | null>(null);
   const isComposingRef = useRef(false);
   const lastKeyTimeRef = useRef<number | null>(null);
   const sessionMetricsRef = useRef<Record<string, KeyMetric>>({});
@@ -483,6 +484,37 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     return LESSONS.find((l) => l.order === lesson.order + 1);
   }, [mode, lesson]);
 
+  // What Enter does on the result card: next stage, map after the very last one, or retry
+  const enterAction: 'next' | 'map' | 'retry' =
+    mode === 'lesson' && finishedResult?.record.passed
+      ? nextLessonObj && onNextLesson
+        ? 'next'
+        : 'map'
+      : 'retry';
+
+  // Bring the result card into view on short screens, and go back up for the next attempt
+  useEffect(() => {
+    if (!finishedResult) return;
+    resultRef.current?.scrollIntoView({ block: 'nearest' });
+    return () => window.scrollTo({ top: 0 });
+  }, [finishedResult]);
+
+  // A focused button already handles Enter itself, so leave those alone
+  useEffect(() => {
+    if (!finishedResult) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat || e.isComposing) return;
+      if (e.target instanceof Element && e.target.closest('button, a, select, textarea')) return;
+      if (document.querySelector('dialog[open]')) return;
+      e.preventDefault();
+      if (enterAction === 'next' && nextLessonObj) onNextLesson?.(nextLessonObj);
+      else if (enterAction === 'map') onBackToMap();
+      else resetAttempt(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [finishedResult, enterAction, nextLessonObj, onNextLesson, onBackToMap, resetAttempt]);
+
   return (
     <section
       className="arena-section"
@@ -723,6 +755,7 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
       {/* Stage Complete / Timeout Result Banner */}
       {finishedResult && (
         <div
+          ref={resultRef}
           className={`result-banner-card ${finishedResult.record.passed ? 'passed' : 'failed'}`}
           onClick={(e) => e.stopPropagation()}
         >
@@ -777,17 +810,20 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
               >
                 {t.btn_next_stage} ({nextLessonObj.code})
                 <ArrowRight size={18} />
+                <kbd className="enter-kbd">↵</kbd>
               </button>
             )}
 
             <button type="button" className="btn-blue-restart" onClick={() => resetAttempt(false)}>
               <RotateCcw size={16} />
               {t.btn_try_again}
+              <kbd className="enter-kbd">{enterAction === 'retry' ? '↵' : 'Tab'}</kbd>
             </button>
 
             <button type="button" className="btn-dark-secondary" onClick={onBackToMap}>
               <MapIcon size={16} />
               {t.btn_back_to_map}
+              {enterAction === 'map' && <kbd className="enter-kbd">↵</kbd>}
             </button>
           </div>
         </div>
