@@ -446,6 +446,10 @@ const STAGES: StageDraft[] = [
       es: 'Baja los índices en línea recta hacia V y M',
       en: 'Drop your index fingers straight down to V and M',
     },
+    intro: {
+      es: 'Bajas a la fila inferior. Los índices llegan a la V y la M doblándose un poco hacia ti, y luego vuelven a F y J. Mueve el dedo, no la muñeca.',
+      en: 'You move down to the bottom row. Your index fingers reach V and M by curling slightly toward you, then return to F and J. Move the finger, not the wrist.',
+    },
     targetKeys: ['v', 'm', ...COMMON],
     newKeys: ['v', 'm'],
     targetWpm: 29,
@@ -466,6 +470,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Estira los índices en diagonal hacia B y N',
       en: 'Stretch your index fingers diagonally down to B and N',
+    },
+    intro: {
+      es: 'La B y la N están en el centro de la fila inferior. Los índices se estiran hacia adentro y hacia abajo. La B es la más lejana, así que dale tiempo al índice izquierdo.',
+      en: 'B and N are in the middle of the bottom row. Your index fingers stretch inward and down. B is the farthest one, so give your left index finger time.',
     },
     targetKeys: ['b', 'n', 'v', 'm', ...COMMON],
     newKeys: ['b', 'n'],
@@ -488,6 +496,10 @@ const STAGES: StageDraft[] = [
       es: 'Los dedos medios bajan hacia la C y la coma',
       en: 'Your middle fingers drop down to C and the comma',
     },
+    intro: {
+      es: 'Los dedos medios bajan a la C y a la coma. Es tu primer signo de puntuación: se escribe pegada a la palabra, y el espacio va después.',
+      en: "Your middle fingers drop to C and the comma. It's your first punctuation mark: type it right after the word, and then the space.",
+    },
     targetKeys: ['c', ',', 'b', 'n', 'v', 'm', ...COMMON],
     newKeys: ['c', ','],
     targetWpm: 30,
@@ -508,6 +520,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Los anulares bajan a la X y al punto antes de que se agote el reloj!',
       en: 'Ring fingers drop to X and the period before the timer runs out!',
+    },
+    intro: {
+      es: 'Los anulares bajan a la X y al punto. La X se usa poco, pero el punto cierra todas las frases. Este nivel es contrarreloj: precisión primero, velocidad después.',
+      en: 'Your ring fingers drop to X and the period. X is rare, but the period ends every sentence. This stage is timed: accuracy first, speed second.',
     },
     targetKeys: ['x', '.', 'c', ',', ...COMMON],
     newKeys: ['x', '.'],
@@ -531,6 +547,10 @@ const STAGES: StageDraft[] = [
       es: 'El meñique izquierdo baja a la Z y vuelve a la A',
       en: 'Your left pinky drops down to Z and back to A',
     },
+    intro: {
+      es: 'El meñique izquierdo baja a la Z, la última letra que te faltaba. Es un movimiento incómodo al principio: hazlo despacio y vuelve a la A.',
+      en: 'Your left pinky drops to Z, the last letter you were missing. It feels awkward at first, so do it slowly and return to A.',
+    },
     targetKeys: ['z', 'x', 'c', 'v', 'b', 'n', 'm', ',', '.'],
     newKeys: ['z'],
     targetWpm: 31,
@@ -552,6 +572,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera la Gran Roca para desbloquear el Desierto Egipcio y al León!',
       en: 'Beat the Great Rock to unlock the Egyptian Desert and the Lion!',
+    },
+    intro: {
+      es: 'Ya conoces todas las letras, y este jefe las pone juntas en frases completas. Las tres filas se mezclan todo el tiempo: vuelve a la fila guía después de cada salto y vigila el reloj.',
+      en: 'You know every letter now, and this boss puts them together in full sentences. All three rows mix constantly: return to the home row after each hop and watch the clock.',
     },
     targetKeys: [...COMMON, 'v', 'b', 'n', 'm', 'c', 'x', 'z'],
     newKeys: [],
