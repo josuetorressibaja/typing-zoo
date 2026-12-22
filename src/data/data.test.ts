@@ -14,8 +14,18 @@ import {
   isWorldCleared,
   isWorldUnlocked,
 } from './animals';
-import { FINAL_WORLD, LESSONS, WORLD_IDS, WORLD_INFO, getLessonNewKeys, getLessonText, stripAccents } from './curriculum';
-import { KEYBOARD_LAYOUTS, resolveCharToKeys } from './keyboards';
+import {
+  FINAL_WORLD,
+  LESSONS,
+  WORLD_IDS,
+  WORLD_INFO,
+  getLessonIntro,
+  getLessonNewKeys,
+  getLessonReviewKeys,
+  getLessonText,
+  stripAccents,
+} from './curriculum';
+import { KEYBOARD_LAYOUTS, describeKey, resolveCharToKeys } from './keyboards';
 
 const LAYOUTS: KeyboardLayoutId[] = ['es-latam', 'es-spain', 'en-us'];
 const WORLDS: WorldId[] = WORLD_IDS;
@@ -92,6 +102,31 @@ describe('curriculum', () => {
       expect(l.exercises.en.length, l.id).toBeGreaterThan(0);
       expect(l.title.es && l.title.en, l.id).toBeTruthy();
     });
+  });
+
+  it('explains every lesson in both languages, with its own text', () => {
+    (['es', 'en'] as const).forEach((lang) => {
+      const intros = LESSONS.map((l) => getLessonIntro(l, lang, 'es-latam'));
+      expect(new Set(intros).size).toBe(LESSONS.length);
+      intros.forEach((text, i) => expect(text.length, `${LESSONS[i].id} ${lang}`).toBeGreaterThan(80));
+    });
+  });
+
+  it('has keys to show in every explanation, all of them in the text or new', () => {
+    LESSONS.forEach((l) =>
+      LAYOUTS.forEach((layout) => {
+        const review = getLessonReviewKeys(l, 'es', true, layout);
+        expect(review.length + getLessonNewKeys(l, layout).length, `${l.id} ${layout}`).toBeGreaterThan(0);
+        review.forEach((k) => expect(getLessonText(l, 'es', true, layout), `${l.id} ${layout}`).toContain(k));
+      })
+    );
+  });
+
+  it('describes the finger and the key combination of a character', () => {
+    expect(describeKey('d', 'es-latam', 'es')).toMatchObject({ finger: 'Medio Izquierdo', combo: undefined });
+    expect(describeKey('$', 'es-latam', 'es').combo).toBe('Shift + 4');
+    expect(describeKey('á', 'es-latam', 'es').combo).toBe('´ + A');
+    LAYOUTS.forEach((layout) => expect(describeKey('-', layout, 'en').finger, layout).toBe('Right Pinky'));
   });
 
   it('keeps every lesson typable on every keyboard layout', () => {

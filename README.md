@@ -200,7 +200,7 @@ npm run preview
 
 ### Test
 
-Run the 199 unit tests once, or keep them running while you edit:
+Run the 204 unit tests once, or keep them running while you edit:
 
 ```bash
 npm test
