@@ -607,6 +607,10 @@ const STAGES: StageDraft[] = [
       es: 'Mayúsculas de la mano izquierda: el meñique derecho sostiene Shift',
       en: 'Left-hand capitals: your right pinky holds Shift',
     },
+    intro: {
+      es: 'Llegan las mayúsculas. La regla es usar la mano contraria: si la letra es de la mano izquierda, el meñique derecho sostiene Shift. Primero baja Shift, luego pulsa la letra y suelta las dos.',
+      en: 'Capitals are here. The rule is to use the opposite hand: when the letter belongs to your left hand, your right pinky holds Shift. Press Shift first, then the letter, and release both.',
+    },
     targetKeys: ['A', 'S', 'D', 'F', 'G', 'E', 'R', 'T', 'C', 'V', 'B'],
     newKeys: ['Shift'],
     targetWpm: 29,
@@ -628,6 +632,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Mayúsculas de la mano derecha: el meñique izquierdo sostiene Shift',
       en: 'Right-hand capitals: your left pinky holds Shift',
+    },
+    intro: {
+      es: 'Ahora al revés: las letras de la mano derecha llevan el Shift izquierdo, que se sostiene con el meñique izquierdo. Así ninguna mano tiene que hacer dos cosas a la vez.',
+      en: 'Now the other way around: right-hand letters use the left Shift, held by your left pinky. That way neither hand has to do two things at once.',
     },
     targetKeys: ['J', 'K', 'L', 'H', 'N', 'M', 'U', 'I', 'O', 'P', 'Y'],
     newKeys: [],
@@ -651,6 +659,10 @@ const STAGES: StageDraft[] = [
       es: '¡Lleva la caravana al Nilo escribiendo cada nombre con mayúscula!',
       en: 'Race the caravan to the Nile, capitalizing every name!',
     },
+    intro: {
+      es: 'Practicas las dos teclas Shift con nombres de personas y lugares. Cada nombre te hace decidir qué mano sostiene Shift, y todo contra el reloj.',
+      en: 'You practice both Shift keys with names of people and places. Every name makes you decide which hand holds Shift, all against the clock.',
+    },
     targetKeys: ['C', 'R', 'N', 'E', 'L', 'A', 'O', 'S', 'T'],
     newKeys: [],
     targetWpm: 31,
@@ -672,6 +684,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Los dos puntos abren listas, avisos y consejos',
       en: 'The colon opens lists, notes and tips',
+    },
+    intro: {
+      es: 'Aprendes los dos puntos, que se escriben con Shift. Sirven para abrir una lista, una nota o un consejo. Van pegados a la palabra anterior y llevan un espacio después.',
+      en: 'You learn the colon, which is typed with Shift. It opens a list, a note or a tip. It goes right after the previous word, followed by a space.',
     },
     targetKeys: [':', '.', ','],
     newKeys: [':'],
@@ -695,6 +711,10 @@ const STAGES: StageDraft[] = [
       es: 'Pregunta, exclama y separa ideas como un escriba del Nilo',
       en: 'Ask, exclaim and split ideas like a scribe of the Nile',
     },
+    intro: {
+      es: 'Preguntas, exclamaciones y punto y coma. Fíjate abajo cuáles llevan Shift en tu teclado. Son signos que se usan menos, así que está bien ir más lento al llegar a ellos.',
+      en: "Question marks, exclamation marks and semicolons. Check below which ones need Shift on your keyboard. They come up less often, so it's fine to slow down when you reach one.",
+    },
     targetKeys: ['?', '!', ';', ',', '.'],
     newKeys: ['?', '!', ';'],
     targetWpm: 32,
@@ -716,6 +736,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera la Pirámide para desbloquear la Tundra Nocturna y al Búho!',
       en: 'Beat the Pyramid to unlock the Night Tundra and the Owl!',
+    },
+    intro: {
+      es: 'El jefe del Desierto junta mayúsculas y todos los signos que aprendiste. Lee la frase con sus pausas: te ayuda a anticipar cada signo antes de llegar a él. Termina antes de 00:00.',
+      en: 'The Desert boss brings together capitals and every mark you have learned. Read the sentence with its pauses: it helps you see each mark coming. Finish before 00:00.',
     },
     targetKeys: ['?', '!', ';', ':', ',', '.', 'E', 'G', 'P'],
     newKeys: [],
