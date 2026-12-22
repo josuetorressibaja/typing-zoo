@@ -65,17 +65,23 @@ function renderDecor(slots: number[], ground: number, items: Decor[]) {
   });
 }
 
-/** Fixed star field for night scenes */
+/** Fixed star field for night scenes, clear of the clouds, the moon and the world's name */
 const NIGHT_STARS = [
-  [140, 40],
-  [310, 70],
-  [470, 30],
-  [560, 86],
-  [690, 46],
-  [860, 74],
-  [980, 34],
-  [230, 110],
-  [760, 112],
+  [50, 72],
+  [116, 112],
+  [228, 64],
+  [300, 104],
+  [440, 36],
+  [462, 112],
+  [572, 66],
+  [640, 106],
+  [775, 36],
+  [790, 84],
+  [905, 54],
+  [972, 104],
+  [1040, 54],
+  [1160, 40],
+  [1150, 122],
 ];
 
 /** Clouds along the sky of every world: x, bottom y and pixel size */
@@ -238,7 +244,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
               {NIGHT_STARS.map(([sx, sy]) => (
                 <Scenery key={`${sx}-${sy}`} id="star" x={sx} y={sy} px={1.4} />
               ))}
-              <Scenery id="moon" x={1110} y={76} px={3} />
+              <Scenery id="moon" x={1106} y={74} px={2.6} />
             </g>
           )}
           <g opacity={scene.night ? 0.55 : undefined}>
