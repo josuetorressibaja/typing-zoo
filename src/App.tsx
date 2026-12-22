@@ -89,9 +89,13 @@ export const App: React.FC = () => {
     setSettingsOpen(true);
   }, []);
   const [unlockAllSandbox, setUnlockAllSandbox] = useState(false);
-  // Free exploration is only a preview: while it is on, finished stages are not saved
+  // Free exploration is only a preview: while it is on, finished stages are not saved, and the
+  // companion and stage picked are kept here instead of in the profile
   const sandboxRef = useRef(false);
   sandboxRef.current = unlockAllSandbox;
+  const [sandboxPick, setSandboxPick] = useState<{ animal?: AnimalId; nodeId?: string }>({});
+  const selectedAnimal = sandboxPick.animal ?? profile.selectedAnimal;
+  const currentNodeId = sandboxPick.nodeId ?? profile.currentNodeId;
   const [toastBanner, setToastBanner] = useState<{
     animal: AnimalId;
     label: string;
@@ -124,8 +128,8 @@ export const App: React.FC = () => {
   const signingOut = useRef(false);
   const langRef = useRef(lang);
   langRef.current = lang;
-  const selectedAnimalRef = useRef(profile.selectedAnimal);
-  selectedAnimalRef.current = profile.selectedAnimal;
+  const selectedAnimalRef = useRef(selectedAnimal);
+  selectedAnimalRef.current = selectedAnimal;
 
   const showNotice = useCallback((title: string) => {
     setToastBanner({
@@ -202,10 +206,6 @@ export const App: React.FC = () => {
     }));
   }, []);
 
-  const updateProfile = useCallback((patch: Partial<UserProfileState>) => {
-    setProfile((prev) => ({ ...prev, ...patch }));
-  }, []);
-
   const handleKeyboardLayoutChange = useCallback(
     (nextLayout: KeyboardLayoutId) => {
       updateSettings({ keyboardLayout: nextLayout });
@@ -214,12 +214,33 @@ export const App: React.FC = () => {
   );
 
   const handleSelectMapNode = useCallback((lessonId: string) => {
+    if (sandboxRef.current) {
+      setSandboxPick((prev) => ({ ...prev, nodeId: lessonId }));
+      return;
+    }
     setProfile((prev) => ({ ...prev, currentNodeId: lessonId }));
   }, []);
 
   const handleSelectAnimal = useCallback((animalId: AnimalId) => {
+    if (sandboxRef.current) {
+      setSandboxPick((prev) => ({ ...prev, animal: animalId }));
+      return;
+    }
     setProfile((prev) => ({ ...prev, selectedAnimal: animalId }));
   }, []);
+
+  /** Leaving free exploration drops its picks, so the player is back with their own companion and stage */
+  const handleToggleSandbox = useCallback(() => {
+    const turningOff = sandboxRef.current;
+    setUnlockAllSandbox(!turningOff);
+    setSandboxPick({});
+    if (turningOff) {
+      const closeIfLocked = (open: Lesson | null) =>
+        open && isLessonUnlocked(open, profile.lessonProgress, false) ? open : null;
+      setTutorialLesson(closeIfLocked);
+      setPlayingLesson(closeIfLocked);
+    }
+  }, [profile.lessonProgress]);
 
   const handleStartFromTitle = useCallback(() => {
     if (!profile.completedOnboarding) {
@@ -262,7 +283,7 @@ export const App: React.FC = () => {
 
   const launchStageOrTutorial = useCallback(
     (lesson: Lesson, forceTutorial = false) => {
-      setProfile((prev) => ({ ...prev, currentNodeId: lesson.id }));
+      handleSelectMapNode(lesson.id);
       const hasSeen = profile.seenTutorials.includes(lesson.id);
       if (forceTutorial || (profile.settings.autoShowTutorial && !hasSeen)) {
         setPlayingLesson(null);
@@ -272,16 +293,18 @@ export const App: React.FC = () => {
         setPlayingLesson(lesson);
       }
     },
-    [profile.seenTutorials, profile.settings.autoShowTutorial]
+    [handleSelectMapNode, profile.seenTutorials, profile.settings.autoShowTutorial]
   );
 
   const handleFinishTutorialAndStart = useCallback((lesson: Lesson) => {
-    setProfile((prev) => ({
-      ...prev,
-      seenTutorials: prev.seenTutorials.includes(lesson.id)
-        ? prev.seenTutorials
-        : [...prev.seenTutorials, lesson.id],
-    }));
+    if (!sandboxRef.current) {
+      setProfile((prev) => ({
+        ...prev,
+        seenTutorials: prev.seenTutorials.includes(lesson.id)
+          ? prev.seenTutorials
+          : [...prev.seenTutorials, lesson.id],
+      }));
+    }
     setTutorialLesson(null);
     setPlayingLesson(lesson);
   }, []);
@@ -431,7 +454,7 @@ export const App: React.FC = () => {
         <TitleScreen
           lang={lang}
           keyboardLayout={profile.settings.keyboardLayout}
-          selectedAnimal={profile.selectedAnimal}
+          selectedAnimal={selectedAnimal}
           soundProfile={profile.settings.soundProfile}
           hasStartedBefore={profile.completedOnboarding || clearedCount > 0}
           clearedCount={clearedCount}
@@ -620,7 +643,7 @@ export const App: React.FC = () => {
               />
             ) : playingLesson ? (
               <TypingArena
-                animal={profile.selectedAnimal}
+                animal={selectedAnimal}
                 mode="lesson"
                 lesson={playingLesson}
                 rankInfo={rankInfo}
@@ -643,8 +666,8 @@ export const App: React.FC = () => {
               <OverworldMap
                 lang={lang}
                 keyboardLayout={profile.settings.keyboardLayout}
-                selectedLessonId={profile.currentNodeId}
-                selectedAnimal={profile.selectedAnimal}
+                selectedLessonId={currentNodeId}
+                selectedAnimal={selectedAnimal}
                 lessonProgress={profile.lessonProgress}
                 history={profile.history}
                 unlockAll={unlockAllSandbox}
@@ -655,7 +678,7 @@ export const App: React.FC = () => {
               />
             ) : activeTab === 'practice' ? (
               <TypingArena
-                animal={profile.selectedAnimal}
+                animal={selectedAnimal}
                 mode="free-practice"
                 rankInfo={rankInfo}
                 settings={profile.settings}
@@ -666,7 +689,7 @@ export const App: React.FC = () => {
               />
             ) : activeTab === 'smart' ? (
               <TypingArena
-                animal={profile.selectedAnimal}
+                animal={selectedAnimal}
                 mode="smart-drill"
                 rankInfo={rankInfo}
                 settings={profile.settings}
@@ -707,46 +730,17 @@ export const App: React.FC = () => {
         profile={profile}
         unlockAll={unlockAllSandbox}
         onClose={() => setSettingsOpen(false)}
-        onUpdateProfile={updateProfile}
+        selectedAnimal={selectedAnimal}
+        onSelectAnimal={handleSelectAnimal}
         onUpdateSettings={updateSettings}
-        onToggleUnlockAll={() => {
-          setUnlockAllSandbox((wasUnlocked) => {
-            const nextVal = !wasUnlocked;
-            if (!nextVal) {
-              setProfile((prev) => {
-                const animalStillValid = isAnimalUnlocked(prev.selectedAnimal, prev.lessonProgress, false, prev.history, Boolean(prev.usedSpriteEditor));
-                const fallbackAnimal =
-                  [...ANIMALS]
-                    .reverse()
-                    .find((a) =>
-                      isAnimalUnlocked(a.id, prev.lessonProgress, false, prev.history, Boolean(prev.usedSpriteEditor))
-                    )?.id ?? 'turtle';
-
-                const currStage = LESSONS.find((l) => l.id === prev.currentNodeId);
-                const stageStillValid =
-                  currStage && isLessonUnlocked(currStage, prev.lessonProgress, false);
-                const fallbackNodeId =
-                  [...LESSONS]
-                    .reverse()
-                    .find((l) => isLessonUnlocked(l, prev.lessonProgress, false))?.id ??
-                  LESSONS[0].id;
-
-                return {
-                  ...prev,
-                  selectedAnimal: animalStillValid ? prev.selectedAnimal : fallbackAnimal,
-                  currentNodeId: stageStillValid ? prev.currentNodeId : fallbackNodeId,
-                };
-              });
-            }
-            return nextVal;
-          });
-        }}
+        onToggleUnlockAll={handleToggleSandbox}
         account={accountView}
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}
         onResetProgress={() => {
           const fresh = createDefaultProfile();
           setProfile(fresh);
+          setSandboxPick({});
           setTutorialLesson(null);
           setPlayingLesson(null);
           setActiveTab('map');

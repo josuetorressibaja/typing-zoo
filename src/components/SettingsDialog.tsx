@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { KeyboardLayoutId, Language, SoundProfile, ThemeId, UserProfileState } from '../types';
+import { AnimalId, KeyboardLayoutId, Language, SoundProfile, ThemeId, UserProfileState } from '../types';
 import { ANIMALS, isAnimalUnlocked } from '../data/animals';
 import { useTranslations } from '../i18n';
 import { AnimalAvatarSvg } from './AnimalSprite';
@@ -15,7 +15,9 @@ interface SettingsDialogProps {
   profile: UserProfileState;
   unlockAll: boolean;
   onClose: () => void;
-  onUpdateProfile: (patch: Partial<UserProfileState>) => void;
+  /** The companion in use, which during free exploration is not the saved one */
+  selectedAnimal: AnimalId;
+  onSelectAnimal: (animal: AnimalId) => void;
   onUpdateSettings: (patch: Partial<UserProfileState['settings']>) => void;
   onToggleUnlockAll: () => void;
   onResetProgress: () => void;
@@ -30,7 +32,8 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
   profile,
   unlockAll,
   onClose,
-  onUpdateProfile,
+  selectedAnimal,
+  onSelectAnimal,
   onUpdateSettings,
   onToggleUnlockAll,
   onResetProgress,
@@ -161,7 +164,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
                   profile.history,
                   Boolean(profile.usedSpriteEditor)
                 );
-                const selected = profile.selectedAnimal === animal.id;
+                const selected = selectedAnimal === animal.id;
                 return (
                   <button
                     key={animal.id}
@@ -175,7 +178,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
                     className={`color-choice-btn ${selected ? 'selected' : ''} ${
                       !unlocked ? 'locked-choice' : ''
                     }`}
-                    onClick={() => unlocked && onUpdateProfile({ selectedAnimal: animal.id })}
+                    onClick={() => unlocked && onSelectAnimal(animal.id)}
                   >
                     <AnimalAvatarSvg animal={animal.id} size={26} />
                     <span>{animal.secret && !unlocked ? '???' : animal.name[lang]}</span>
