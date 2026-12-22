@@ -28,7 +28,7 @@ import { TitleScreen } from './components/TitleScreen';
 import { OnboardingPrologue } from './components/OnboardingPrologue';
 import { OverworldMap } from './components/OverworldMap';
 import { AnimalAvatarSvg } from './components/AnimalSprite';
-import { LessonTutorialView } from './components/LessonTutorialView';
+import { LessonIntro } from './components/LessonIntro';
 import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
 import { SettingsDialog, SettingsSection } from './components/SettingsDialog';
@@ -607,12 +607,10 @@ export const App: React.FC = () => {
                 onBackToTitle={handleGoToTitle}
               />
             ) : tutorialLesson ? (
-              <LessonTutorialView
+              <LessonIntro
                 lesson={tutorialLesson}
                 lang={lang}
-                keyboardLayout={profile.settings.keyboardLayout}
-                soundProfile={profile.settings.soundProfile}
-                onChangeKeyboardLayout={handleKeyboardLayoutChange}
+                settings={profile.settings}
                 onStartLesson={() => handleFinishTutorialAndStart(tutorialLesson)}
                 onBackToMap={() => {
                   setTutorialLesson(null);

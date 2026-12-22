@@ -354,3 +354,24 @@ export function resolveCharToKeys(char: string, layoutId: KeyboardLayoutId): Res
 
   return { keyIds: [], primaryFinger: 'right-index' };
 }
+
+/** Which finger types a character and, when one key is not enough, the keys to combine ("Shift + 4") */
+export function describeKey(
+  char: string,
+  layoutId: KeyboardLayoutId,
+  lang: Language
+): { finger: string; color: string; combo?: string } {
+  if (char === 'Shift') {
+    const info = FINGER_INFO['right-pinky'];
+    return { finger: info.name[lang], color: info.color };
+  }
+  const { keyIds, primaryFinger, hint } = resolveCharToKeys(char, layoutId);
+  const info = FINGER_INFO[primaryFinger];
+  const label = KEYBOARD_LAYOUTS[layoutId].rows.flat().find((k) => k.id === keyIds[0])?.label;
+  const shifted = keyIds.some((id) => id.startsWith('shift-'));
+  return {
+    finger: info.name[lang],
+    color: info.color,
+    combo: hint ?? (shifted && label ? `Shift + ${label.toUpperCase()}` : undefined),
+  };
+}

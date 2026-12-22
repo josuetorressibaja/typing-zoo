@@ -550,7 +550,7 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
               onClick={onOpenTutorial}
             >
               <BookOpen size={14} />
-              {t.tut_reopen_btn}
+              {t.intro_reopen_btn}
             </button>
           )}
           <button

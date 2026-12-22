@@ -77,6 +77,10 @@ export interface Lesson {
   category: LessonCategory;
   title: Record<Language, string>;
   subtitle: Record<Language, string>;
+  /** What the stage is about and how to play it, shown before it starts */
+  intro?: Record<Language, string>;
+  /** Replaces `intro` on the English keyboard, for stages that teach other keys there */
+  introEnUs?: Record<Language, string>;
   targetKeys: string[];
   newKeys: string[];
   targetWpm: number;

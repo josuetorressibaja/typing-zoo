@@ -1516,8 +1516,93 @@ select {
   color: #ffffff;
 }
 
-/* ==================== STEP-BY-STEP ANIMATED FINGER COACH & PROLOGUE ==================== */
-.anim-coach-card,
+/* ==================== STAGE EXPLANATION ==================== */
+.lesson-intro-card {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 3px solid var(--pixel-ink);
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lesson-intro-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-intro-title {
+  margin: 0;
+  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.lesson-intro-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.lesson-intro-label {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.lesson-intro-keys {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+/* The left edge has the color of the finger, as on the on-screen keyboard */
+.lesson-intro-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--surface-elevated);
+  border-left: 5px solid;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.lesson-intro-key small {
+  display: block;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.lesson-intro-review {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lesson-intro-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.lesson-intro-goal {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+/* ==================== ANIMATED FINGER GUIDE (PROLOGUE) ==================== */
 .prologue-deck-card {
   background: var(--surface-card);
   border: 3px solid var(--pixel-ink);
@@ -1530,7 +1615,6 @@ select {
   outline: none;
 }
 
-.anim-coach-topbar,
 .prologue-topbar {
   display: flex;
   align-items: center;
@@ -1539,13 +1623,6 @@ select {
   flex-wrap: wrap;
 }
 
-.anim-coach-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.anim-stage-title,
 .prologue-visual-heading {
   margin: 0;
   font-family: 'Silkscreen Four', 'Silkscreen', monospace;
@@ -1557,53 +1634,11 @@ select {
   text-align: center;
 }
 
-.anim-coach-controls,
 .prologue-right-btns {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-}
-
-.pills-inline {
-  display: inline-flex;
-  background: var(--surface-elevated);
-  border: 2px solid var(--border-subtle);
-  border-radius: 0;
-  padding: 2px;
-  gap: 2px;
-}
-
-.kb-chip-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-family: 'Silkscreen Four', 'Silkscreen', monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 5px 8px;
-  border-radius: 0;
-  cursor: pointer;
-}
-
-.kb-chip-btn.active {
-  background: var(--pixel-ink);
-  color: var(--bg-page);
-}
-
-.compact-play {
-  padding: 8px 14px;
-  font-size: 0.78rem;
-}
-
-.enter-step-hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: 4px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--text-muted);
 }
 
 .enter-kbd {
@@ -1614,7 +1649,6 @@ select {
   font-family: 'JetBrains Mono', monospace;
 }
 
-.anim-stepper-strip,
 .hand-calibration-header {
   background: var(--surface-elevated);
   border: 2px solid var(--border-subtle);
@@ -1627,7 +1661,6 @@ select {
   flex-wrap: wrap;
 }
 
-.step-pills-track,
 .prologue-step-tabs {
   display: flex;
   align-items: center;
@@ -1656,21 +1689,6 @@ select {
 .visual-step-pill.completed {
   border-color: var(--zoo-green);
   color: var(--zoo-green-text);
-}
-
-.micro-caption-and-keys {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.anim-micro-caption {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.86rem;
-  font-weight: 700;
 }
 
 @keyframes bubblePopIn {

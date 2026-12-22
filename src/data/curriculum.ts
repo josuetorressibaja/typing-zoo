@@ -97,6 +97,8 @@ interface StageDraft {
   category: LessonCategory;
   title: Record<Language, string>;
   subtitle: Record<Language, string>;
+  intro?: Record<Language, string>;
+  introEnUs?: Record<Language, string>;
   targetKeys: string[];
   newKeys: string[];
   targetWpm: number;
@@ -1547,6 +1549,24 @@ function isSpanishKeyboard(layout: KeyboardLayoutId): boolean {
 export function getLessonNewKeys(lesson: Lesson, keyboardLayout: KeyboardLayoutId): string[] {
   if (!lesson.layoutNewKeys) return lesson.newKeys;
   return isSpanishKeyboard(keyboardLayout) ? lesson.layoutNewKeys.es : lesson.layoutNewKeys.en;
+}
+
+/** The explanation shown before a stage */
+export function getLessonIntro(lesson: Lesson, lang: Language, keyboardLayout: KeyboardLayoutId): string {
+  const intro = (!isSpanishKeyboard(keyboardLayout) && lesson.introEnUs) || lesson.intro || lesson.subtitle;
+  return intro[lang];
+}
+
+/** Keys the stage trains besides its new ones: only those its text really uses on this keyboard */
+export function getLessonReviewKeys(
+  lesson: Lesson,
+  courseLang: Language,
+  includeAccents: boolean,
+  keyboardLayout: KeyboardLayoutId
+): string[] {
+  const text = getLessonText(lesson, courseLang, includeAccents, keyboardLayout);
+  const newKeys = getLessonNewKeys(lesson, keyboardLayout);
+  return [...new Set(lesson.targetKeys)].filter((k) => k !== ' ' && !newKeys.includes(k) && text.includes(k));
 }
 
 export function getLessonText(

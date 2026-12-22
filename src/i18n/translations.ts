@@ -52,7 +52,6 @@ export interface TranslationDictionary {
   map_best_record: string;
   map_btn_play: string;
   map_btn_replay: string;
-  map_btn_tutorial: string;
   map_btn_locked: string;
   map_btn_star_island: string;
   map_world: string;
@@ -67,23 +66,15 @@ export interface TranslationDictionary {
   zoo_editor_link: string;
   zoo_editor_locked: string;
 
-  // Pre-Level Tutorial & Finger Placement Guide
-  tut_badge: string;
-  tut_how_to_begin: string;
-  tut_why_these_keys: string;
-  tut_ergonomic_tips: string;
-  tut_kb_distribution_label: string;
-  tut_kb_distribution_note: string;
-  tut_home_position_title: string;
-  tut_home_left_hand: string;
-  tut_home_right_hand: string;
-  tut_home_thumbs: string;
-  tut_warmup_title: string;
-  tut_warmup_prompt: string;
-  tut_warmup_done: string;
-  tut_btn_start_stage: string;
-  tut_btn_back_map: string;
-  tut_reopen_btn: string;
+  // Explanation before each stage
+  intro_new_keys: string;
+  intro_review_keys: string;
+  intro_practice_keys: string;
+  intro_goal_accuracy: string;
+  intro_goal_time: string;
+  intro_play: string;
+  intro_back_map: string;
+  intro_reopen_btn: string;
 
   // Typing Arena
   arena_back_map: string;
@@ -240,7 +231,6 @@ export const I18N: Record<Language, TranslationDictionary> = {
     map_best_record: 'Best:',
     map_btn_play: 'Play Stage!',
     map_btn_replay: 'Replay Stage',
-    map_btn_tutorial: 'Lesson Guide',
     map_btn_locked: 'Clear previous stage first',
     map_btn_star_island: 'Sanctuary Island (Weak Keys)',
     map_world: 'World',
@@ -255,22 +245,14 @@ export const I18N: Record<Language, TranslationDictionary> = {
     zoo_editor_link: 'Sprite workshop',
     zoo_editor_locked: 'The sprite workshop is an achievement: get 3 stars on every stage to open it',
 
-    tut_badge: 'TECHNIQUE & ERGONOMICS BRIEFING',
-    tut_how_to_begin: '1. How to Place Your Hands & Begin',
-    tut_why_these_keys: '2. Why Do We Practice These Specific Keys Now?',
-    tut_ergonomic_tips: 'Posture & Rhythm Checklist',
-    tut_kb_distribution_label: 'Your Physical Keyboard Distribution:',
-    tut_kb_distribution_note: 'Notice: Page language and keyboard distribution work independently!',
-    tut_home_position_title: 'Base Home-Row Finger Placement',
-    tut_home_left_hand: 'Left Hand Base',
-    tut_home_right_hand: 'Right Hand Base',
-    tut_home_thumbs: 'Both Thumbs → Hover lightly over Spacebar',
-    tut_warmup_title: '3. Interactive Finger Check (Optional Warm-Up)',
-    tut_warmup_prompt: 'Place all 8 fingers on the Home Row above and press these keys on your real keyboard:',
-    tut_warmup_done: 'Awesome! Your fingers are calibrated on the right keys!',
-    tut_btn_start_stage: 'Start Stage Now',
-    tut_btn_back_map: 'Back to Map',
-    tut_reopen_btn: 'Tutorial & Hand Position',
+    intro_new_keys: 'New keys',
+    intro_review_keys: 'You also review',
+    intro_practice_keys: 'Keys you practice',
+    intro_goal_accuracy: 'Minimum accuracy: {n}%',
+    intro_goal_time: 'Time limit: {n} s',
+    intro_play: 'Play',
+    intro_back_map: 'Back to map',
+    intro_reopen_btn: 'About This Stage',
 
     arena_back_map: 'Map',
     arena_beat_timer_badge: 'Beat the Timer!',
@@ -346,8 +328,8 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_sound_retro: '8-Bit Arcade',
     settings_sound_soft: 'Soft Cushion',
     settings_sound_off: 'Muted',
-    settings_auto_tutorial: 'Show Tutorial Automatically on New Stages',
-    settings_auto_tutorial_note: 'Opens the finger-placement & ergonomic guide the first time you enter a stage.',
+    settings_auto_tutorial: 'Explain New Stages Before Playing',
+    settings_auto_tutorial_note: 'Shows what the stage is about and its keys the first time you enter it.',
     settings_sandbox: 'Sandbox Mode (Unlock all habitats & animals)',
     settings_sandbox_note: 'Preview every natural habitat and play with any Zoo animal immediately.',
     settings_sandbox_warning: 'While it is on, nothing you play is saved: no stages, stars, XP, coins or stats.',
@@ -420,7 +402,6 @@ export const I18N: Record<Language, TranslationDictionary> = {
     map_best_record: 'Récord:',
     map_btn_play: '¡Jugar Nivel!',
     map_btn_replay: 'Repetir Nivel',
-    map_btn_tutorial: 'Guía del Nivel',
     map_btn_locked: 'Supera el nivel anterior',
     map_btn_star_island: 'Isla Santuario (Teclas Débiles)',
     map_world: 'Mundo',
@@ -435,22 +416,14 @@ export const I18N: Record<Language, TranslationDictionary> = {
     zoo_editor_link: 'Taller de sprites',
     zoo_editor_locked: 'El taller de sprites es un logro: consigue 3 estrellas en todos los niveles para abrirlo',
 
-    tut_badge: 'TUTORIAL DE TÉCNICA Y ERGONOMÍA',
-    tut_how_to_begin: '1. Cómo Colocar tus Dedos y Empezar',
-    tut_why_these_keys: '2. ¿Por Qué Practicamos Estas Teclas Ahora?',
-    tut_ergonomic_tips: 'Postura y Ritmo Clave',
-    tut_kb_distribution_label: 'Distribución de tu Teclado Físico:',
-    tut_kb_distribution_note: '¡Nota: el idioma de la página y la distribución del teclado son independientes!',
-    tut_home_position_title: 'Posición Base en la Fila Guía',
-    tut_home_left_hand: 'Mano Izquierda (Base)',
-    tut_home_right_hand: 'Mano Derecha (Base)',
-    tut_home_thumbs: 'Ambos Pulgares → Flotan suaves sobre Espacio',
-    tut_warmup_title: '3. Prueba Interactiva de Posición (Calentamiento Opcional)',
-    tut_warmup_prompt: 'Coloca tus 8 dedos en la Fila Guía y presiona estas teclas en tu teclado físico:',
-    tut_warmup_done: '¡Excelente! Tus dedos ya están calibrados en su posición correcta.',
-    tut_btn_start_stage: '¡Empezar Nivel Ahora!',
-    tut_btn_back_map: 'Volver al Mapa',
-    tut_reopen_btn: 'Tutorial y Posición de Manos',
+    intro_new_keys: 'Teclas nuevas',
+    intro_review_keys: 'También repasas',
+    intro_practice_keys: 'Teclas que practicas',
+    intro_goal_accuracy: 'Precisión mínima: {n}%',
+    intro_goal_time: 'Tiempo límite: {n} s',
+    intro_play: 'Jugar',
+    intro_back_map: 'Volver al mapa',
+    intro_reopen_btn: 'Explicación del Nivel',
 
     arena_back_map: 'Mapa',
     arena_beat_timer_badge: '¡Vence al reloj!',
@@ -526,8 +499,8 @@ export const I18N: Record<Language, TranslationDictionary> = {
     settings_sound_retro: 'Arcade 8-Bits',
     settings_sound_soft: 'Suave',
     settings_sound_off: 'Silencio',
-    settings_auto_tutorial: 'Mostrar Tutorial Automáticamente en Niveles Nuevos',
-    settings_auto_tutorial_note: 'Abre la guía de postura y colocación de dedos la primera vez que entras a un nivel.',
+    settings_auto_tutorial: 'Explicar los Niveles Nuevos Antes de Jugar',
+    settings_auto_tutorial_note: 'Muestra de qué trata el nivel y sus teclas la primera vez que entras.',
     settings_sandbox: 'Modo Exploración Libre (Desbloquear hábitats y animales)',
     settings_sandbox_note: 'Prueba cualquier bioma y elige cualquier animal del Zoo de inmediato.',
     settings_sandbox_warning: 'Mientras esté activo, no se guarda nada de lo que juegues: ni niveles, ni estrellas, XP, monedas o estadísticas.',
