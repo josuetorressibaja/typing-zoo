@@ -288,6 +288,10 @@ const STAGES: StageDraft[] = [
       es: 'Vuela con los dedos medios hacia las ramas altas E e I',
       en: 'Fly up with your middle fingers to the high branches E and I',
     },
+    intro: {
+      es: 'Empiezas a subir a la fila de arriba. Los dedos medios alcanzan la E y la I, y después de cada pulsación vuelven a D y K. Con dos vocales más ya salen muchas palabras.',
+      en: 'You start climbing to the top row. Your middle fingers reach E and I, and go back to D and K after each press. Two more vowels open up a lot of words.',
+    },
     targetKeys: ['e', 'i', ...HOME],
     newKeys: ['e', 'i'],
     targetWpm: 25,
@@ -309,6 +313,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Contrarreloj en la selva! Conecta R y U antes de 00:00',
       en: 'Jungle time trial! Swing across R and U before 00:00',
+    },
+    intro: {
+      es: 'Los índices suben a la R y la U, que quedan casi encima de F y J. Es un movimiento corto: no hace falta mover toda la mano. Este nivel es contrarreloj.',
+      en: "Your index fingers go up to R and U, which sit almost right above F and J. It's a short move, so there's no need to shift your whole hand. This stage is timed.",
     },
     targetKeys: ['r', 'u', 'e', 'i', ...HOME],
     newKeys: ['r', 'u'],
@@ -332,6 +340,10 @@ const STAGES: StageDraft[] = [
       es: 'Suma O y W manteniendo las muñecas relajadas',
       en: 'Add O and W while keeping your wrists level and relaxed',
     },
+    intro: {
+      es: 'Los anulares suben a la W y la O. La O aparece en muchísimas palabras, así que vale la pena fijarla bien. Mantén las muñecas relajadas y mueve solo el dedo.',
+      en: "Your ring fingers go up to W and O. O shows up in a huge number of words, so it's worth getting right. Keep your wrists relaxed and let only the finger move.",
+    },
     targetKeys: ['w', 'o', 'r', 'u', 'e', 'i', ...HOME],
     newKeys: ['w', 'o'],
     targetWpm: 27,
@@ -353,6 +365,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Estira los índices en diagonal hacia T y Y, y vuelve a F y J',
       en: 'Stretch your index fingers diagonally up to T and Y, then back to F and J',
+    },
+    intro: {
+      es: 'La T y la Y están en el centro de la fila de arriba. Los índices se estiran en diagonal para alcanzarlas: es el movimiento más largo hasta ahora. Vuelve siempre a F y J.',
+      en: 'T and Y are in the middle of the top row. Your index fingers stretch diagonally to reach them, the longest move so far. Always come back to F and J.',
     },
     targetKeys: ['t', 'y', 'w', 'o', 'r', 'u', 'e', 'i', ...HOME],
     newKeys: ['t', 'y'],
@@ -376,6 +392,10 @@ const STAGES: StageDraft[] = [
       es: 'Los meñiques suben a Q y P sin mover la mano',
       en: 'Your pinkies reach up to Q and P without moving the hand',
     },
+    intro: {
+      es: 'Los meñiques suben a las esquinas: Q y P. Son los dedos más débiles, así que ve con calma y procura que los demás dedos no se muevan de su lugar.',
+      en: 'Your pinkies go up to the corners: Q and P. They are your weakest fingers, so take it easy and try to keep the other fingers in place.',
+    },
     targetKeys: ['q', 'p', 't', 'y', 'w', 'o', 'r', 'u', 'e', 'i', ...HOME],
     newKeys: ['q', 'p'],
     targetWpm: 28,
@@ -397,6 +417,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera el Templo para desbloquear el Matorral y al Canguro!',
       en: 'Beat the Temple to unlock the Scrubland and the Kangaroo!',
+    },
+    intro: {
+      es: 'El jefe de la Selva mezcla toda la fila superior con la fila guía. No hay teclas nuevas: gana quien sube y vuelve a la posición base sin perder el ritmo, y antes de que se acabe el tiempo.',
+      en: 'The Jungle boss mixes the whole top row with the home row. There are no new keys: you win by reaching up and coming back to base without losing the beat, before time runs out.',
     },
     targetKeys: ['q', 'p', 't', 'y', 'w', 'e', 'r', 'u', 'i', 'o'],
     newKeys: [],
