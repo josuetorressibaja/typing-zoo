@@ -58,11 +58,11 @@ describe('curriculum', () => {
     expect(orders).toEqual(orders.map((_, i) => i + 1));
   });
 
-  it('has ten worlds in order, each with six stages ending in exactly one boss', () => {
+  it('has ten worlds in order, each with six stages (seven in the first) ending in exactly one boss', () => {
     expect(WORLDS).toHaveLength(10);
     WORLDS.forEach((w) => {
       const stages = LESSONS.filter((l) => l.world === w);
-      expect(stages.length, `world ${w}`).toBe(6);
+      expect(stages.length, `world ${w}`).toBe(w === 1 ? 7 : 6);
       expect(stages.filter((l) => l.stageMode === 'boss'), `world ${w}`).toHaveLength(1);
       expect(stages[stages.length - 1].stageMode, `world ${w}`).toBe('boss');
       expect(WORLD_INFO[w].name.es && WORLD_INFO[w].name.en).toBeTruthy();
@@ -245,7 +245,7 @@ describe('animals and habitats', () => {
     const oldSave = { 'hr-1-fj': cleared('hr-1-fj'), 'hr-5-gh': cleared('hr-5-gh') };
     expect(isWorldCleared(1, oldSave)).toBe(true);
     expect(isWorldUnlocked(2, oldSave)).toBe(true);
-    expect(getWorldProgressCount(1, oldSave)).toEqual({ cleared: 2, total: 6 });
+    expect(getWorldProgressCount(1, oldSave)).toEqual({ cleared: 2, total: 7 });
   });
 
   it('starts with the turtle and unlocks each world animal by clearing the world before it', () => {

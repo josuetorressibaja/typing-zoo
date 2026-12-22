@@ -18,7 +18,7 @@ The game is written in Spanish with a full English translation, supports the Lat
 
 ## The Zoo Map
 
-The zoo has nine worlds of six stages each (54 in all), plus a secret tenth one with six more. Each world has its own biome and animal, and ends with a boss stage that opens the next world and unlocks its animal. Stages add one or two keys at a time: in the first world, for example, F and J come first, then D and K alone, and only then the four together. Saved progress is kept when stages are added, since a world counts as cleared once its boss is beaten. The map shows one world at a time, with a tab per world.
+The zoo has nine worlds of six stages each, seven in the first (55 in all), plus a secret tenth one with six more. Each world has its own biome and animal, and ends with a boss stage that opens the next world and unlocks its animal. Stages add one or two keys at a time: in the first world, for example, F and J come first, then D and K alone, and only then the four together. Saved progress is kept when stages are added, since a world counts as cleared once its boss is beaten. The map shows one world at a time, with a tab per world.
 
 1. **Backyard:** The home row, from the bumps on `F` and `J` to `G` and `H`. Played with the Turtle, the starter.
 2. **Tropical Jungle:** The top row. Unlocks the Toucan.
