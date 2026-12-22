@@ -282,10 +282,9 @@ export const App: React.FC = () => {
   }, []);
 
   const launchStageOrTutorial = useCallback(
-    (lesson: Lesson, forceTutorial = false) => {
+    (lesson: Lesson) => {
       handleSelectMapNode(lesson.id);
-      const hasSeen = profile.seenTutorials.includes(lesson.id);
-      if (forceTutorial || (profile.settings.autoShowTutorial && !hasSeen)) {
+      if (profile.settings.autoShowTutorial) {
         setPlayingLesson(null);
         setTutorialLesson(lesson);
       } else {
@@ -293,18 +292,10 @@ export const App: React.FC = () => {
         setPlayingLesson(lesson);
       }
     },
-    [handleSelectMapNode, profile.seenTutorials, profile.settings.autoShowTutorial]
+    [handleSelectMapNode, profile.settings.autoShowTutorial]
   );
 
   const handleFinishTutorialAndStart = useCallback((lesson: Lesson) => {
-    if (!sandboxRef.current) {
-      setProfile((prev) => ({
-        ...prev,
-        seenTutorials: prev.seenTutorials.includes(lesson.id)
-          ? prev.seenTutorials
-          : [...prev.seenTutorials, lesson.id],
-      }));
-    }
     setTutorialLesson(null);
     setPlayingLesson(lesson);
   }, []);
@@ -660,7 +651,7 @@ export const App: React.FC = () => {
                   setPlayingLesson(null);
                   setTutorialLesson(current);
                 }}
-                onNextLesson={(next) => launchStageOrTutorial(next, false)}
+                onNextLesson={(next) => launchStageOrTutorial(next)}
               />
             ) : activeTab === 'map' ? (
               <OverworldMap
@@ -674,7 +665,7 @@ export const App: React.FC = () => {
                 usedSpriteEditor={Boolean(profile.usedSpriteEditor)}
                 onSelectNode={handleSelectMapNode}
                 onSelectAnimal={handleSelectAnimal}
-                onPlayLesson={(l) => launchStageOrTutorial(l, false)}
+                onPlayLesson={(l) => launchStageOrTutorial(l)}
               />
             ) : activeTab === 'practice' ? (
               <TypingArena

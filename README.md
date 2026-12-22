@@ -45,7 +45,7 @@ Each stage has a target speed (from 16 WPM in the first stage upward) and a mini
 
 ### Learning
 
-- **Stage Explanations:** Before each new stage, a short card explains what it is about, its new keys and which finger presses each one.
+- **Stage Explanations:** Before every stage, a short card explains what it is about, its new keys and which finger presses each one.
 - **On-Screen Keyboard and Hands:** A visual keyboard for the selected layout, colored by finger, that highlights the next key and the wrong key when the player misses.
 - **Onboarding Prologue:** A story intro for new players that explains the game and lets them pick their keyboard layout.
 - **Strict Backspace (optional):** Forces the player to fix every mistake before moving on.

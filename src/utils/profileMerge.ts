@@ -86,7 +86,6 @@ export function mergeProfiles(
     keyMetrics,
     history,
     completedOnboarding: a.completedOnboarding || b.completedOnboarding,
-    seenTutorials: union(a.seenTutorials, b.seenTutorials),
     unlockedAchievements: union(a.unlockedAchievements, b.unlockedAchievements),
     usedSpriteEditor: Boolean(a.usedSpriteEditor || b.usedSpriteEditor),
   };

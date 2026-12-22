@@ -61,18 +61,15 @@ describe('mergeProfiles', () => {
   it('joins achievements, tutorials and sessions without duplicates', () => {
     const account = profile({
       unlockedAchievements: ['first-step'],
-      seenTutorials: ['t1'],
       history: [session('s1', '2026-12-01T10:00:00Z')],
     });
     const guest = profile({
       unlockedAchievements: ['first-step', 'speed-40'],
-      seenTutorials: ['t2'],
       history: [session('s1', '2026-12-01T10:00:00Z'), session('s2', '2026-12-02T10:00:00Z')],
       usedSpriteEditor: true,
     });
     const merged = mergeProfiles(account, guest);
     expect(merged.unlockedAchievements).toEqual(['first-step', 'speed-40']);
-    expect(merged.seenTutorials).toEqual(['t1', 't2']);
     expect(merged.history.map((s) => s.id)).toEqual(['s2', 's1']);
     expect(merged.usedSpriteEditor).toBe(true);
   });

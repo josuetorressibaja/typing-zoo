@@ -165,7 +165,6 @@ export interface UserProfileState {
   todayDate: string | null;
   lessonProgress: Record<string, LessonProgress>;
   completedOnboarding: boolean;
-  seenTutorials: string[];
   keyMetrics: Record<string, KeyMetric>;
   history: SessionRecord[];
   unlockedAchievements: string[];
