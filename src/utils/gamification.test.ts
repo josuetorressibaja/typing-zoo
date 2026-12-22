@@ -229,6 +229,25 @@ describe('profile storage', () => {
     expect(loadProfile().selectedAnimal).toBe('turtle');
   });
 
+  it('swaps a locked companion and stage for the last ones earned', () => {
+    const lessonProgress = Object.fromEntries(LESSONS.filter((l) => l.world === 1).map((l) => [l.id, cleared(l.id)]));
+    const firstOfWorld2 = LESSONS.find((l) => l.world === 2)!;
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ selectedAnimal: 'dino', currentNodeId: LESSONS[LESSONS.length - 1].id, lessonProgress })
+    );
+    expect(loadProfile()).toMatchObject({ selectedAnimal: 'toucan', currentNodeId: firstOfWorld2.id });
+  });
+
+  it('keeps an unlocked companion and stage as they were saved', () => {
+    const lessonProgress = Object.fromEntries(LESSONS.filter((l) => l.world === 1).map((l) => [l.id, cleared(l.id)]));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ selectedAnimal: 'turtle', currentNodeId: LESSONS[2].id, lessonProgress })
+    );
+    expect(loadProfile()).toMatchObject({ selectedAnimal: 'turtle', currentNodeId: LESSONS[2].id });
+  });
+
   it('fills in settings added after the profile was saved', () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings: { keyboardLayout: 'en-us' } }));
     const { settings } = loadProfile();

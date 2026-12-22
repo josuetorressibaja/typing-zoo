@@ -8,7 +8,7 @@ import {
   UserProfileState,
 } from '../types';
 import { LESSONS } from '../data/curriculum';
-import { ANIMALS, isEditorUnlocked, isGameFinished, isWorldCleared } from '../data/animals';
+import { ANIMALS, isAnimalUnlocked, isEditorUnlocked, isGameFinished, isWorldCleared } from '../data/animals';
 import { resolveInitialLanguage } from '../i18n';
 
 const STORAGE_KEY = 'typingzoo_profile_v1';
@@ -287,16 +287,9 @@ export function normalizeProfile(parsed: Partial<UserProfileState> | null | unde
     parsed.settings?.uiLanguage ?? defaults.settings.uiLanguage
   );
 
-  const validAnimals: AnimalId[] = ANIMALS.map((a) => a.id);
-  const safeAnimal: AnimalId =
-    parsed.selectedAnimal && validAnimals.includes(parsed.selectedAnimal)
-      ? parsed.selectedAnimal
-      : 'turtle';
-
   const merged: UserProfileState = {
     ...defaults,
     ...parsed,
-    selectedAnimal: safeAnimal,
     completedOnboarding: Boolean(parsed.completedOnboarding),
     seenTutorials: Array.isArray(parsed.seenTutorials) ? parsed.seenTutorials : [],
     lessonProgress: parsed.lessonProgress && typeof parsed.lessonProgress === 'object' ? parsed.lessonProgress : {},
@@ -309,6 +302,19 @@ export function normalizeProfile(parsed: Partial<UserProfileState> | null | unde
       uiLanguage: resolvedUiLang,
     },
   };
+
+  // Free exploration used to save its picks, so a profile can hold a companion or a stage that
+  // is still locked: go back to the last ones the player earned
+  const animalOpen = (id: AnimalId) =>
+    isAnimalUnlocked(id, merged.lessonProgress, false, merged.history, Boolean(merged.usedSpriteEditor));
+  if (!animalOpen(merged.selectedAnimal)) {
+    merged.selectedAnimal = [...ANIMALS].reverse().find((a) => animalOpen(a.id))?.id ?? defaults.selectedAnimal;
+  }
+  const stage = LESSONS.find((l) => l.id === merged.currentNodeId);
+  if (!stage || !isLessonUnlocked(stage, merged.lessonProgress)) {
+    merged.currentNodeId =
+      [...LESSONS].reverse().find((l) => isLessonUnlocked(l, merged.lessonProgress))?.id ?? defaults.currentNodeId;
+  }
 
   if (merged.todayDate !== today) {
     merged.todayDate = today;
