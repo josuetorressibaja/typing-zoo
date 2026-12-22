@@ -1625,6 +1625,10 @@ const STAGES: StageDraft[] = [
       es: 'Tux te enseña sus comandos favoritos de Linux',
       en: 'Tux shows you his favorite Linux commands',
     },
+    intro: {
+      es: 'Llegaste al mundo secreto. Escribes comandos reales de una terminal de Linux, para moverte entre carpetas y copiar archivos. Aquí cada espacio, guion y barra cuenta.',
+      en: 'Welcome to the secret world. You type real Linux terminal commands that move between folders and copy files. Here every space, hyphen and slash counts.',
+    },
     targetKeys: ['-', '/', '.', 'l', 's', 'c', 'd'],
     newKeys: ['-', '/'],
     targetWpm: 26,
@@ -1643,6 +1647,10 @@ const STAGES: StageDraft[] = [
       es: 'Usa comodines para muchos archivos a la vez y da permisos con +',
       en: 'Match many files at once with wildcards and grant permissions with +',
     },
+    intro: {
+      es: 'El asterisco es un comodín: *.txt significa todos los archivos que terminan en .txt. El signo + sirve, entre otras cosas, para dar permisos con chmod.',
+      en: 'The asterisk is a wildcard: *.txt means every file ending in .txt. The + sign is used, among other things, to grant permissions with chmod.',
+    },
     targetKeys: ['*', '+', '-', '.'],
     newKeys: ['*', '+'],
     targetWpm: 26,
@@ -1660,6 +1668,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Paréntesis, igual y punto y coma: escribe tu primer programa',
       en: 'Parentheses, equals and semicolons: write your first program',
+    },
+    intro: {
+      es: 'Tus primeras líneas de código. Los paréntesis agrupan y siempre van en pareja, el igual guarda un valor y el guion bajo une palabras en un nombre. Mira abajo cuáles llevan Shift.',
+      en: 'Your first lines of code. Parentheses group things and always come in pairs, the equals sign stores a value and the underscore joins words in a name. Check below which ones need Shift.',
     },
     targetKeys: ['(', ')', '=', ';', '"', '+', '*', '_'],
     newKeys: ['(', ')', '=', '_'],
@@ -1682,6 +1694,10 @@ const STAGES: StageDraft[] = [
       es: 'Texto entre comillas simples y valores con % dentro del mensaje',
       en: 'Text in single quotes and values dropped in with %',
     },
+    intro: {
+      es: 'En programación, el texto va entre comillas simples. El signo % reserva un lugar en el mensaje que luego se llena con un valor, y entre números da el resto de una división.',
+      en: 'In code, text goes between single quotes. The % sign holds a spot in the message that is later filled with a value, and between numbers it gives the remainder of a division.',
+    },
     targetKeys: ["'", '%', '=', '(', ')', '.'],
     newKeys: ["'", '%'],
     targetWpm: 27,
@@ -1703,6 +1719,10 @@ const STAGES: StageDraft[] = [
       es: '¡Instala, guarda y sube tus cambios antes de que se congele el servidor!',
       en: 'Install, commit and push before the server freezes!',
     },
+    intro: {
+      es: 'Contrarreloj con comandos encadenados. Con && el segundo comando solo corre si el primero salió bien. Son dos toques seguidos de la misma tecla, sin soltar Shift.',
+      en: "A timed stage with chained commands. With && the second command only runs if the first one worked. It's two taps in a row on the same key, without letting go of Shift.",
+    },
     targetKeys: ['&', '-', '"', '.'],
     newKeys: ['&'],
     targetWpm: 28,
@@ -1723,6 +1743,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡El reto secreto final! Arranca el servidor de Tux',
       en: 'The final secret challenge! Boot up Tux’s server',
+    },
+    intro: {
+      es: 'El jefe secreto junta código y comandos con todos los símbolos de este mundo. Casi no hay palabras comunes que te ayuden, así que ve símbolo por símbolo, pero sin perder de vista el reloj.',
+      en: "The secret boss combines code and commands with every symbol from this world. There are few common words to help you, so go symbol by symbol, but don't lose sight of the clock.",
     },
     targetKeys: ['(', ')', ':', '/', '*', '-', '=', '.'],
     newKeys: [],
