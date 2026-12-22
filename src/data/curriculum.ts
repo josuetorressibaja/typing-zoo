@@ -1267,6 +1267,10 @@ const STAGES: StageDraft[] = [
       es: '¡Corre por el sendero leyendo siempre una palabra por delante!',
       en: 'Run down the trail, always scanning one word ahead!',
     },
+    intro: {
+      es: 'Aprendes a leer por delante: mientras los dedos escriben una palabra, los ojos ya van en la siguiente. Así desaparecen las pausas entre palabras. Es contrarreloj.',
+      en: "You learn to read ahead: while your fingers type one word, your eyes are already on the next. That's what removes the pauses between words. This stage is timed.",
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 38,
@@ -1288,6 +1292,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Escribe con un ritmo constante, sin acelerones ni frenazos',
       en: 'Type at a steady beat, with no sudden bursts or stops',
+    },
+    intro: {
+      es: 'Lo importante aquí es el ritmo. Imagina un metrónomo y da cada tecla con el mismo tiempo, también en las palabras fáciles. Un ritmo parejo evita errores y cansa menos.',
+      en: 'Rhythm is what matters here. Imagine a metronome and give every key the same time, even in easy words. An even rhythm prevents mistakes and is less tiring.',
     },
     targetKeys: COMMON,
     newKeys: [],
@@ -1317,6 +1325,10 @@ const STAGES: StageDraft[] = [
       es: 'Comas, puntos y signos sin perder el ritmo',
       en: 'Commas, periods and marks without losing the beat',
     },
+    intro: {
+      es: 'Un texto lleno de comas, puntos, preguntas y exclamaciones. La meta es que los signos no te corten el ritmo: trátalos como una letra más de la palabra.',
+      en: 'A text full of commas, periods, questions and exclamations. The goal is to keep marks from breaking your rhythm: treat them as one more letter of the word.',
+    },
     targetKeys: [',', '.', '?', '!', ';', ':'],
     newKeys: [],
     targetWpm: 39,
@@ -1345,6 +1357,10 @@ const STAGES: StageDraft[] = [
       es: '¡Llega al río antes de que el oso se coma todos los peces!',
       en: 'Reach the river before the bear eats all the fish!',
     },
+    intro: {
+      es: 'Una carrera corta: una sola frase y muy poco tiempo. Aplica lo que practicaste antes, leer por delante y mantener el ritmo, pero a tu máxima velocidad.',
+      en: 'A short sprint: one sentence and very little time. Use what you just practiced, reading ahead and keeping the beat, but at your top speed.',
+    },
     targetKeys: COMMON,
     newKeys: [],
     targetWpm: 40,
@@ -1366,6 +1382,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Mezcla palabras y números sin mirar el teclado',
       en: 'Mix words and numbers without looking at the keyboard',
+    },
+    intro: {
+      es: 'Palabras, números y medidas en el mismo texto. Los números obligan a dejar la fila guía, así que lo que entrenas es volver a ella sin mirar.',
+      en: 'Words, numbers and measures in the same text. Numbers force you off the home row, so what you train here is getting back to it without looking.',
     },
     targetKeys: [...COMMON, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
     newKeys: [],
@@ -1394,6 +1414,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera el Gran Roble para desbloquear el Río y al Hipopótamo!',
       en: 'Beat the Great Oak to unlock the River and the Hippo!',
+    },
+    intro: {
+      es: 'El jefe del Bosque es una sola frase con el tiempo muy justo. No hay margen para muchas correcciones: arranca tranquilo, lee por delante y no aflojes al final.',
+      en: "The Forest boss is a single sentence with very tight time. There's no room for many corrections: start calm, read ahead and don't ease off at the end.",
     },
     targetKeys: COMMON,
     newKeys: [],
