@@ -78,6 +78,17 @@ const NIGHT_STARS = [
   [760, 112],
 ];
 
+/** Clouds along the sky of every world: x, bottom y and pixel size */
+const CLOUDS = [
+  [170, 92, 2],
+  [370, 52, 2.6],
+  [515, 92, 2],
+  [690, 56, 3],
+  [860, 88, 2.2],
+  [985, 46, 2],
+  [1090, 104, 2.6],
+];
+
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
 export const OverworldMap: React.FC<OverworldMapProps> = ({
@@ -219,17 +230,23 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
           <rect width={SCENE.width} height={SCENE.height} fill="url(#dinoGridSea)" />
           <rect width={SCENE.width} height={SCENE.height} fill={world.color} opacity="0.14" />
 
-          {scene.night ? (
+          {/* Sky down to the horizon, where the top decorations stand */}
+          {scene.night && <rect width={SCENE.width} height={SCENE.height} fill="#1b1d3a" opacity="0.38" />}
+          <rect width={SCENE.width} height={SCENE.topGround} fill={scene.night ? '#2b2e5c' : 'var(--map-sky)'} />
+          {scene.night && (
             <g>
-              <rect width={SCENE.width} height={SCENE.height} fill="#1b1d3a" opacity="0.38" />
               {NIGHT_STARS.map(([sx, sy]) => (
                 <Scenery key={`${sx}-${sy}`} id="star" x={sx} y={sy} px={1.4} />
               ))}
               <Scenery id="moon" x={1110} y={76} px={3} />
             </g>
-          ) : (
-            <Scenery id="cloud" x={1090} y={72} px={2.6} />
           )}
+          <g opacity={scene.night ? 0.55 : undefined}>
+            {CLOUDS.map(([cx, cy, px]) => (
+              <Scenery key={cx} id="cloud" x={cx} y={cy} px={px} />
+            ))}
+          </g>
+          <rect y={SCENE.topGround} width={SCENE.width} height="4" fill={OUTLINE} />
 
           {scene.water && (
             <g>

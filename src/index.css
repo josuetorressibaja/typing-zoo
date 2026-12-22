@@ -66,6 +66,7 @@
   --pixel-bg: var(--bg-page-light);
   --surface-card: var(--surface-card-light);
   --surface-elevated: var(--surface-elevated-light);
+  --map-sky: #aedcf2;
   --surface-key: var(--surface-key-light);
   --border-subtle: var(--border-subtle-light);
   --border-box: var(--border-box-light);
@@ -102,6 +103,7 @@
     --pixel-bg: var(--bg-page-dark);
     --surface-card: var(--surface-card-dark);
     --surface-elevated: var(--surface-elevated-dark);
+    --map-sky: #24405e;
     --surface-key: var(--surface-key-dark);
     --border-subtle: var(--border-subtle-dark);
     --border-box: var(--border-box-dark);
@@ -124,6 +126,7 @@
   --pixel-bg: var(--bg-page-light);
   --surface-card: var(--surface-card-light);
   --surface-elevated: var(--surface-elevated-light);
+  --map-sky: #aedcf2;
   --surface-key: var(--surface-key-light);
   --border-subtle: var(--border-subtle-light);
   --border-box: var(--border-box-light);
@@ -145,6 +148,7 @@
   --pixel-bg: var(--bg-page-dark);
   --surface-card: var(--surface-card-dark);
   --surface-elevated: var(--surface-elevated-dark);
+  --map-sky: #24405e;
   --surface-key: var(--surface-key-dark);
   --border-subtle: var(--border-subtle-dark);
   --border-box: var(--border-box-dark);
