@@ -771,6 +771,14 @@ const STAGES: StageDraft[] = [
       es: 'Pulsa la tecla de tilde y luego la vocal: primero á y é',
       en: 'The accent key and then the vowel on Spanish keyboards; apostrophes on English ones',
     },
+    intro: {
+      es: 'La tilde se escribe en dos toques: primero la tecla de tilde y después la vocal. Al pulsar la tilde no aparece nada, y es normal: está esperando la letra. Empiezas con á y é.',
+      en: "An accent takes two taps: first the accent key, then the vowel. Nothing shows up after the first tap, and that's normal: it's waiting for the letter. You start with á and é.",
+    },
+    introEnUs: {
+      es: 'En el teclado inglés practicas el apóstrofo, que está junto a la fila guía. El meñique derecho se estira hacia un lado para pulsarlo, sin Shift.',
+      en: 'On an English keyboard you practice the apostrophe, right next to the home row. Your right pinky stretches sideways to press it, without Shift.',
+    },
     targetKeys: ['á', 'é'],
     newKeys: ['´', 'á', 'é'],
     layoutNewKeys: { es: ['´', 'á', 'é'], en: ["'"] },
@@ -794,6 +802,14 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Completa las vocales con tilde: í, ó y ú',
       en: 'The last accented vowels on Spanish keyboards; semicolons on English ones',
+    },
+    intro: {
+      es: 'Completas las vocales con tilde: í, ó y ú. El movimiento es el mismo de antes, tilde y luego vocal, y ahora lo repites hasta que salga sin pensarlo.',
+      en: 'You complete the accented vowels: í, ó and ú. The move is the same as before, accent and then vowel, and now you repeat it until you no longer have to think.',
+    },
+    introEnUs: {
+      es: 'En el teclado inglés practicas el punto y coma junto con el apóstrofo. Los dos son del meñique derecho y están uno al lado del otro.',
+      en: 'On an English keyboard you practice the semicolon together with the apostrophe. Both belong to your right pinky and sit side by side.',
     },
     targetKeys: ['í', 'ó', 'ú', 'á', 'é'],
     newKeys: ['í', 'ó', 'ú'],
@@ -819,6 +835,10 @@ const STAGES: StageDraft[] = [
       es: 'El meñique derecho alcanza el guion para unir y separar ideas',
       en: 'Your right pinky reaches the hyphen to join and split ideas',
     },
+    intro: {
+      es: 'El guion une palabras compuestas y también separa ideas dentro de una frase. Lo pulsa el meñique derecho. Entre dos palabras unidas va sin espacios; como pausa, lleva un espacio a cada lado.',
+      en: 'The hyphen joins compound words and also splits ideas inside a sentence. Your right pinky presses it. Between joined words it has no spaces; as a pause, it gets one on each side.',
+    },
     targetKeys: ['-', ...VOWELS],
     newKeys: ['-'],
     targetWpm: 31,
@@ -840,6 +860,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Cita entre comillas lo que dice el búho',
       en: 'Put what the owl says in quotes',
+    },
+    intro: {
+      es: 'Las comillas encierran lo que alguien dice, y se escriben con Shift. Siempre van en pareja: una al abrir y otra al cerrar, pegadas al texto de adentro.',
+      en: 'Quotes wrap what someone says, and they are typed with Shift. They always come in pairs: one to open and one to close, right against the text inside.',
     },
     targetKeys: ['"', "'", ':', '.'],
     newKeys: ['"'],
@@ -863,6 +887,10 @@ const STAGES: StageDraft[] = [
       es: '¡Escribe bajo la aurora antes de que amanezca!',
       en: 'Type under the aurora before the sun comes up!',
     },
+    intro: {
+      es: 'Un repaso contrarreloj de los signos de este mundo y del anterior. No te detengas a corregir cada detalle: mantén un ritmo que puedas sostener hasta el final.',
+      en: "A timed review of the marks from this world and the last one. Don't stop over every detail: keep a pace you can hold until the end.",
+    },
     targetKeys: ['á', 'é', 'í', 'ó', 'ú', ':', ';', '!'],
     newKeys: [],
     targetWpm: 32,
@@ -884,6 +912,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Supera el Monte para desbloquear la Sabana y a la Cebra!',
       en: 'Beat the Mountain to unlock the Savanna and the Zebra!',
+    },
+    intro: {
+      es: 'El jefe de la Tundra pone todo en un mismo texto: comillas, preguntas, mayúsculas y punto y coma. Pide mucha precisión, así que vale más ir constante que correr. Ojo con el reloj.',
+      en: 'The Tundra boss puts it all in one text: quotes, questions, capitals and semicolons. It demands high accuracy, so a steady pace beats a rush. Keep an eye on the clock.',
     },
     targetKeys: ['á', 'é', 'í', 'ó', 'ú', '"', '-', '?'],
     newKeys: [],
