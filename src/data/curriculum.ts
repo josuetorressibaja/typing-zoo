@@ -130,6 +130,10 @@ const STAGES: StageDraft[] = [
       es: 'Siente las marcas en F y J para empezar la aventura en el patio',
       en: 'Feel the bumps on F and J to start your backyard adventure',
     },
+    intro: {
+      es: 'Aquí empieza todo. Pon los índices sobre F y J: las dos teclas tienen una rayita que se siente con el dedo, así las encuentras sin mirar. Escribe despacio y usa el pulgar para el espacio.',
+      en: 'This is where it all starts. Rest your index fingers on F and J: both keys have a small ridge you can feel, so you can find them without looking. Go slowly and use your thumb for the space.',
+    },
     targetKeys: ['f', 'j', ' '],
     newKeys: ['f', 'j'],
     targetWpm: 16,
@@ -150,6 +154,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Solo D y K: los dedos medios aprenden su lugar',
       en: 'Only D and K: your middle fingers learn their spot',
+    },
+    intro: {
+      es: 'Ahora les toca a los dedos medios, que descansan justo al lado de los índices. Pulsa D y K sin levantar los índices de F y J: ellos te dicen dónde estás.',
+      en: "Now it's your middle fingers' turn: they rest right next to your index fingers. Press D and K without lifting your index fingers off F and J, since those tell you where you are.",
     },
     targetKeys: ['d', 'k', ' '],
     newKeys: ['d', 'k'],
@@ -172,6 +180,10 @@ const STAGES: StageDraft[] = [
       es: 'Junta índices y dedos medios al paso tranquilo de la tortuga',
       en: 'Join index and middle fingers at the steady pace of the turtle',
     },
+    intro: {
+      es: 'Juntas las cuatro teclas que ya conoces. No hay nada nuevo: el reto es cambiar de dedo sin dudar y sin mirar el teclado.',
+      en: 'You combine the four keys you already know. Nothing is new here: the challenge is switching fingers without hesitating or looking at the keyboard.',
+    },
     targetKeys: ['f', 'j', 'd', 'k', ' '],
     newKeys: [],
     targetWpm: 18,
@@ -193,6 +205,10 @@ const STAGES: StageDraft[] = [
       es: '¡Cruza el césped con S y L antes de que el reloj llegue a 00:00!',
       en: 'Cross the lawn with S and L before the timer hits 00:00!',
     },
+    intro: {
+      es: 'Los anulares entran en juego con S y L. Son dedos menos ágiles, así que al principio cuesta un poco. Es tu primer nivel contrarreloj: termina el texto antes de que el reloj llegue a 00:00.',
+      en: 'Your ring fingers join in with S and L. They are less nimble, so it feels a bit hard at first. This is your first timed stage: finish the text before the clock hits 00:00.',
+    },
     targetKeys: ['s', 'l', 'd', 'k', 'f', 'j'],
     newKeys: ['s', 'l'],
     targetWpm: 20,
@@ -213,6 +229,14 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: 'Completa la fila guía según la distribución de tu teclado',
       en: 'Complete the 8-finger home row for your keyboard layout',
+    },
+    intro: {
+      es: 'Los meñiques completan la fila guía con A y Ñ. Con esto tus ocho dedos ya tienen su lugar, y vas a escribir tus primeras palabras reales.',
+      en: 'Your pinkies complete the home row with A and Ñ. Now all eight fingers have their place, and you get to type your first real words.',
+    },
+    introEnUs: {
+      es: 'Los meñiques completan la fila guía con A y punto y coma. Con esto tus ocho dedos ya tienen su lugar, y vas a escribir tus primeras palabras reales.',
+      en: 'Your pinkies complete the home row with A and the semicolon. Now all eight fingers have their place, and you get to type your first real words.',
     },
     targetKeys: ['a', 'ñ', ';', 's', 'd', 'f', 'j', 'k', 'l'],
     newKeys: ['a', 'ñ'],
@@ -236,6 +260,10 @@ const STAGES: StageDraft[] = [
     subtitle: {
       es: '¡Gana contrarreloj para desbloquear la Selva y al Tucán!',
       en: 'Beat the timer to unlock the Jungle and the Toucan!',
+    },
+    intro: {
+      es: 'El primer jefe suma G y H, en el centro del teclado. Los índices se estiran hacia adentro para pulsarlas y vuelven a F y J. Tienes que terminar toda la fila guía antes de que se acabe el tiempo.',
+      en: 'The first boss adds G and H, in the middle of the keyboard. Your index fingers stretch inward to press them and go back to F and J. Finish the whole home row before time runs out.',
     },
     targetKeys: HOME,
     newKeys: ['g', 'h'],
