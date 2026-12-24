@@ -22,8 +22,14 @@ export interface TypingChange {
 
 export const EMPTY_TYPING: TypingState = { typed: '', presses: 0, hits: 0 };
 
-/** Phones may write non-breaking spaces or line breaks where the player pressed space */
-const normalize = (value: string) => value.replace(/\s/g, ' ');
+/**
+ * Phones may write non-breaking spaces or line breaks where the player pressed space, curly
+ * quotes where they pressed straight ones, and accents as two separate characters.
+ */
+export const normalizeText = (value: string) =>
+  value.normalize('NFC').replace(/\s/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
+
+const isLetter = (ch: string | undefined) => ch !== undefined && /\p{L}/u.test(ch);
 
 /** Words typed so far. The last one is still being typed, and it is empty right after a space */
 export function typedWords(typed: string): string[] {
@@ -72,7 +78,7 @@ function press(state: TypingState, base: string, ch: string, target: string): Ty
  * `typed` is what the player really typed, so the caller must write it back into the field.
  */
 export function applyValue(state: TypingState, value: string, target: string): TypingChange {
-  const raw = normalize(value);
+  const raw = normalizeText(value);
   const prev = state.typed;
   const same = { state, missed: false, assisted: false };
   if (raw === prev) return same;
@@ -91,9 +97,10 @@ export function applyValue(state: TypingState, value: string, target: string): T
     if (!first.missed && !second.missed) return second;
   }
 
-  // Autocorrect changes the word when space is pressed: undo the change and keep the space
-  if (raw.endsWith(' ') && prev !== '' && !prev.endsWith(' ')) {
-    return { ...press(state, prev, ' ', target), assisted: true };
+  // Autocorrect changes the word when a space or a mark ends it: undo the change and keep that key
+  const last = raw[raw.length - 1];
+  if (isLetter(prev[prev.length - 1]) && (last === ' ' || (!isLetter(last) && !/\d/.test(last)))) {
+    return { ...press(state, prev, last, target), assisted: true };
   }
   return { ...same, assisted: true };
 }

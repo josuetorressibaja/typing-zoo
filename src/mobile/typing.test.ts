@@ -59,3 +59,30 @@ describe('typing on a phone keyboard', () => {
     expect(state.typed).toBe('mí');
   });
 });
+
+describe('phone punctuation', () => {
+  const type = (text: string, from = EMPTY_TYPING, target = text) =>
+    [...text].reduce((s, ch) => applyValue(s, s.typed + ch, target).state, from);
+
+  it('accepts curly quotes and accents written as two characters', () => {
+    const target = '"it\'s" café';
+    let s = applyValue(EMPTY_TYPING, '“', target).state;
+    expect(s).toMatchObject({ typed: '"', hits: 1 });
+    s = applyValue(s, '“i', target).state;
+    s = applyValue(s, '“it', target).state;
+    s = applyValue(s, '“it’', target).state;
+    expect(s).toMatchObject({ typed: '"it\'', hits: 4 });
+    expect(applyValue(type('caf', EMPTY_TYPING, 'café'), 'cafe\u0301', 'café').state).toMatchObject({ typed: 'café', hits: 4 });
+  });
+
+  it('keeps the mark that triggered an autocorrection, but not the correction', () => {
+    const target = 'hola, ana.';
+    const change = applyValue(type('hoal', EMPTY_TYPING, target), 'hola,', target);
+    expect(change).toMatchObject({ assisted: true, state: { typed: 'hoal,' } });
+  });
+
+  it('rejects the period that a double space writes', () => {
+    const s = type('hola ', EMPTY_TYPING, 'hola. ana');
+    expect(applyValue(s, 'hola. ', 'hola. ana')).toMatchObject({ assisted: true, state: { typed: 'hola ' } });
+  });
+});
