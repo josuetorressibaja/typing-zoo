@@ -84,7 +84,7 @@ export const CharacterSelectorBar: React.FC<CharacterSelectorBarProps> = ({
           );
         })}
       </div>
-      {import.meta.env.DEV || isEditorUnlocked(lessonProgress) ? (
+      {import.meta.env.DEV || unlockAll || isEditorUnlocked(lessonProgress) ? (
         <a className="zoo-editor-link" href="#editor" title={t.zoo_editor_link} aria-label={t.zoo_editor_link}>
           <Paintbrush size={16} />
         </a>

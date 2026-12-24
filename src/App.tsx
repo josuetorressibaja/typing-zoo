@@ -28,6 +28,7 @@ import { TitleScreen } from './components/TitleScreen';
 import { OnboardingPrologue } from './components/OnboardingPrologue';
 import { OverworldMap } from './components/OverworldMap';
 import { AnimalAvatarSvg } from './components/AnimalSprite';
+import { sandboxSession } from './utils/sandbox';
 import { LessonIntro } from './components/LessonIntro';
 import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
@@ -88,12 +89,17 @@ export const App: React.FC = () => {
     setSettingsSection(section);
     setSettingsOpen(true);
   }, []);
-  const [unlockAllSandbox, setUnlockAllSandbox] = useState(false);
+  const [unlockAllSandbox, setUnlockAllSandbox] = useState(sandboxSession.on);
   // Free exploration is only a preview: while it is on, finished stages are not saved, and the
   // companion and stage picked are kept here instead of in the profile
-  const sandboxRef = useRef(false);
+  const sandboxRef = useRef(sandboxSession.on);
   sandboxRef.current = unlockAllSandbox;
-  const [sandboxPick, setSandboxPick] = useState<{ animal?: AnimalId; nodeId?: string }>({});
+  const [sandboxPick, setSandboxPick] = useState(sandboxSession.pick);
+  // Kept for the trip to the sprite editor and back, which unmounts the game
+  useEffect(() => {
+    sandboxSession.on = unlockAllSandbox;
+    sandboxSession.pick = sandboxPick;
+  }, [unlockAllSandbox, sandboxPick]);
   const selectedAnimal = sandboxPick.animal ?? profile.selectedAnimal;
   const currentNodeId = sandboxPick.nodeId ?? profile.currentNodeId;
   const [toastBanner, setToastBanner] = useState<{

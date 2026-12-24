@@ -26,6 +26,7 @@ import { Language } from '../types';
 import { ANIMALS } from '../data/animals';
 import { resolveInitialLanguage } from '../i18n';
 import { loadProfile, saveProfile } from '../utils/gamification';
+import { sandboxSession } from '../utils/sandbox';
 import {
   CellRect,
   EMPTY,
@@ -328,9 +329,10 @@ const SpriteEditor: React.FC = () => {
     writeStore({ current: sprite, saved, maxColors });
   }, [sprite, saved, maxColors]);
 
-  // Opening the editor for the first time unlocks the Panda in the game
+  // Opening the editor for the first time unlocks the Panda in the game, except in free
+  // exploration, which saves nothing
   useEffect(() => {
-    if (profile.usedSpriteEditor) return;
+    if (profile.usedSpriteEditor || sandboxSession.on) return;
     saveProfile({ ...profile, usedSpriteEditor: true });
     setNotice(t.pandaUnlocked);
   }, [profile, t.pandaUnlocked]);
