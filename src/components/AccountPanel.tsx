@@ -3,6 +3,7 @@ import { LogIn, LogOut, User } from 'lucide-react';
 import { Language } from '../types';
 import { useTranslations } from '../i18n';
 import { AccountUser } from '../utils/account';
+import { DeleteAccount, DeletionState } from './DeleteAccount';
 
 export interface AccountView {
   user: AccountUser | null;
@@ -10,6 +11,7 @@ export interface AccountView {
   busy: boolean;
   /** The last progress could not be saved, so the session stays open */
   signOutFailed?: boolean;
+  deletion: DeletionState;
 }
 
 export const AccountAvatar: React.FC<{ user: AccountUser | null; size?: number }> = ({
@@ -27,10 +29,11 @@ interface AccountPanelProps {
   account: AccountView;
   onSignIn: () => void;
   onSignOut: () => void;
+  onDeleteAccount: () => void;
 }
 
 /** The account box at the top of the settings dialog */
-export const AccountPanel: React.FC<AccountPanelProps> = ({ lang, account, onSignIn, onSignOut }) => {
+export const AccountPanel: React.FC<AccountPanelProps> = ({ lang, account, onSignIn, onSignOut, onDeleteAccount }) => {
   const t = useTranslations(lang);
   const { user, cloudAvailable, busy } = account;
   const note = !cloudAvailable ? t.account_not_enabled : user ? '' : t.account_sign_in_note;
@@ -69,6 +72,14 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ lang, account, onSig
         </p>
       )}
       {note && <p className="stat-sub-note">{note}</p>}
+      <DeleteAccount
+        lang={lang}
+        signedIn={Boolean(user)}
+        deletion={account.deletion}
+        onDelete={onDeleteAccount}
+        buttonClass="btn-dark-secondary"
+        dangerClass="btn-danger-solid"
+      />
     </div>
   );
 };

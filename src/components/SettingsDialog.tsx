@@ -24,6 +24,7 @@ interface SettingsDialogProps {
   account: AccountView;
   onSignIn: () => void;
   onSignOut: () => void;
+  onDeleteAccount: () => void;
 }
 
 export const SettingsDialog: React.FC<SettingsDialogProps> = ({
@@ -40,6 +41,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
   account,
   onSignIn,
   onSignOut,
+  onDeleteAccount,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -117,7 +119,7 @@ export const SettingsDialog: React.FC<SettingsDialogProps> = ({
         <div className="modal-body">
           {section === 'profile' ? (
             <>
-          <AccountPanel lang={lang} account={account} onSignIn={onSignIn} onSignOut={onSignOut} />
+          <AccountPanel lang={lang} account={account} onSignIn={onSignIn} onSignOut={onSignOut} onDeleteAccount={onDeleteAccount} />
 
           {/* 2. Independent Physical Keyboard Distribution */}
           <div className="setting-group">

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createFirebaseBackend } from '../firebase/backend';
 import { FIREBASE_CONFIG } from '../firebase/config';
+import { useAccountDeletion } from '../components/DeleteAccount';
 import { MobileProfile } from './progress';
 import { MobileSync, SyncState } from './sync';
 
@@ -58,5 +59,13 @@ export function useMobileAccount(
     syncRef.current?.signOut().catch(() => setAccount((a) => ({ ...a, failed: true })));
   }, []);
 
-  return { account, signIn, signOut };
+  const runDeletion = useCallback(async () => {
+    await syncRef.current?.deleteAccount();
+    // This phone may also hold a copy of the computer game's progress
+    window.localStorage.removeItem('typingzoo_profile_v1');
+    window.localStorage.removeItem('mecanografiate_profile_v1');
+  }, []);
+  const { deletion, deleteAccount } = useAccountDeletion(runDeletion, Boolean(account.user));
+
+  return { account, signIn, signOut, deletion, deleteAccount };
 }

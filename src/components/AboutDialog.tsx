@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { PRIVACY_URL } from './DeleteAccount';
 import { Language } from '../types';
 import { AUTHOR_LINKEDIN, AUTHOR_NAME } from './SiteCredit';
 import { Code, Play, X } from 'lucide-react';
@@ -237,6 +238,9 @@ export const AboutDialog: React.FC<AboutDialogProps> = ({ lang, totalStages, onC
           <a className="about-repo-link" href={REPO_URL} target="_blank" rel="noopener">
             <Code size={16} />
             {lang === 'es' ? 'Ver el código en GitHub' : 'See the code on GitHub'}
+          </a>
+          <a className="about-repo-link" href={`${PRIVACY_URL}#${lang}`} target="_blank" rel="noopener">
+            {lang === 'es' ? 'Privacidad' : 'Privacy'}
           </a>
           <button type="button" className="btn-primary-play" onClick={onPlay}>
             <Play size={17} fill="currentColor" />

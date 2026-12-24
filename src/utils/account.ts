@@ -75,6 +75,7 @@ export class Account {
   private saving: Promise<boolean> = Promise.resolve(true);
   private lastProfile: UserProfileState | null = null;
   private started = false;
+  private deleting = false;
 
   constructor({
     backend = null,
@@ -183,12 +184,28 @@ export class Account {
     await this.backend.signOut();
   }
 
+  /** Deletes the account with everything saved in it. This device then starts again as a guest */
+  async deleteAccount(): Promise<void> {
+    if (!this.backend || !this.user) return;
+    const { uid } = this.user;
+    await this.backend.reauthenticate();
+    this.deleting = true;
+    try {
+      // A save on its way could arrive after the deletion
+      await withTimeout(this.saving, SIGN_OUT_TIMEOUT_MS);
+      await this.backend.deleteAccount(uid);
+    } finally {
+      this.deleting = false;
+    }
+  }
+
   /** Called on every profile change: saves on this device and, when signed in, to the account a moment later */
   persist(profile: UserProfileState): void {
     this.lastProfile = profile;
     this.guest.write(profile);
     if (!this.user) return;
     this.pending = profile;
+    if (this.deleting) return; // A save now would bring the document back
     if (this.saveTimer) this.timers.clearTimeout(this.saveTimer);
     this.saveTimer = this.timers.setTimeout(() => {
       void this.flush();
@@ -201,7 +218,7 @@ export class Account {
       this.timers.clearTimeout(this.saveTimer);
       this.saveTimer = null;
     }
-    if (!this.pending || !this.user || !this.backend) return this.saving;
+    if (!this.pending || !this.user || !this.backend || this.deleting) return this.saving;
     const profile = this.pending;
     const uid = this.user.uid;
     this.pending = null;

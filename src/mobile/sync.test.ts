@@ -33,6 +33,11 @@ function setup(progress: MobileProgress, docs: Record<string, AccountDoc> = {}, 
       if (box.offline) throw new Error('offline');
       docs[uid] = deepMerge(docs[uid] ?? {}, data) as AccountDoc;
     },
+    reauthenticate: async () => undefined,
+    deleteAccount: async (uid) => {
+      if (box.offline) throw new Error('offline');
+      delete docs[uid];
+    },
   };
   const sync = new MobileSync(
     backend,
@@ -88,6 +93,28 @@ describe('MobileSync', () => {
     expect(box.signedOut).toBe(true);
     expect(box.state).toMatchObject({ failed: false });
     expect(box.docs.ana.profile?.mobile?.stages).toEqual({ a: rec(2) });
+  });
+
+  it('deletes the account and clears the phone, without saving it back', async () => {
+    const { box, backend, sync } = setup({ stages: { a: rec(2) }, animal: 'turtle' });
+    await sync.handleUser(ana);
+    box.offline = true;
+    await expect(sync.deleteAccount()).rejects.toThrow();
+    expect(box.progress.stages).toEqual({ a: rec(2) });
+
+    box.offline = false;
+    const remove = backend.deleteAccount;
+    backend.deleteAccount = async (uid) => {
+      sync.changed(); // a change while it is being deleted
+      await sync.flush();
+      await remove(uid);
+    };
+    await sync.deleteAccount();
+    await sync.handleUser(null);
+    await sync.flush();
+    expect(box.docs).toEqual({});
+    expect(box.progress.stages).toEqual({});
+    expect(box.owner).toBeNull();
   });
 
   it("does not give one account's stars to another, and leaves guests alone", async () => {

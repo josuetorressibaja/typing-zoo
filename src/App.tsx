@@ -34,6 +34,7 @@ import { TypingArena } from './components/TypingArena';
 import { StatsView } from './components/StatsView';
 import { SettingsDialog, SettingsSection } from './components/SettingsDialog';
 import { AccountAvatar, AccountView } from './components/AccountPanel';
+import { useAccountDeletion } from './components/DeleteAccount';
 import { HelpCircle, Home, Keyboard, Settings } from 'lucide-react';
 
 type ActiveTab = 'map' | 'practice' | 'smart' | 'stats';
@@ -125,7 +126,7 @@ export const App: React.FC = () => {
   }, [profile]);
 
   // ── Account ────────────────────────────────────────────
-  const [accountView, setAccountView] = useState<AccountView>({
+  const [accountView, setAccountView] = useState<Omit<AccountView, 'deletion'>>({
     user: account.user,
     cloudAvailable: account.cloudAvailable,
     busy: false,
@@ -205,6 +206,14 @@ export const App: React.FC = () => {
       setAccountView((v) => ({ ...v, busy: false }));
     }
   }, []);
+
+  const runDeletion = useCallback(async () => {
+    await account.deleteAccount();
+    // This device may also hold a copy of the phone game's progress
+    window.localStorage.removeItem('typingzoo_mobile_v1');
+    window.localStorage.removeItem('typingzoo_mobile_owner');
+  }, []);
+  const { deletion, deleteAccount } = useAccountDeletion(runDeletion, Boolean(accountView.user));
 
   const updateSettings = useCallback((patch: Partial<UserProfileState['settings']>) => {
     setProfile((prev) => ({
@@ -735,9 +744,10 @@ export const App: React.FC = () => {
         onSelectAnimal={handleSelectAnimal}
         onUpdateSettings={updateSettings}
         onToggleUnlockAll={handleToggleSandbox}
-        account={accountView}
+        account={{ ...accountView, deletion, busy: accountView.busy || deletion === 'busy' }}
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}
+        onDeleteAccount={deleteAccount}
         onResetProgress={() => {
           const fresh = createDefaultProfile();
           setProfile(fresh);

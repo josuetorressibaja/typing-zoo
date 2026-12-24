@@ -216,3 +216,47 @@ select {
   white-space: nowrap;
   border: 0;
 }
+
+/* ==================== DELETE ACCOUNT (both versions) ==================== */
+.delete-account {
+  display: grid;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.delete-account p {
+  margin: 0;
+}
+
+.delete-account-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid var(--zoo-red);
+}
+
+.delete-account-confirm p {
+  flex: 1 0 100%;
+}
+
+.delete-account-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.delete-account-links :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

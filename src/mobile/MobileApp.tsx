@@ -24,7 +24,7 @@ export const MobileApp: React.FC = () => {
   const { lang, theme, sound, stages } = profile;
   const animal = activeAnimal(profile);
   const t = MOBILE_I18N[lang];
-  const { account, signIn, signOut } = useMobileAccount(profile, setProfile);
+  const { account, signIn, signOut, deletion, deleteAccount } = useMobileAccount(profile, setProfile);
   /** World shown on the map: the last one opened there or played */
   const [world, setWorld] = useState<WorldId>(1);
   const [unlocked, setUnlocked] = useState<MobileAnimal[]>([]);
@@ -201,6 +201,8 @@ export const MobileApp: React.FC = () => {
           onAnimal={(id) => setProfile((p) => ({ ...p, animal: id }))}
           onSignIn={signIn}
           onSignOut={signOut}
+          deletion={deletion}
+          onDeleteAccount={deleteAccount}
         />
       )}
 

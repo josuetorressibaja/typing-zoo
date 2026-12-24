@@ -27,6 +27,7 @@ export class MobileSync {
   private user: AccountUser | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private started = false;
+  private deleting = false;
   /** There is progress the account does not have yet */
   private unsaved = false;
   private saving: Promise<boolean> = Promise.resolve(true);
@@ -97,6 +98,7 @@ export class MobileSync {
   changed(): void {
     if (!this.user) return;
     this.unsaved = true;
+    if (this.deleting) return; // A save now would bring the document back
     if (this.timer) clearTimeout(this.timer);
     this.timer = setTimeout(() => void this.flush(), this.delay);
   }
@@ -106,7 +108,7 @@ export class MobileSync {
     if (this.timer) clearTimeout(this.timer);
     this.timer = null;
     const user = this.user;
-    if (!this.unsaved || !user) return this.saving;
+    if (!this.unsaved || !user || this.deleting) return this.saving;
     this.unsaved = false;
     const { stages, animal } = this.store.get();
     const report = (failed: boolean) => {
@@ -132,5 +134,20 @@ export class MobileSync {
   async signOut(): Promise<void> {
     if (!(await withTimeout(this.flush(), SIGN_OUT_TIMEOUT_MS))) throw new Error('Unsaved progress');
     await this.backend.signOut();
+  }
+
+  /** Deletes the account with everything saved in it, the computer progress too */
+  async deleteAccount(): Promise<void> {
+    if (!this.user) return;
+    const { uid } = this.user;
+    await this.backend.reauthenticate();
+    this.deleting = true;
+    try {
+      // A save on its way could arrive after the deletion
+      await withTimeout(this.saving, SIGN_OUT_TIMEOUT_MS);
+      await this.backend.deleteAccount(uid);
+    } finally {
+      this.deleting = false;
+    }
   }
 }

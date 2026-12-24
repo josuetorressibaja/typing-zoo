@@ -1,6 +1,7 @@
 import React from 'react';
 import { AnimalId, Language } from '../types';
 import { AnimalAvatarSvg } from '../components/AnimalSprite';
+import { DeleteAccount, DeletionState } from '../components/DeleteAccount';
 import { ArrowLeft, LogIn, LogOut, User } from 'lucide-react';
 import { MOBILE_ANIMALS } from './animals';
 import { MobileProfile } from './progress';
@@ -17,6 +18,8 @@ interface ProfileScreenProps {
   onAnimal: (animal: AnimalId) => void;
   onSignIn: () => void;
   onSignOut: () => void;
+  deletion: DeletionState;
+  onDeleteAccount: () => void;
 }
 
 /** The player's account, totals and companions */
@@ -29,6 +32,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   onAnimal,
   onSignIn,
   onSignOut,
+  deletion,
+  onDeleteAccount,
 }) => {
   const t = MOBILE_I18N[lang];
   const { user } = account;
@@ -56,6 +61,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {user ? t.signOut : t.signIn}
         </button>
         {account.failed && <p role="status">{user ? t.saveFailed : t.accountFailed}</p>}
+        <DeleteAccount
+          lang={lang}
+          signedIn={Boolean(user)}
+          deletion={deletion}
+          onDelete={onDeleteAccount}
+          buttonClass="m-btn"
+          dangerClass="m-btn m-btn-danger"
+        />
       </section>
 
       <dl className="m-goals">

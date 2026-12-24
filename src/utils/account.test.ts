@@ -119,6 +119,11 @@ function fakeBackend(docs: Record<string, AccountDoc> = {}) {
       saves.push({ uid, data });
       docs[uid] = { ...docs[uid], ...data };
     },
+    reauthenticate: async () => {},
+    deleteAccount: async (uid) => {
+      delete docs[uid];
+      authCb(null);
+    },
   };
   return { backend, docs, saves, login: (u: AccountUser | null) => authCb(u) };
 }
@@ -264,6 +269,54 @@ describe('Account', () => {
     acc.persist(profile({ xp: 70 }));
     await expect(acc.signOut()).rejects.toThrow();
     expect(guest.get().xp).toBe(70);
+  });
+
+  it('deletes the account and starts again as a guest, without saving it back', async () => {
+    const fb = fakeBackend();
+    const guest = memoryGuest();
+    const acc = new Account({ backend: fb.backend, guest: guest.store, timers: immediateTimers });
+    await acc.init();
+    fb.login(ana);
+    await tick();
+    acc.persist(profile({ xp: 70 }));
+    const remove = fb.backend.deleteAccount;
+    fb.backend.deleteAccount = async (uid) => {
+      acc.persist(profile({ xp: 80 })); // a change while it is being deleted
+      await remove(uid);
+    };
+    await acc.deleteAccount();
+    await acc.flush();
+    await tick();
+    expect(fb.docs).toEqual({});
+    expect(acc.signedIn).toBe(false);
+    expect(guest.get().xp).toBe(0);
+  });
+
+  it('deletes nothing when Google does not confirm the player, or the deletion fails', async () => {
+    const fb = fakeBackend();
+    const guest = memoryGuest();
+    const acc = new Account({ backend: fb.backend, guest: guest.store, timers: immediateTimers });
+    await acc.init();
+    fb.login(ana);
+    await tick();
+    acc.persist(profile({ xp: 70 }));
+
+    fb.backend.reauthenticate = async () => {
+      throw new Error('auth/popup-closed-by-user');
+    };
+    await expect(acc.deleteAccount()).rejects.toThrow();
+    fb.backend.reauthenticate = async () => {};
+    fb.backend.deleteAccount = async () => {
+      throw new Error('offline');
+    };
+    await expect(acc.deleteAccount()).rejects.toThrow();
+
+    expect(acc.signedIn).toBe(true);
+    expect(guest.get().xp).toBe(70);
+    // The account keeps saving as usual
+    acc.persist(profile({ xp: 90 }));
+    await acc.flush();
+    expect(fb.docs.u1.profile?.xp).toBe(90);
   });
 
   it('keeps playing as a guest when the account cannot be reached', async () => {

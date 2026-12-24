@@ -28,6 +28,10 @@ export interface AccountBackend {
   signOut(): Promise<void>;
   load(uid: string): Promise<AccountDoc | null>;
   save(uid: string, data: AccountDoc): Promise<void>;
+  /** Google confirms it is the same player. Deleting an account needs a recent sign-in */
+  reauthenticate(): Promise<void>;
+  /** Deletes the player's document and then their account */
+  deleteAccount(uid: string): Promise<void>;
 }
 
 // Real backend: the modular Firebase SDK. Vite splits it into its own chunks,
@@ -81,6 +85,17 @@ export function createFirebaseBackend(config: FirebaseWebConfig, fallbackName: (
     },
     save(uid, data) {
       return F!.setDoc(F!.doc(db!, 'users', uid), data, { merge: true });
+    },
+    async reauthenticate() {
+      const user = auth!.currentUser!;
+      const provider = new A!.GoogleAuthProvider();
+      if (user.email) provider.setCustomParameters({ login_hint: user.email });
+      await A!.reauthenticateWithPopup(user, provider);
+    },
+    async deleteAccount(uid) {
+      // The document goes first: without the account, nobody would be allowed to delete it
+      await F!.deleteDoc(F!.doc(db!, 'users', uid));
+      await A!.deleteUser(auth!.currentUser!);
     },
   };
 }
