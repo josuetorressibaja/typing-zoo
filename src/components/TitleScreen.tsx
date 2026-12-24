@@ -103,6 +103,19 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         <div className="dino-top-controls">
           <button
             type="button"
+            className="pixel-icon-btn title-account-btn"
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              onOpenProfile();
+            }}
+            aria-label={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
+            title={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
+          >
+            <AccountAvatar user={accountUser} />
+          </button>
+
+          <button
+            type="button"
             className="pixel-icon-btn"
             onClick={(e) => {
               if (e.detail > 0) e.currentTarget.blur();
@@ -113,19 +126,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             title={aboutLabel}
           >
             <HelpCircle size={17} />
-          </button>
-
-          <button
-            type="button"
-            className="pixel-icon-btn title-account-btn"
-            onClick={(e) => {
-              if (e.detail > 0) e.currentTarget.blur();
-              onOpenProfile();
-            }}
-            aria-label={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
-            title={lang === 'es' ? 'Perfil y cuenta' : 'Profile and account'}
-          >
-            <AccountAvatar user={accountUser} />
           </button>
 
           <button
