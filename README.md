@@ -7,12 +7,12 @@
 [![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-orange?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-purple?style=flat-square)](#languages-and-keyboard-layouts)
 [![CI](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/typing-zoo/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-194%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
+[![Tests](https://img.shields.io/badge/Tests-393%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
 A gamified touch typing game where the student travels across a zoo map, one world at a time, learning the keyboard row by row. Every stage teaches a few new keys, and every world has its own animal companion.
 
-The game is written in Spanish with a full English translation, supports the Latin American Spanish, Spain Spanish and US English keyboard layouts, and keeps progress on the player's own device. Players can also sign in with Google to save their progress in the cloud and continue on any device.
+The game is written in Spanish with a full English translation, supports the Latin American Spanish, Spain Spanish and US English keyboard layouts, and keeps progress on the player's own device. Players can also sign in with Google to save their progress in the cloud and continue on any device. The [privacy page](https://typing.josuetorressibaja.com/privacy/) explains what is stored, and players can delete their account and everything in it from their profile.
 
 ---
 
