@@ -8,7 +8,6 @@ import { AnimalMapGraphic } from './AnimalSprite';
 import { Scenery } from './PixelArt';
 import { ArrowRight, HelpCircle, Keyboard, Play, Settings, Sparkles } from 'lucide-react';
 import { AboutDialog } from './AboutDialog';
-import { PhoneNotice } from './PhoneNotice';
 import { SiteCredit } from './SiteCredit';
 
 interface TitleScreenProps {
@@ -94,7 +93,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       id="title-screen-root"
       aria-labelledby="dino-stacked-logo"
     >
-      <PhoneNotice lang={lang} />
 
       {/* Top Bar: Chrome-Dino "HI 00000" Score Readout + Minimalist Controls */}
       <div className="dino-topbar">

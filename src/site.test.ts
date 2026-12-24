@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_LANGUAGE } from './i18n';
 import { I18N } from './i18n/translations';
+import { PHONE_QUERY } from './utils/phone';
 
 const ROOT = join(__dirname, '..');
 const read = (file: string) => readFileSync(join(ROOT, file), 'utf8');
@@ -24,6 +25,12 @@ describe('index.html', () => {
     expect(html).toContain(`<meta property="og:image" content="${SITE}og-image.png?v=lion" />`);
   });
 
+  it('sends phones to their version, but not the search engines', () => {
+    expect(html).toContain(`matchMedia('${PHONE_QUERY}')`);
+    expect(html).toContain("location.replace('/mobile/')");
+    expect(html).toContain('/bot|crawl|spider/i.test(navigator.userAgent)');
+  });
+
   it('links every icon and the manifest, and each one exists in public/', () => {
     const links = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon|manifest)" href="\/([^"?]+)(?:\?v=\w+)?"/g)].map((m) => m[1]);
     expect(links.sort()).toEqual(['apple-touch-icon.png', 'favicon.ico', 'favicon.svg', 'site.webmanifest']);
@@ -40,6 +47,11 @@ describe('mobile/index.html', () => {
     expect(read('vite.config.ts')).toContain('mobile/index.html');
     expect(mobile).not.toContain('noindex');
     expect(read('public/sitemap.xml')).toContain(`<loc>${SITE}mobile/</loc>`);
+  });
+
+  it('can be installed as an app', () => {
+    expect(mobile).toContain('<link rel="manifest" href="/site.webmanifest" />');
+    expect(JSON.parse(read('public/site.webmanifest'))).toMatchObject({ scope: '/', display: 'standalone' });
   });
 
   it('shrinks with the Android keyboard and never blocks zooming', () => {

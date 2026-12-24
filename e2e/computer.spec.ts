@@ -99,6 +99,15 @@ test('a stage fits the window without scrolling', async ({ page }) => {
   }
 });
 
+test('the computer page stays on computers, even in a narrow window', async ({ page }) => {
+  for (const [width, height] of [[1366, 657], [600, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    await expect(page.locator('#title-screen-root')).toBeVisible();
+    await expect(page).toHaveURL(/:\d+\/$/);
+  }
+});
+
 test('the profile and the settings open their own dialog', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Perfil y cuenta' }).click();

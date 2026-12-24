@@ -3,6 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // This version needs a physical keyboard, so phones go to theirs (same query as src/utils/phone.ts).
+      // Search engines read this page as a phone, and without the exception they would stop listing it.
+      if (
+        matchMedia('(pointer: coarse) and (max-width: 640px), (pointer: coarse) and (max-height: 480px)').matches &&
+        !/bot|crawl|spider/i.test(navigator.userAgent)
+      ) {
+        location.replace('/mobile/');
+      }
+    </script>
     <meta name="color-scheme" content="light dark" />
     <title>Typing Zoo — Mecanografía en Hábitats del Zoo</title>
     <meta name="author" content="Josue Torres Sibaja" />

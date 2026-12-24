@@ -10,6 +10,7 @@ import { ProfileScreen } from './ProfileScreen';
 import { currentStageIndex, loadMobileProfile, MobileProfile, MobileResult, recordResult, saveMobileProfile } from './progress';
 import { MOBILE_STAGES } from './stages';
 import { StageScreen } from './StageScreen';
+import { isPhone } from '../utils/phone';
 import { MOBILE_I18N } from './strings';
 import { useKeyboardViewport } from './useKeyboardViewport';
 import { useMobileAccount } from './useMobileAccount';
@@ -164,9 +165,12 @@ export const MobileApp: React.FC = () => {
             <PawPrint size={18} />
             {t.companions}
           </button>
-          <a className="m-link" href="/">
-            {t.desktop}
-          </a>
+          {/* On a phone, that page would only send the player back here */}
+          {!isPhone() && (
+            <a className="m-link" href="/">
+              {t.desktop}
+            </a>
+          )}
           <p className="m-credit">
             {t.credit}{' '}
             <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener">

@@ -7,7 +7,7 @@
 [![Audio](https://img.shields.io/badge/Audio-Web%20Audio%20API-orange?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 [![i18n](https://img.shields.io/badge/i18n-ES%20%7C%20EN-purple?style=flat-square)](#languages-and-keyboard-layouts)
 [![CI](https://img.shields.io/github/actions/workflow/status/josuetorressibaja/typing-zoo/ci.yml?style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/josuetorressibaja/typing-zoo/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/Tests-397%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
+[![Tests](https://img.shields.io/badge/Tests-399%20Passing-success?style=flat-square&logo=vitest&logoColor=white)](#test)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](https://opensource.org/licenses/MIT)
 
 A gamified touch typing game where the student travels across a zoo map, one world at a time, learning the keyboard row by row. Every stage teaches a few new keys, and every world has its own animal companion.
@@ -81,7 +81,7 @@ Thirteen companions:
 
 ### Phone Version
 
-A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds, worlds and companions with the computer game, but has its own 60 stages (one file per world in `src/mobile/worlds/`), map and progress, since thumb speed is not comparable with ten fingers. Worlds 1 to 3 train the letters, 4 to 6 capitals, accents, punctuation, numbers and symbols, 7 to 9 speed and long texts, and the secret world 10 links and code. On a phone, the computer game's title screen suggests it with a notice that can be closed.
+A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds, worlds and companions with the computer game, but has its own 60 stages (one file per world in `src/mobile/worlds/`), map and progress, since thumb speed is not comparable with ten fingers. Worlds 1 to 3 train the letters, 4 to 6 capitals, accents, punctuation, numbers and symbols, 7 to 9 speed and long texts, and the secret world 10 links and code. Phones that open the computer game are sent here, and both versions can be installed as the same app.
 
 Progress is saved on the device under `typingzoo_mobile_v1` and, when signed in, in the same Google account as the computer game, in its own `profile.mobile` field. Each version writes only its own fields.
 
@@ -213,7 +213,7 @@ npm run preview
 
 ### Test
 
-Run the 397 unit tests once, or keep them running while you edit:
+Run the 399 unit tests once, or keep them running while you edit:
 
 ```bash
 npm test
@@ -222,7 +222,7 @@ npm run test:watch
 
 They cover the game logic in `src/utils` (ranks, stage grading, achievements, the saved profile, accounts and how guest progress joins an account, the adaptive drills and the sprite editor) and the data in `src/data` (curriculum, keyboard layouts, animals and translations). They also check the page's search and preview tags, the icons and the search engine files, and that every sprite paints only colors from its palette, and that every animal is 16×16 with at most four colors. GitHub Actions runs them, together with the type check and the build, on every push and pull request.
 
-The nine screen tests in `e2e` play the production build in the Chrome installed on the computer, as a new guest and without reaching the real accounts:
+The eleven screen tests in `e2e` play the production build in the Chrome installed on the computer, as a new guest and without reaching the real accounts:
 
 ```bash
 npm run build
