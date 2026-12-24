@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { Language } from '../types';
-import { AUTHOR_NAME } from './SiteCredit';
+import { AUTHOR_LINKEDIN, AUTHOR_NAME } from './SiteCredit';
 import { Code, Play, X } from 'lucide-react';
 
-const AUTHOR_SITE = 'https://josuetorressibaja.com/';
 const REPO_URL = 'https://github.com/josuetorressibaja/typing-zoo';
 
 interface AboutDialogProps {
@@ -19,7 +18,7 @@ interface Faq {
 }
 
 const authorLink = (
-  <a href={AUTHOR_SITE} target="_blank" rel="noopener">
+  <a href={AUTHOR_LINKEDIN} target="_blank" rel="noopener">
     {AUTHOR_NAME}
   </a>
 );
