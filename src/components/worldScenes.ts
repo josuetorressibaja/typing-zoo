@@ -42,7 +42,7 @@ export const WORLD_SCENES: Record<BiomeId, WorldScene> = {
     bottom: ['bush', 'palm', 'bamboo', 'bush', 'palm', 'bamboo'],
   },
   scrubland: {
-    icon: 'boomerang',
+    icon: 'campfire',
     landmark: 'uluru',
     top: ['shrub', 'rock', 'shrub', 'shrub', 'rock', 'shrub'],
     bottom: ['rock', 'shrub', 'rock', 'shrub', 'shrub', 'rock'],
@@ -54,7 +54,7 @@ export const WORLD_SCENES: Record<BiomeId, WorldScene> = {
     bottom: ['rock', 'palm', { id: 'pyramid', px: 1.4 }, 'obelisk', 'rock', 'palm'],
   },
   tundra: {
-    icon: 'beanie',
+    icon: 'snowman',
     landmark: 'mountain',
     top: ['snowPine', { id: 'mountain', px: 1.8 }, 'snowPine', 'snowPine', { id: 'mountain', px: 1.6 }, 'snowPine'],
     bottom: ['snowPine', 'rock', 'snowPine', 'snowPine', 'rock', 'snowPine'],
