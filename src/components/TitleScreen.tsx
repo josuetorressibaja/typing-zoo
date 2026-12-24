@@ -6,7 +6,8 @@ import { AccountAvatar } from './AccountPanel';
 import { AccountUser } from '../utils/account';
 import { AnimalMapGraphic } from './AnimalSprite';
 import { Scenery } from './PixelArt';
-import { ArrowRight, Keyboard, Play, Settings, Sparkles } from 'lucide-react';
+import { ArrowRight, HelpCircle, Keyboard, Play, Settings, Sparkles } from 'lucide-react';
+import { AboutDialog } from './AboutDialog';
 import { SiteCredit } from './SiteCredit';
 
 interface TitleScreenProps {
@@ -48,6 +49,8 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 }) => {
   const [isJumping, setIsJumping] = useState(false);
   const [jumpCount, setJumpCount] = useState(0);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const aboutLabel = lang === 'es' ? '¿Qué es esto?' : 'What is this?';
 
   const rightPinkyLabel = keyboardLayout === 'en-us' ? ';' : 'Ñ';
   const activeCompanion = ANIMALS.find((a) => a.id === selectedAnimal) ?? ANIMALS[0];
@@ -98,6 +101,20 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </div>
 
         <div className="dino-top-controls">
+          <button
+            type="button"
+            className="pixel-icon-btn"
+            onClick={(e) => {
+              if (e.detail > 0) e.currentTarget.blur();
+              setAboutOpen(true);
+            }}
+            aria-label={aboutLabel}
+            aria-haspopup="dialog"
+            title={aboutLabel}
+          >
+            <HelpCircle size={17} />
+          </button>
+
           <button
             type="button"
             className="pixel-icon-btn title-account-btn"
@@ -287,6 +304,18 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       <SiteCredit lang={lang} />
+
+      {aboutOpen && (
+        <AboutDialog
+          lang={lang}
+          totalStages={totalStages}
+          onClose={() => setAboutOpen(false)}
+          onPlay={() => {
+            setAboutOpen(false);
+            onStartGame();
+          }}
+        />
+      )}
     </section>
   );
 };

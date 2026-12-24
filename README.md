@@ -47,6 +47,7 @@ Each stage has a target speed (from 16 WPM in the first stage upward) and a mini
 
 - **Stage Explanations:** Before every stage, a short card explains what it is about, its new keys and which finger presses each one.
 - **Keyboard-Only Play:** Enter starts a stage from its card and, once it is cleared, moves on to the next one (or retries it if it was failed). Tab restarts the stage at any time.
+- **What Is This?:** The ? button on the title screen explains the game, who it is for and who made it.
 - **On-Screen Keyboard and Hands:** A visual keyboard for the selected layout, colored by finger, that highlights the next key and the wrong key when the player misses.
 - **Onboarding Prologue:** A story intro for new players that explains the game and lets them pick their keyboard layout.
 - **Strict Backspace (optional):** Forces the player to fix every mistake before moving on.
@@ -122,6 +123,7 @@ typing-zoo/
 │   ├── types.ts                     # Shared types (lessons, progress, settings)
 │   ├── components/
 │   │   ├── TitleScreen.tsx
+│   │   ├── AboutDialog.tsx          # "What is this?" on the title screen
 │   │   ├── OnboardingPrologue.tsx
 │   │   ├── OverworldMap.tsx         # The zoo map, one world at a time
 │   │   ├── worldScenes.ts           # Scenery and landmarks for each world
