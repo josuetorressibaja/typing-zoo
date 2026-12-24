@@ -222,7 +222,7 @@ button {
   padding-bottom: max(16px, env(safe-area-inset-bottom));
 }
 
-.m-map .m-bar {
+.m-map-head {
   position: sticky;
   top: 0;
   z-index: 2;
@@ -296,7 +296,47 @@ button {
   animation: m-hop 0.9s steps(6) infinite;
 }
 
-/* The boss has its house on top, so the turtle waits beside it */
+/* World tabs */
+.m-worlds {
+  display: flex;
+  gap: 6px;
+  margin: 10px -14px 0;
+  padding: 0 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-worlds button {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--border-subtle);
+  border-bottom-width: 4px;
+  border-radius: 0;
+  background: var(--surface-card);
+}
+
+.m-worlds button[aria-current] {
+  border-top-color: var(--pixel-ink);
+  border-left-color: var(--pixel-ink);
+  border-right-color: var(--pixel-ink);
+  background: var(--surface-elevated);
+}
+
+.m-worlds button:disabled {
+  opacity: 0.55;
+}
+
+.m-next-world {
+  width: calc(100% - 40px);
+  margin: 20px;
+}
+
+/* The boss has its landmark on top, so the companion waits beside it */
 .m-stages li:last-child .m-stage-hero {
   bottom: 24px;
   right: calc(100% - 6px);
@@ -308,6 +348,93 @@ button {
   text-align: center;
   font-family: var(--pixel-font);
   font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Profile ---------- */
+.m-icon-btn img,
+.m-account img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-account {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-card);
+}
+
+.m-account > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m-account img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.m-account p {
+  font-size: 0.9rem;
+}
+
+.m-account strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.m-btn:disabled {
+  opacity: 0.5;
+}
+
+.m-profile h2 {
+  margin: 6px 0 0;
+  font-family: var(--pixel-font);
+  font-size: 1rem;
+}
+
+.m-animals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-animals button {
+  width: 100%;
+  height: 100%;
+  min-height: 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 3px solid var(--border-subtle);
+  border-radius: 0;
+  background: var(--surface-card);
+  color: var(--text-main);
+  font: inherit;
+  text-align: center;
+}
+
+.m-animals button[aria-pressed='true'] {
+  border-color: var(--zoo-green);
+}
+
+.m-animals button:disabled svg {
+  opacity: 0.35;
+}
+
+.m-animals span {
+  font-size: 0.8rem;
+  line-height: 1.35;
   color: var(--text-muted);
 }
 
@@ -383,6 +510,56 @@ button {
 .m-thumb-name.resting {
   background: var(--surface-elevated);
   color: var(--text-muted);
+}
+
+.m-tips {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-tips li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-elevated);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.m-tips kbd,
+.m-hint {
+  flex: none;
+  padding: 6px 8px;
+  background: var(--pixel-ink);
+  color: var(--bg-page);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.m-tips kbd {
+  min-width: 48px;
+}
+
+.m-tips strong {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1rem;
+}
+
+.m-unlocked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px;
+  border: 3px solid var(--zoo-green);
 }
 
 .m-goals {

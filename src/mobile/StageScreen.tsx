@@ -1,19 +1,25 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Language, SoundProfile } from '../types';
+import { AnimalId, Language, SoundProfile } from '../types';
 import { AnimalAvatarSvg } from '../components/AnimalSprite';
 import { PixelIcon } from '../components/PixelArt';
 import { soundEngine } from '../utils/sound';
 import { ArrowLeft, ArrowRight, Info, Map as MapIcon, Play, RotateCcw } from 'lucide-react';
+import { MobileAnimal } from './animals';
+import { keySteps, thumbFor } from './keys';
+import { KeyTips } from './KeyTips';
 import { gradeMobile, MobileRecord, MobileResult } from './progress';
-import { MOBILE_STAGES, MobileStage, stageText, thumbFor } from './stages';
+import { MOBILE_STAGES, MobileStage, stageText } from './stages';
 import { MOBILE_I18N } from './strings';
 import { ThumbKeyboard } from './ThumbKeyboard';
-import { applyValue, EMPTY_TYPING, expectedChar, getScore, isFinished, typedWords, TypingState } from './typing';
+import { applyValue, EMPTY_TYPING, expectedChar, getScore, isFinished, normalizeText, typedWords, TypingState } from './typing';
 
 interface StageScreenProps {
   stage: MobileStage;
   lang: Language;
   sound: SoundProfile;
+  animal: AnimalId;
+  /** Companions unlocked by the last result */
+  unlocked: MobileAnimal[];
   record?: MobileRecord;
   /** The field that keeps the phone keyboard open. It lives above every screen */
   fieldRef: React.RefObject<HTMLInputElement>;
@@ -23,6 +29,9 @@ interface StageScreenProps {
   onNext: () => void;
 }
 
+/** Worlds that teach characters outside the letters page */
+const TIP_WORLDS = [4, 5, 6, 10];
+
 const clock = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
@@ -30,6 +39,8 @@ export const StageScreen: React.FC<StageScreenProps> = ({
   stage,
   lang,
   sound,
+  animal,
+  unlocked,
   record,
   fieldRef,
   keyboardOpen,
@@ -110,7 +121,7 @@ export const StageScreen: React.FC<StageScreenProps> = ({
     const onInput = () => {
       const change = applyValue(typingRef.current, field.value, target);
       typingRef.current = change.state;
-      if (field.value.replace(/\s/g, ' ') !== change.state.typed) {
+      if (normalizeText(field.value) !== change.state.typed) {
         field.value = change.state.typed;
         field.setSelectionRange(field.value.length, field.value.length);
       }
@@ -180,7 +191,11 @@ export const StageScreen: React.FC<StageScreenProps> = ({
           <h1>{stage.title[lang]}</h1>
         </header>
         <p>{stage.intro[lang]}</p>
-        <ThumbKeyboard lang={lang} only={stage.only} />
+        {TIP_WORLDS.includes(stage.world) ? (
+          <KeyTips lang={lang} text={target} />
+        ) : (
+          <ThumbKeyboard lang={lang} only={stage.only} />
+        )}
         <dl className="m-goals">
           <div>
             <dt>{t.accuracy}</dt>
@@ -212,7 +227,7 @@ export const StageScreen: React.FC<StageScreenProps> = ({
     const hasNext = stage !== MOBILE_STAGES[MOBILE_STAGES.length - 1];
     return (
       <main className="m-screen m-result">
-        <AnimalAvatarSvg animal="turtle" size={92} />
+        <AnimalAvatarSvg animal={animal} size={92} />
         <h1>
           {result.passed ? (isBoss ? t.bossCleared : t.cleared) : result.failedReason === 'timeout' ? t.timeout : t.inaccurate}
         </h1>
@@ -244,6 +259,12 @@ export const StageScreen: React.FC<StageScreenProps> = ({
             {t.best}: {record.bestWpm} {t.wpm} · {record.bestAccuracy}%
           </p>
         )}
+        {unlocked.map((a) => (
+          <p key={a.id} className="m-unlocked">
+            <AnimalAvatarSvg animal={a.id} size={52} />
+            <strong>{t.newCompanion(a.name[lang])}</strong>
+          </p>
+        ))}
         {result.passed && hasNext && (
           <button type="button" className="m-btn-primary" onClick={onNext}>
             {t.next}
@@ -264,6 +285,10 @@ export const StageScreen: React.FC<StageScreenProps> = ({
 
   const next = expectedChar(typing.typed, target);
   const thumb = next ? thumbFor(next) : null;
+  const steps = next ? keySteps(next) : null;
+  const hint = steps
+    ? [steps.symbols && !steps.hold && '123', steps.shift && '⇧', steps.hold && t.hold(steps.hold)].filter(Boolean).join(' + ')
+    : '';
   const left = stage.timeLimitSec ? Math.max(0, Math.ceil(stage.timeLimitSec - seconds)) : null;
 
   return (
@@ -287,7 +312,7 @@ export const StageScreen: React.FC<StageScreenProps> = ({
         <span className={`m-clock ${left !== null && left <= 10 ? 'low' : ''}`}>{clock(left ?? seconds)}</span>
       </header>
 
-      <PlayText target={target} typed={typing.typed} label={t.textLabel} />
+      <PlayText animal={animal} target={target} typed={typing.typed} label={t.textLabel} />
 
       <footer className="m-thumb-cue">
         {assisted ? (
@@ -295,6 +320,7 @@ export const StageScreen: React.FC<StageScreenProps> = ({
         ) : focused ? (
           <>
             <span className={`m-thumb-name left ${thumb === 'left' || next === ' ' ? 'on' : 'resting'}`}>{t.left}</span>
+            {hint && <kbd className="m-hint">{hint}</kbd>}
             <span className={`m-thumb-name right ${thumb === 'right' || next === ' ' ? 'on' : 'resting'}`}>{t.right}</span>
           </>
         ) : (
@@ -307,8 +333,13 @@ export const StageScreen: React.FC<StageScreenProps> = ({
   );
 };
 
-/** The text word by word, with the turtle hopping over the current one */
-const PlayText: React.FC<{ target: string; typed: string; label: string }> = ({ target, typed, label }) => {
+/** The text word by word, with the companion hopping over the current one */
+const PlayText: React.FC<{ animal: AnimalId; target: string; typed: string; label: string }> = ({
+  animal,
+  target,
+  typed,
+  label,
+}) => {
   const words = useMemo(() => target.split(' '), [target]);
   const done = typedWords(typed);
   const current = Math.min(done.length, words.length) - 1;
@@ -338,7 +369,7 @@ const PlayText: React.FC<{ target: string; typed: string; label: string }> = ({ 
             >
               {i === current && (
                 <span className="m-hopper">
-                  <AnimalAvatarSvg animal="turtle" size={36} />
+                  <AnimalAvatarSvg animal={animal} size={36} />
                 </span>
               )}
               {[...word].map((ch, c) => {

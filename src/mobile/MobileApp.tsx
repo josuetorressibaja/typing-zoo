@@ -1,16 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { WorldId } from '../types';
 import { AnimalAvatarSvg } from '../components/AnimalSprite';
 import { Scenery } from '../components/PixelArt';
 import { AUTHOR_LINKEDIN, AUTHOR_NAME } from '../components/SiteCredit';
-import { Moon, Play, Sun, Volume2, VolumeX } from 'lucide-react';
+import { Moon, PawPrint, Play, Sun, User, Volume2, VolumeX } from 'lucide-react';
+import { activeAnimal, MobileAnimal, newAnimals } from './animals';
 import { MobileMap } from './MobileMap';
-import { loadMobileProfile, MobileProfile, MobileResult, recordResult, saveMobileProfile } from './progress';
+import { ProfileScreen } from './ProfileScreen';
+import { currentStageIndex, loadMobileProfile, MobileProfile, MobileResult, recordResult, saveMobileProfile } from './progress';
 import { MOBILE_STAGES } from './stages';
 import { StageScreen } from './StageScreen';
 import { MOBILE_I18N } from './strings';
 import { useKeyboardViewport } from './useKeyboardViewport';
+import { useMobileAccount } from './useMobileAccount';
 
-type Screen = { name: 'title' } | { name: 'map' } | { name: 'stage'; index: number };
+type Screen = { name: 'title' } | { name: 'map' } | { name: 'profile' } | { name: 'stage'; index: number };
 
 export const MobileApp: React.FC = () => {
   const [profile, setProfile] = useState<MobileProfile>(loadMobileProfile);
@@ -18,7 +22,12 @@ export const MobileApp: React.FC = () => {
   const fieldRef = useRef<HTMLInputElement>(null);
   const keyboardOpen = useKeyboardViewport();
   const { lang, theme, sound, stages } = profile;
+  const animal = activeAnimal(profile);
   const t = MOBILE_I18N[lang];
+  const { account, signIn, signOut } = useMobileAccount(profile, setProfile);
+  /** World shown on the map: the last one opened there or played */
+  const [world, setWorld] = useState<WorldId>(1);
+  const [unlocked, setUnlocked] = useState<MobileAnimal[]>([]);
 
   useEffect(() => saveMobileProfile(profile), [profile]);
   useEffect(() => {
@@ -48,9 +57,17 @@ export const MobileApp: React.FC = () => {
   const stage = screen.name === 'stage' ? MOBILE_STAGES[screen.index] : null;
   const stageId = stage?.id;
   const onFinish = useCallback(
-    (result: MobileResult) => stageId && setProfile((prev) => recordResult(prev, stageId, result)),
-    [stageId]
+    (result: MobileResult) => {
+      if (!stageId) return;
+      setUnlocked(newAnimals(stages, recordResult(profile, stageId, result).stages));
+      setProfile((prev) => recordResult(prev, stageId, result));
+    },
+    [stageId, stages, profile]
   );
+  const enterStage = (index: number) => {
+    setUnlocked([]);
+    setWorld(MOBILE_STAGES[index].world);
+  };
 
   return (
     <>
@@ -97,6 +114,13 @@ export const MobileApp: React.FC = () => {
             >
               {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
             </button>
+            <button type="button" className="m-icon-btn" onClick={() => open({ name: 'profile' })} aria-label={t.profile}>
+              {account.user?.photoURL ? (
+                <img src={account.user.photoURL} alt="" referrerPolicy="no-referrer" />
+              ) : (
+                <User size={20} />
+              )}
+            </button>
           </div>
 
           <h1 className="m-logo">
@@ -120,14 +144,25 @@ export const MobileApp: React.FC = () => {
               <rect y="107" width="340" height="3" fill="var(--pixel-ink)" />
             </svg>
             <span className="m-title-hero">
-              <AnimalAvatarSvg animal="turtle" size={76} />
+              <AnimalAvatarSvg animal={animal} size={76} />
             </span>
           </div>
 
           <p className="m-tagline">{t.tagline}</p>
-          <button type="button" className="m-btn-primary" onClick={() => open({ name: 'map' })}>
+          <button
+            type="button"
+            className="m-btn-primary"
+            onClick={() => {
+              setWorld(MOBILE_STAGES[currentStageIndex(stages)].world);
+              open({ name: 'map' });
+            }}
+          >
             <Play size={20} fill="currentColor" />
             {Object.keys(stages).length ? t.keepPlaying : t.play}
+          </button>
+          <button type="button" className="m-btn" onClick={() => open({ name: 'profile' })}>
+            <PawPrint size={18} />
+            {t.companions}
           </button>
           <a className="m-link" href="/">
             {t.desktop}
@@ -142,7 +177,31 @@ export const MobileApp: React.FC = () => {
       )}
 
       {screen.name === 'map' && (
-        <MobileMap lang={lang} stages={stages} onBack={back} onPick={(index) => open({ name: 'stage', index })} />
+        <MobileMap
+          lang={lang}
+          world={world}
+          animal={animal}
+          stages={stages}
+          onBack={back}
+          onWorld={setWorld}
+          onPick={(index) => {
+            enterStage(index);
+            open({ name: 'stage', index });
+          }}
+        />
+      )}
+
+      {screen.name === 'profile' && (
+        <ProfileScreen
+          lang={lang}
+          stages={stages}
+          animal={animal}
+          account={account}
+          onBack={back}
+          onAnimal={(id) => setProfile((p) => ({ ...p, animal: id }))}
+          onSignIn={signIn}
+          onSignOut={signOut}
+        />
       )}
 
       {screen.name === 'stage' && stage && (
@@ -151,6 +210,8 @@ export const MobileApp: React.FC = () => {
           stage={stage}
           lang={lang}
           sound={sound}
+          animal={animal}
+          unlocked={unlocked}
           record={stages[stage.id]}
           fieldRef={fieldRef}
           keyboardOpen={keyboardOpen}
@@ -158,7 +219,8 @@ export const MobileApp: React.FC = () => {
           onFinish={onFinish}
           onNext={() => {
             // Replaces the finished stage, so going back always leads to the map
-            const next: Screen = { name: 'stage', index: screen.index + 1 };
+            const next = { name: 'stage' as const, index: screen.index + 1 };
+            enterStage(next.index);
             window.history.replaceState(next, '');
             setScreen(next);
           }}

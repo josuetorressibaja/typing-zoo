@@ -1,6 +1,6 @@
 import React from 'react';
 import { Language } from '../types';
-import { PHONE_ROWS, Thumb, thumbFor } from './stages';
+import { PHONE_ROWS, Thumb, thumbFor } from './keys';
 import { MOBILE_I18N } from './strings';
 
 /** A small phone keyboard split by thumb, for the stage card */
