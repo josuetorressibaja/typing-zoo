@@ -32,6 +32,18 @@ jobs:
       - name: Type-check and build
         run: npm run build
 
+      - name: Play the build in a real browser
+        run: npm run test:screens
+
+      - name: Keep the traces of failed screen tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screen-test-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
   deploy:
     name: Deploy to Firebase Hosting
     needs: test
