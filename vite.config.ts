@@ -77,8 +77,12 @@ export default defineConfig({
   plugins: [react(), spriteSavePlugin()],
   build: {
     rollupOptions: {
-      // Two pages: the computer game at / and the phone one at /mobile/, each loading only its own code
-      input: { main: resolve(__dirname, 'index.html'), mobile: resolve(__dirname, 'mobile/index.html') },
+      // The computer game at /, the phone one at /mobile/ and the privacy page, each loading only its own code
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        mobile: resolve(__dirname, 'mobile/index.html'),
+        privacy: resolve(__dirname, 'privacy/index.html'),
+      },
     },
   },
   test: {

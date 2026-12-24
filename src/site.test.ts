@@ -48,6 +48,22 @@ describe('mobile/index.html', () => {
   });
 });
 
+describe('privacy/index.html', () => {
+  const privacy = read('privacy/index.html');
+
+  it('is published in both languages, where the game links to', () => {
+    expect(privacy).toContain('<section id="es">');
+    expect(privacy).toContain('<section id="en" lang="en">');
+    expect(privacy).toContain(`<link rel="canonical" href="${SITE}privacy/" />`);
+    expect(read('vite.config.ts')).toContain('privacy/index.html');
+    expect(read('public/sitemap.xml')).toContain(`<loc>${SITE}privacy/</loc>`);
+  });
+
+  it('keeps its promise of loading no scripts or web fonts', () => {
+    expect(privacy).not.toMatch(/<script|fonts\.googleapis|fonts\.gstatic/);
+  });
+});
+
 describe('public files', () => {
   it('ships PNG icons and share image', () => {
     ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png'].forEach((f) =>
