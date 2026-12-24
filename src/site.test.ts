@@ -31,6 +31,21 @@ describe('index.html', () => {
   });
 });
 
+describe('mobile/index.html', () => {
+  const mobile = read('mobile/index.html');
+
+  it('is its own page with the phone game', () => {
+    expect(mobile).toContain('src="/src/mobile/main.tsx"');
+    expect(mobile).toContain(`<link rel="canonical" href="${SITE}mobile/" />`);
+    expect(read('vite.config.ts')).toContain('mobile/index.html');
+  });
+
+  it('shrinks with the Android keyboard and never blocks zooming', () => {
+    expect(mobile).toContain('interactive-widget=resizes-content');
+    expect(mobile).not.toMatch(/user-scalable=no|maximum-scale/);
+  });
+});
+
 describe('public files', () => {
   it('ships PNG icons and share image', () => {
     ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png'].forEach((f) =>

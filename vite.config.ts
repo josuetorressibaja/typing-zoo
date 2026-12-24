@@ -75,6 +75,12 @@ function spriteSavePlugin(): Plugin {
 
 export default defineConfig({
   plugins: [react(), spriteSavePlugin()],
+  build: {
+    rollupOptions: {
+      // Two pages: the computer game at / and the phone one at /mobile/, each loading only its own code
+      input: { main: resolve(__dirname, 'index.html'), mobile: resolve(__dirname, 'mobile/index.html') },
+    },
+  },
   test: {
     // jsdom gives the tests window, localStorage and document, like the browser.
     environment: 'jsdom',

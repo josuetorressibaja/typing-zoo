@@ -1,0 +1,596 @@
+/* Phone version (/mobile/). Colors and fonts come from src/theme.css */
+:root {
+  --thumb-left: light-dark(#2f6aa3, #7fb2e5);
+  --thumb-right: light-dark(#b5621f, #f0a35e);
+  --pixel-font: 'Silkscreen Four', 'Silkscreen', monospace;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* The keyboard's field: focusable but unseen. 16px keeps iPhones from zooming in on it */
+.m-field {
+  position: fixed;
+  top: calc(var(--vv-top, 0px) + 60px);
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.m-screen {
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  line-height: 1.5;
+}
+
+.m-screen p {
+  margin: 0;
+}
+
+.m-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m-bar h1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-family: var(--pixel-font);
+  font-size: 0.92rem;
+  line-height: 1.25;
+}
+
+.m-icon-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 2px solid var(--pixel-ink);
+  border-radius: 0;
+  background: var(--surface-card);
+  color: var(--pixel-ink);
+  font-family: var(--pixel-font);
+  font-weight: 700;
+}
+
+.m-btn,
+.m-btn-primary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 3px solid var(--pixel-ink);
+  border-radius: 0;
+  background: var(--surface-card);
+  color: var(--pixel-ink);
+  font-family: var(--pixel-font);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.m-btn-primary {
+  min-height: 60px;
+  border-color: #2b2b2b;
+  background: var(--zoo-green);
+  color: #14301a;
+  box-shadow: 4px 4px 0 var(--pixel-shadow);
+  font-size: 1.1rem;
+}
+
+.m-btn:active,
+.m-btn-primary:active,
+.m-icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+:is(.m-btn, .m-btn-primary, .m-icon-btn, .m-stage-btn, .m-screen a):focus-visible {
+  outline: 3px solid var(--zoo-orange);
+  outline-offset: 2px;
+}
+
+.m-code {
+  flex: none;
+  padding: 4px 8px;
+  background: var(--pixel-ink);
+  color: var(--bg-page);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* ---------- Title ---------- */
+.m-title {
+  align-items: stretch;
+  text-align: center;
+}
+
+.m-settings {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.m-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: auto 0 0;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2rem, 12vw, 3.2rem);
+  line-height: 1;
+  color: var(--pixel-ink);
+}
+
+.m-logo i {
+  font-style: normal;
+}
+
+.m-logo i:nth-child(1) {
+  color: var(--zoo-green);
+}
+
+.m-logo i:nth-child(2) {
+  color: var(--zoo-orange);
+}
+
+.m-logo i:nth-child(3) {
+  color: var(--zoo-yellow);
+}
+
+.m-logo-zoo {
+  -webkit-text-stroke: 0;
+  filter: drop-shadow(2px 2px 0 #2b2b2b);
+}
+
+.m-logo small {
+  padding: 6px 10px 5px;
+  background: var(--pixel-ink);
+  color: var(--bg-page);
+  font-size: 0.8rem;
+}
+
+.m-title-scene {
+  position: relative;
+}
+
+.m-title-scene svg {
+  display: block;
+  width: 100%;
+}
+
+.m-title-hero {
+  position: absolute;
+  left: 16%;
+  bottom: 6%;
+  animation: m-hop 0.9s steps(6) infinite;
+}
+
+.m-tagline {
+  font-size: 1.05rem;
+}
+
+.m-link {
+  padding: 10px;
+  color: var(--text-main);
+  text-underline-offset: 3px;
+}
+
+.m-credit {
+  margin-top: auto !important;
+  font-family: var(--pixel-font);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.m-credit a {
+  display: inline-block;
+  padding: 8px 0;
+  color: var(--pixel-ink);
+  font-weight: 700;
+}
+
+/* ---------- Map ---------- */
+.m-map {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.m-map .m-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+  background: var(--bg-page);
+  border-bottom: 3px solid var(--pixel-ink);
+}
+
+.m-map-scene {
+  position: relative;
+}
+
+.m-map-scene > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.m-stages {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.m-stages li {
+  position: absolute;
+}
+
+.m-stage-btn {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 72px;
+  margin: -24px 0 0 -36px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pixel-ink);
+}
+
+.m-stage-lock {
+  position: absolute;
+  top: 15px;
+  color: #535353;
+}
+
+.m-stage-code {
+  margin-top: 3px;
+  padding: 1px 8px;
+  background: var(--pixel-ink);
+  color: var(--bg-page);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.m-stage-stars {
+  position: absolute;
+  top: 100%;
+  color: var(--zoo-gold-text);
+  font-size: 1rem;
+  line-height: 1.1;
+}
+
+.m-stage-hero {
+  position: absolute;
+  bottom: calc(100% - 7px);
+  pointer-events: none;
+  animation: m-hop 0.9s steps(6) infinite;
+}
+
+/* The boss has its house on top, so the turtle waits beside it */
+.m-stages li:last-child .m-stage-hero {
+  bottom: 24px;
+  right: calc(100% - 6px);
+}
+
+.m-more {
+  margin: 0;
+  padding: 18px;
+  text-align: center;
+  font-family: var(--pixel-font);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Stage card and result ---------- */
+.m-intro .m-btn-primary {
+  margin-top: auto;
+}
+
+.m-thumbs {
+  margin: 0;
+}
+
+.m-thumb-keys {
+  display: grid;
+  gap: 5px;
+  padding: 10px 6px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-elevated);
+}
+
+.m-thumb-keys > div {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+}
+
+.m-key {
+  width: 8.8%;
+  padding: 7px 0;
+  background: var(--thumb-left);
+  color: var(--bg-page);
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.m-key.right {
+  background: var(--thumb-right);
+}
+
+.m-key.resting {
+  background: var(--surface-key);
+  color: var(--text-muted);
+}
+
+.m-thumbs figcaption,
+.m-thumb-cue {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m-thumbs figcaption {
+  margin-top: 8px;
+}
+
+.m-thumb-name {
+  flex: 1;
+  padding: 7px;
+  text-align: center;
+  background: var(--thumb-left);
+  color: var(--bg-page);
+  font-family: var(--pixel-font);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.m-thumb-name.right {
+  background: var(--thumb-right);
+}
+
+.m-thumb-name.resting {
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+}
+
+.m-goals {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+}
+
+.m-goals div {
+  flex: 1;
+  padding: 10px 4px;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-card);
+  text-align: center;
+}
+
+.m-goals dt {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.m-goals dd {
+  margin: 4px 0 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.m-note {
+  display: flex;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.m-note svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.m-result {
+  align-items: stretch;
+  justify-content: center;
+  text-align: center;
+}
+
+.m-result > svg {
+  align-self: center;
+}
+
+.m-result h1 {
+  margin: 0;
+  font-family: var(--pixel-font);
+  font-size: 1.35rem;
+}
+
+.m-result-stars {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.m-best {
+  color: var(--text-muted);
+}
+
+/* ---------- Playing: fills exactly what the keyboard leaves visible ---------- */
+.m-play {
+  position: fixed;
+  top: var(--vv-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--vv-height, 100dvh);
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-page);
+}
+
+.m-play-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+}
+
+.m-progress {
+  flex: 1;
+  height: 10px;
+  border: 2px solid var(--pixel-ink);
+}
+
+.m-progress i {
+  display: block;
+  height: 100%;
+  background: var(--zoo-green);
+}
+
+.m-clock {
+  min-width: 48px;
+  text-align: right;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+}
+
+.m-clock.low {
+  color: var(--zoo-red-text);
+}
+
+.m-text {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+}
+
+.m-words {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.62em;
+  /* Room above every line for the turtle and its hop */
+  row-gap: 52px;
+  padding: 46px 0 100vh;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-pending);
+}
+
+.m-word {
+  position: relative;
+  white-space: pre;
+}
+
+.m-word .ok {
+  color: var(--zoo-green-text);
+}
+
+.m-word .bad {
+  color: var(--zoo-red-text);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.m-word .extra {
+  opacity: 0.7;
+}
+
+.m-word .next {
+  background: var(--pixel-ink);
+  color: var(--bg-page);
+}
+
+.m-word .next.left {
+  background: var(--thumb-left);
+}
+
+.m-word .next.right {
+  background: var(--thumb-right);
+}
+
+/* The space to press now, drawn over the gap so the words do not move */
+.m-word .gap {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 0.62em;
+}
+
+.m-hopper {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 1px);
+  margin-left: -18px;
+  animation: m-hop 0.5s steps(5) infinite;
+}
+
+.m-thumb-cue {
+  align-items: center;
+  min-height: 48px;
+  padding: 6px 12px;
+}
+
+.m-thumb-cue p,
+.m-thumb-cue .m-btn {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.m-thumb-cue p {
+  font-weight: 700;
+  color: var(--zoo-red-text);
+}
+
+@keyframes m-hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-hopper,
+  .m-stage-hero,
+  .m-title-hero {
+    animation: none;
+  }
+}

@@ -41,6 +41,15 @@
         ]
       },
       {
+        "source": "/mobile/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
         "source": "**/*.webmanifest",
         "headers": [
           {

@@ -79,6 +79,12 @@ Thirteen companions:
 - **Themes:** Midnight (dark) and Light.
 - **Key Sounds:** Mechanical, retro or soft keystroke sounds generated live with the Web Audio API, or off.
 
+### Phone Version
+
+A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds and theme with the computer game, but has its own stages, map and progress (saved on the device under `typingzoo_mobile_v1`), since thumb speed is not comparable with ten fingers. It has its first world so far, so it is kept out of search results and not linked from the computer game yet.
+
+Phones do not send reliable key events, so `src/mobile/typing.ts` watches the text of a hidden field and works out what changed. It undoes autocorrect and rejects suggestions, swiped words and pasted text. The clock stops while the keyboard is closed.
+
 ### Sprite Editor
 
 A small Piskel-style pixel editor for drawing and tweaking the game's sprites, at `/#editor` (for example `http://localhost:5173/#editor`), linked from the brush button at the end of the companion bar. It is the game's last reward, unlocked as the Sprite Workshop achievement: the button stays locked until every stage, the secret Arctic world included, has 3 stars, and a locked `#editor` link just opens the game. Free exploration mode in Settings also opens it while it is on, and `npm run dev` always does, for editing the game's own sprites. It loads as its own chunk, so players who never open it never download it.
@@ -119,7 +125,9 @@ typing-zoo/
 ├── src/
 │   ├── main.tsx                     # Entry point, opens the sprite editor at #editor
 │   ├── App.tsx                      # Game flow: title, onboarding, map, lessons, stats
-│   ├── index.css                    # Global styles and themes
+│   ├── index.css                    # Styles of the computer game
+│   ├── theme.css                    # Fonts, colors and resets shared with the phone version
+│   ├── mobile/                      # Phone version, served at /mobile/ from mobile/index.html
 │   ├── types.ts                     # Shared types (lessons, progress, settings)
 │   ├── components/
 │   │   ├── TitleScreen.tsx
