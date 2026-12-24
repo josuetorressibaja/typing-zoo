@@ -81,9 +81,11 @@ Thirteen companions:
 
 ### Phone Version
 
-A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds and theme with the computer game, but has its own stages, map and progress (saved on the device under `typingzoo_mobile_v1`), since thumb speed is not comparable with ten fingers. It has its first world so far, so it is kept out of search results and not linked from the computer game yet.
+A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds, worlds and companions with the computer game, but has its own 60 stages (one file per world in `src/mobile/worlds/`), map and progress, since thumb speed is not comparable with ten fingers. Worlds 1 to 3 train the letters, 4 to 6 capitals, accents, punctuation, numbers and symbols, 7 to 9 speed and long texts, and the secret world 10 links and code. On a phone, the computer game's title screen suggests it with a notice that can be closed.
 
-Phones do not send reliable key events, so `src/mobile/typing.ts` watches the text of a hidden field and works out what changed. It undoes autocorrect and rejects suggestions, swiped words and pasted text. The clock stops while the keyboard is closed.
+Progress is saved on the device under `typingzoo_mobile_v1` and, when signed in, in the same Google account as the computer game, in its own `profile.mobile` field. Each version writes only its own fields.
+
+Phones do not send reliable key events, so `src/mobile/typing.ts` watches the text of a hidden field and works out what changed. It undoes autocorrect and rejects suggestions, swiped words and pasted text, and accepts the curly quotes iPhones write. The clock stops while the keyboard is closed.
 
 ### Sprite Editor
 

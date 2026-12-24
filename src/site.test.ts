@@ -38,6 +38,8 @@ describe('mobile/index.html', () => {
     expect(mobile).toContain('src="/src/mobile/main.tsx"');
     expect(mobile).toContain(`<link rel="canonical" href="${SITE}mobile/" />`);
     expect(read('vite.config.ts')).toContain('mobile/index.html');
+    expect(mobile).not.toContain('noindex');
+    expect(read('public/sitemap.xml')).toContain(`<loc>${SITE}mobile/</loc>`);
   });
 
   it('shrinks with the Android keyboard and never blocks zooming', () => {
