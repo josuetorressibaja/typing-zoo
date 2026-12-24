@@ -4,9 +4,9 @@ import { getLessonNewKeys, getWorldLessons, LESSONS, WORLD_IDS, WORLD_INFO } fro
 import { isGameFinished, isWorldCleared, isWorldUnlocked } from '../data/animals';
 import { isLessonUnlocked } from '../utils/gamification';
 import { useTranslations } from '../i18n';
-import { AnimalAvatarSvg, AnimalMapGraphic, PIXEL_GRIDS } from './AnimalSprite';
+import { AnimalMapGraphic, PIXEL_GRIDS } from './AnimalSprite';
 import { CharacterSelectorBar } from './CharacterSelectorBar';
-import { OUTLINE, PixelArt, SCENERY, Scenery, SceneryId, ZOO_COLORS } from './PixelArt';
+import { OUTLINE, PixelArt, PixelIcon, SCENERY, Scenery, SceneryId, ZOO_COLORS } from './PixelArt';
 import { Decor, SCENE, WORLD_SCENES, stagePositions } from './worldScenes';
 
 /** Room between the companion's feet and the top of the stage tile, in map units */
@@ -192,7 +192,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
         onSelectAnimal={onSelectAnimal}
       />
 
-      {/* World tabs: one per world, each with its companion */}
+      {/* World tabs: one per world, each with its own icon */}
       <nav className="world-tabs" aria-label={t.map_worlds_aria}>
         {visibleWorlds.map((w) => {
           const info = WORLD_INFO[w];
@@ -208,7 +208,7 @@ export const OverworldMap: React.FC<OverworldMapProps> = ({
               aria-current={w === viewWorld ? 'true' : undefined}
               title={`${t.map_world} ${w}: ${info.name[lang]}`}
             >
-              <AnimalAvatarSvg animal={info.animal} size={30} monoOnly={!open} />
+              <PixelIcon id={WORLD_SCENES[info.biome].icon} size={26} mono={open ? undefined : 'var(--text-muted)'} />
               <span className="world-tab-num">{pad2(w)}</span>
               {done && <Star size={11} className="world-tab-star" fill="currentColor" />}
             </button>
