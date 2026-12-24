@@ -1,5 +1,9 @@
 import type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
+import { withTimeout } from '../utils/withTimeout';
 import { mergeStages, MobileProgress, readStages } from './progress';
+
+/** How long signing out waits for the last save */
+const SIGN_OUT_TIMEOUT_MS = 10000;
 
 /**
  * Keeps the phone progress in the player's account, the same one as the computer game.
@@ -23,6 +27,9 @@ export class MobileSync {
   private user: AccountUser | null = null;
   private timer: ReturnType<typeof setTimeout> | null = null;
   private started = false;
+  /** There is progress the account does not have yet */
+  private unsaved = false;
+  private saving: Promise<boolean> = Promise.resolve(true);
 
   constructor(
     private backend: AccountBackend,
@@ -46,6 +53,7 @@ export class MobileSync {
     const owner = this.store.getOwner();
     if (!user) {
       this.user = null;
+      this.unsaved = false;
       // Signed out: the progress stays in the account, not on a device that may be shared
       if (owner) {
         this.store.set({ stages: {}, animal: 'turtle' });
@@ -88,29 +96,41 @@ export class MobileSync {
   /** Called on every change of the progress */
   changed(): void {
     if (!this.user) return;
+    this.unsaved = true;
     if (this.timer) clearTimeout(this.timer);
     this.timer = setTimeout(() => void this.flush(), this.delay);
   }
 
-  async flush(): Promise<void> {
-    if (!this.timer || !this.user) return;
-    clearTimeout(this.timer);
+  /** Sends what is left to save. Resolves to whether the account has everything */
+  flush(): Promise<boolean> {
+    if (this.timer) clearTimeout(this.timer);
     this.timer = null;
+    const user = this.user;
+    if (!this.unsaved || !user) return this.saving;
+    this.unsaved = false;
     const { stages, animal } = this.store.get();
-    try {
-      await this.backend.save(this.user.uid, { profile: { mobile: { stages, animal } }, updatedAt: Date.now() });
-    } catch {
-      // Still saved on this device, and merged into the account on the next visit
-      this.onState({ user: this.user, ready: true, failed: true });
-    }
+    const report = (failed: boolean) => {
+      if (this.saving === saving && this.user === user) {
+        if (failed) this.unsaved = true;
+        this.onState({ user, ready: true, failed });
+      }
+      return !failed;
+    };
+    const saving: Promise<boolean> = this.backend
+      .save(user.uid, { profile: { mobile: { stages, animal } }, updatedAt: Date.now() })
+      // If it fails, the progress is still on this device and goes with the next save
+      .then(() => report(false), () => report(true));
+    this.saving = saving;
+    return saving;
   }
 
   signIn(): Promise<void> {
     return this.backend.signIn();
   }
 
+  /** Signing out clears this device, so it throws instead when there is progress it could not save */
   async signOut(): Promise<void> {
-    await this.flush();
+    if (!(await withTimeout(this.flush(), SIGN_OUT_TIMEOUT_MS))) throw new Error('Unsaved progress');
     await this.backend.signOut();
   }
 }

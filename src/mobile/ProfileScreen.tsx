@@ -55,7 +55,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {user ? <LogOut size={18} /> : <LogIn size={18} />}
           {user ? t.signOut : t.signIn}
         </button>
-        {account.failed && <p role="status">{t.accountFailed}</p>}
+        {account.failed && <p role="status">{user ? t.saveFailed : t.accountFailed}</p>}
       </section>
 
       <dl className="m-goals">

@@ -19,17 +19,18 @@ function deepMerge(old: unknown, next: unknown): unknown {
 }
 
 function setup(progress: MobileProgress, docs: Record<string, AccountDoc> = {}, owner: string | null = null) {
-  const box = { progress, owner, docs, state: null as SyncState | null, offline: false };
+  const box = { progress, owner, docs, state: null as SyncState | null, offline: false, signedOut: false };
   const backend: AccountBackend = {
     init: async () => undefined,
     onAuth: () => undefined,
     signIn: async () => undefined,
-    signOut: async () => undefined,
+    signOut: async () => void (box.signedOut = true),
     load: async (uid) => {
       if (box.offline) throw new Error('offline');
       return docs[uid] ?? null;
     },
     save: async (uid, data) => {
+      if (box.offline) throw new Error('offline');
       docs[uid] = deepMerge(docs[uid] ?? {}, data) as AccountDoc;
     },
   };
@@ -69,6 +70,24 @@ describe('MobileSync', () => {
     expect(box.docs.ana.profile?.mobile?.stages).toEqual({ a: rec(2) });
     expect(box.progress.stages).toEqual({});
     expect(box.owner).toBeNull();
+  });
+
+  it('does not sign out while there is progress it could not save', async () => {
+    const { box, sync } = setup({ stages: {}, animal: 'turtle' });
+    await sync.handleUser(ana);
+    box.offline = true;
+    box.progress = { stages: { a: rec(2) }, animal: 'turtle' };
+    sync.changed();
+    await sync.flush();
+    expect(box.state).toMatchObject({ user: ana, failed: true });
+    await expect(sync.signOut()).rejects.toThrow();
+    expect(box.signedOut).toBe(false);
+
+    box.offline = false;
+    await sync.signOut();
+    expect(box.signedOut).toBe(true);
+    expect(box.state).toMatchObject({ failed: false });
+    expect(box.docs.ana.profile?.mobile?.stages).toEqual({ a: rec(2) });
   });
 
   it("does not give one account's stars to another, and leaves guests alone", async () => {
