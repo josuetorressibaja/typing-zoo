@@ -174,6 +174,7 @@ export interface TranslationDictionary {
   account_signed_out: string;
   account_sync_error: string;
   account_sign_in_error: string;
+  account_sign_out_error: string;
   account_open_aria: string;
   settings_reset_yes: string;
   settings_reset_cancel: string;
@@ -347,6 +348,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_signed_out: 'Signed out. This device is back in guest mode.',
     account_sync_error: 'Your account could not be synced. Your progress is still on this device.',
     account_sign_in_error: 'Could not sign in.',
+    account_sign_out_error: 'You are still signed in: your latest progress could not be saved. Check your connection and try again.',
     account_open_aria: 'Profile and account',
     settings_reset_yes: 'Yes, reset everything',
     settings_reset_cancel: 'Cancel',
@@ -518,6 +520,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_signed_out: 'Sesión cerrada. Este dispositivo vuelve a modo invitado.',
     account_sync_error: 'No se pudo sincronizar tu cuenta. Tu progreso sigue en este dispositivo.',
     account_sign_in_error: 'No se pudo iniciar sesión.',
+    account_sign_out_error: 'Tu sesión sigue abierta: no se pudo guardar tu último progreso. Revisa tu conexión e inténtalo de nuevo.',
     account_open_aria: 'Perfil y cuenta',
     settings_reset_yes: 'Sí, reiniciar de cero',
     settings_reset_cancel: 'Cancelar',

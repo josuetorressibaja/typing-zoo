@@ -194,9 +194,13 @@ export const App: React.FC = () => {
 
   const handleSignOut = useCallback(async () => {
     signingOut.current = true;
-    setAccountView((v) => ({ ...v, busy: true }));
+    setAccountView((v) => ({ ...v, busy: true, signOutFailed: false }));
     try {
       await account.signOut();
+    } catch {
+      signingOut.current = false;
+      // Shown in the account box: the dialog covers the toasts
+      setAccountView((v) => ({ ...v, signOutFailed: true }));
     } finally {
       setAccountView((v) => ({ ...v, busy: false }));
     }

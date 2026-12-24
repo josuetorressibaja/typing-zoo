@@ -18,6 +18,7 @@ import {
   saveProfile,
 } from './gamification';
 import { mergeProfiles } from './profileMerge';
+import { withTimeout } from './withTimeout';
 
 export type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
 export { createFirebaseBackend } from '../firebase/backend';
@@ -50,6 +51,9 @@ export function freshGuestProfile(previous: UserProfileState): UserProfileState 
   };
 }
 
+/** How long signing out waits for the last save */
+export const SIGN_OUT_TIMEOUT_MS = 10000;
+
 interface Timers {
   setTimeout: (fn: () => void, ms: number) => unknown;
   clearTimeout: (id: unknown) => void;
@@ -67,6 +71,8 @@ export class Account {
   private listeners: Array<(ev: AccountEvent, acc: Account) => void> = [];
   private saveTimer: unknown = null;
   private pending: UserProfileState | null = null;
+  /** The latest save, which tells whether it reached the account */
+  private saving: Promise<boolean> = Promise.resolve(true);
   private lastProfile: UserProfileState | null = null;
   private started = false;
 
@@ -125,6 +131,7 @@ export class Account {
     if (!u) {
       const wasSignedIn = Boolean(this.user);
       this.user = null;
+      this.pending = null;
       this.ready = true;
       if (wasSignedIn) {
         const fresh = freshGuestProfile(this.lastProfile ?? this.guest.read());
@@ -169,9 +176,10 @@ export class Account {
     await this.backend.signIn();
   }
 
+  /** Signing out clears this device, so it throws instead when there is progress it could not save */
   async signOut(): Promise<void> {
     if (!this.backend || !this.user) return;
-    await this.flush();
+    if (!(await withTimeout(this.flush(), SIGN_OUT_TIMEOUT_MS))) throw new Error('Unsaved progress');
     await this.backend.signOut();
   }
 
@@ -187,20 +195,30 @@ export class Account {
     }, this.saveDelay);
   }
 
-  async flush(): Promise<void> {
+  /** Sends what is left to save. Resolves to whether the account has everything */
+  flush(): Promise<boolean> {
     if (this.saveTimer) {
       this.timers.clearTimeout(this.saveTimer);
       this.saveTimer = null;
     }
-    if (!this.pending || !this.user || !this.backend) return;
+    if (!this.pending || !this.user || !this.backend) return this.saving;
     const profile = this.pending;
+    const uid = this.user.uid;
     this.pending = null;
-    try {
-      await this.backend.save(this.user.uid, { profile: plain(profile), updatedAt: this.now() });
-    } catch (e) {
-      this.error = e;
-      this.emit({ type: 'error', error: e });
-    }
+    const saving: Promise<boolean> = this.backend
+      .save(uid, { profile: plain(profile), updatedAt: this.now() })
+      .then(
+        () => true,
+        (e: unknown) => {
+          // Keep it for the next try, unless something newer took its place
+          if (this.saving === saving && this.user?.uid === uid) this.pending ??= profile;
+          this.error = e;
+          this.emit({ type: 'error', error: e });
+          return false;
+        }
+      );
+    this.saving = saving;
+    return saving;
   }
 
   onChange(fn: (ev: AccountEvent, acc: Account) => void): () => void {

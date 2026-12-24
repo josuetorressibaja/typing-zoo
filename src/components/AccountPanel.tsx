@@ -8,6 +8,8 @@ export interface AccountView {
   user: AccountUser | null;
   cloudAvailable: boolean;
   busy: boolean;
+  /** The last progress could not be saved, so the session stays open */
+  signOutFailed?: boolean;
 }
 
 export const AccountAvatar: React.FC<{ user: AccountUser | null; size?: number }> = ({
@@ -61,6 +63,11 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ lang, account, onSig
           </button>
         )}
       </div>
+      {user && account.signOutFailed && (
+        <p className="stat-sub-note sandbox-warning" role="alert">
+          {t.account_sign_out_error}
+        </p>
+      )}
       {note && <p className="stat-sub-note">{note}</p>}
     </div>
   );

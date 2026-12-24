@@ -227,6 +227,45 @@ describe('Account', () => {
     expect(fb.docs.u1.profile?.xp).toBe(90);
   });
 
+  it('does not sign out while there is progress it could not save', async () => {
+    const fb = fakeBackend();
+    const guest = memoryGuest();
+    const acc = new Account({ backend: fb.backend, guest: guest.store, timers: immediateTimers });
+    await acc.init();
+    fb.login(ana);
+    await tick();
+
+    const save = fb.backend.save;
+    fb.backend.save = async () => {
+      throw new Error('offline');
+    };
+    // The automatic save already failed before the player signs out
+    acc.persist(profile({ xp: 70 }));
+    await tick();
+    await expect(acc.signOut()).rejects.toThrow();
+    expect(acc.signedIn).toBe(true);
+    expect(guest.get().xp).toBe(70);
+
+    // Back online: it saves what was left and signs out
+    fb.backend.save = save;
+    await acc.signOut();
+    expect(fb.docs.u1.profile?.xp).toBe(70);
+    expect(acc.signedIn).toBe(false);
+  });
+
+  it('waits for a save that is on its way before signing out', async () => {
+    const fb = fakeBackend();
+    const guest = memoryGuest();
+    const acc = new Account({ backend: fb.backend, guest: guest.store, timers: immediateTimers });
+    await acc.init();
+    fb.login(ana);
+    await tick();
+    fb.backend.save = () => new Promise((_, reject) => setTimeout(() => reject(new Error('offline')), 5));
+    acc.persist(profile({ xp: 70 }));
+    await expect(acc.signOut()).rejects.toThrow();
+    expect(guest.get().xp).toBe(70);
+  });
+
   it('keeps playing as a guest when the account cannot be reached', async () => {
     const fb = fakeBackend();
     fb.backend.load = async () => {
