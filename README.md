@@ -213,7 +213,7 @@ npm run preview
 
 ### Test
 
-Run the 204 unit tests once, or keep them running while you edit:
+Run the 393 unit tests once, or keep them running while you edit:
 
 ```bash
 npm test
@@ -221,6 +221,15 @@ npm run test:watch
 ```
 
 They cover the game logic in `src/utils` (ranks, stage grading, achievements, the saved profile, accounts and how guest progress joins an account, the adaptive drills and the sprite editor) and the data in `src/data` (curriculum, keyboard layouts, animals and translations). They also check the page's search and preview tags, the icons and the search engine files, and that every sprite paints only colors from its palette, and that every animal is 16×16 with at most four colors. GitHub Actions runs them, together with the type check and the build, on every push and pull request.
+
+The nine screen tests in `e2e` play the production build in the Chrome installed on the computer, as a new guest and without reaching the real accounts:
+
+```bash
+npm run build
+npm run test:screens
+```
+
+They clear a stage on the computer and on the phone, and check what the unit tests cannot see: that Tab restarts the stage, that letters count with Caps Lock on, that the clock runs while a key is held down and that a stage fits the window without scrolling. The site is only deployed when they pass.
 
 ---
 
