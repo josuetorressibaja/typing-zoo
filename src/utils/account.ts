@@ -10,7 +10,7 @@
 // The cloud part is a pluggable backend so it can be faked in tests.
 
 import { UserProfileState } from '../types';
-import { FirebaseWebConfig } from '../firebase/config';
+import type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
 import {
   createDefaultProfile,
   loadProfile,
@@ -19,29 +19,8 @@ import {
 } from './gamification';
 import { mergeProfiles } from './profileMerge';
 
-export interface AccountUser {
-  uid: string;
-  name: string;
-  photoURL: string | null;
-}
-
-/** What users/{uid} holds in Firestore */
-export interface AccountDoc {
-  name?: string;
-  photoURL?: string | null;
-  profile?: UserProfileState;
-  createdAt?: number;
-  updatedAt?: number;
-}
-
-export interface AccountBackend {
-  init(): Promise<void>;
-  onAuth(cb: (user: AccountUser | null) => void): void;
-  signIn(): Promise<void>;
-  signOut(): Promise<void>;
-  load(uid: string): Promise<AccountDoc | null>;
-  save(uid: string, data: AccountDoc): Promise<void>;
-}
+export type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
+export { createFirebaseBackend } from '../firebase/backend';
 
 export interface GuestStore {
   read(): UserProfileState;
@@ -68,61 +47,6 @@ export function freshGuestProfile(previous: UserProfileState): UserProfileState 
     ...createDefaultProfile(),
     completedOnboarding: previous.completedOnboarding,
     settings: previous.settings,
-  };
-}
-
-// Real backend: the modular Firebase SDK. Vite splits it into its own chunks,
-// which are only downloaded when a config exists (init runs).
-export function createFirebaseBackend(config: FirebaseWebConfig, fallbackName: () => string): AccountBackend {
-  let A: typeof import('firebase/auth') | null = null;
-  let F: typeof import('firebase/firestore/lite') | null = null;
-  let auth: import('firebase/auth').Auth | null = null;
-  let db: import('firebase/firestore/lite').Firestore | null = null;
-
-  return {
-    async init() {
-      const [app, authSdk, firestore] = await Promise.all([
-        import('firebase/app'),
-        import('firebase/auth'),
-        // The profile is read and written as a whole document, so Firestore Lite is enough
-        import('firebase/firestore/lite'),
-      ]);
-      A = authSdk;
-      F = firestore;
-      const fbApp = app.initializeApp(config);
-      auth = A.getAuth(fbApp);
-      db = F.getFirestore(fbApp);
-    },
-    onAuth(cb) {
-      A!.onAuthStateChanged(auth!, (u) =>
-        cb(u ? { uid: u.uid, name: u.displayName || fallbackName(), photoURL: u.photoURL || null } : null)
-      );
-    },
-    async signIn() {
-      const provider = new A!.GoogleAuthProvider();
-      provider.setCustomParameters({ prompt: 'select_account' });
-      try {
-        await A!.signInWithPopup(auth!, provider);
-      } catch (e) {
-        // Popups are often blocked on phones: fall back to a full-page redirect
-        const code = (e as { code?: string } | null)?.code;
-        if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-          await A!.signInWithRedirect(auth!, provider);
-        } else {
-          throw e;
-        }
-      }
-    },
-    signOut() {
-      return A!.signOut(auth!);
-    },
-    async load(uid) {
-      const snap = await F!.getDoc(F!.doc(db!, 'users', uid));
-      return snap.exists() ? (snap.data() as AccountDoc) : null;
-    },
-    save(uid, data) {
-      return F!.setDoc(F!.doc(db!, 'users', uid), data, { merge: true });
-    },
   };
 }
 
@@ -214,7 +138,9 @@ export class Account {
     let profile = this.guest.read();
     try {
       const remote = await this.backend!.load(u.uid);
-      const account = remote?.profile ? normalizeProfile(remote.profile) : null;
+      // The phone game keeps its own progress here. Left out, or this copy would overwrite newer stars
+      const { mobile: _mobile, ...saved } = remote?.profile ?? {};
+      const account = saved.lessonProgress ? normalizeProfile(saved) : null;
       profile = mergeProfiles(account, profile);
       const doc: AccountDoc = {
         name: u.name,

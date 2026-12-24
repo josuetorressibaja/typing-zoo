@@ -1,4 +1,4 @@
-import { Language, SoundProfile, ThemeId } from '../types';
+import { AnimalId, Language, SoundProfile, ThemeId, WorldId } from '../types';
 import { MOBILE_STAGES, MobileStage } from './stages';
 import { MobileScore } from './typing';
 
@@ -11,9 +11,15 @@ export interface MobileRecord {
   bestAccuracy: number;
 }
 
-export interface MobileProfile {
+/** The part of the profile that follows the player's account */
+export interface MobileProgress {
   /** Cleared stages only */
   stages: Record<string, MobileRecord>;
+  /** Companion on the map and in the stages */
+  animal: AnimalId;
+}
+
+export interface MobileProfile extends MobileProgress {
   lang: Language;
   theme: ThemeId;
   sound: SoundProfile;
@@ -40,18 +46,23 @@ export function gradeMobile(stage: MobileStage, score: MobileScore, timedOut = f
 /** Keeps the best of every value, so replaying a stage never loses anything */
 export function recordResult(profile: MobileProfile, stageId: string, result: MobileResult): MobileProfile {
   if (!result.passed) return profile;
-  const old = profile.stages[stageId];
-  return {
-    ...profile,
-    stages: {
-      ...profile.stages,
-      [stageId]: {
-        stars: Math.max(old?.stars ?? 0, result.stars),
-        bestWpm: Math.max(old?.bestWpm ?? 0, result.wpm),
-        bestAccuracy: Math.max(old?.bestAccuracy ?? 0, result.accuracy),
-      },
-    },
-  };
+  const record = { stars: result.stars, bestWpm: result.wpm, bestAccuracy: result.accuracy };
+  return { ...profile, stages: mergeStages(profile.stages, { [stageId]: record }) };
+}
+
+export function mergeStages(a: MobileProgress['stages'], b: MobileProgress['stages']): MobileProgress['stages'] {
+  const merged = { ...a };
+  for (const [id, record] of Object.entries(b)) {
+    const old = merged[id];
+    merged[id] = old
+      ? {
+          stars: Math.max(old.stars, record.stars),
+          bestWpm: Math.max(old.bestWpm, record.bestWpm),
+          bestAccuracy: Math.max(old.bestAccuracy, record.bestAccuracy),
+        }
+      : record;
+  }
+  return merged;
 }
 
 export function isStageOpen(index: number, stages: MobileProfile['stages']): boolean {
@@ -64,12 +75,30 @@ export function currentStageIndex(stages: MobileProfile['stages']): number {
   return next === -1 ? MOBILE_STAGES.length - 1 : next;
 }
 
+/** A world opens with its first stage, once the boss before it is beaten */
+export function isWorldOpen(world: WorldId, stages: MobileProfile['stages']): boolean {
+  return isStageOpen(MOBILE_STAGES.findIndex((s) => s.world === world), stages);
+}
+
+/** Keeps only valid records from a saved profile */
+export function readStages(raw: unknown): MobileProgress['stages'] {
+  if (!raw || typeof raw !== 'object') return {};
+  return Object.fromEntries(
+    Object.entries(raw as Record<string, Partial<MobileRecord> | null>).flatMap(([id, r]) =>
+      r && [r.stars, r.bestWpm, r.bestAccuracy].every((n) => typeof n === 'number' && Number.isFinite(n))
+        ? [[id, { stars: r.stars!, bestWpm: r.bestWpm!, bestAccuracy: r.bestAccuracy! }]]
+        : []
+    )
+  );
+}
+
 export function readProfile(raw: string | null, defaults: MobileProfile): MobileProfile {
   try {
     const saved = JSON.parse(raw ?? 'null') as Partial<MobileProfile> | null;
     if (!saved || typeof saved !== 'object') return defaults;
     return {
-      stages: saved.stages && typeof saved.stages === 'object' ? saved.stages : {},
+      stages: readStages(saved.stages),
+      animal: typeof saved.animal === 'string' ? saved.animal : defaults.animal,
       lang: saved.lang === 'en' || saved.lang === 'es' ? saved.lang : defaults.lang,
       theme: saved.theme === 'light' || saved.theme === 'midnight' ? saved.theme : defaults.theme,
       sound: saved.sound === 'off' ? 'off' : defaults.sound,
@@ -82,6 +111,7 @@ export function readProfile(raw: string | null, defaults: MobileProfile): Mobile
 function deviceDefaults(): MobileProfile {
   return {
     stages: {},
+    animal: 'turtle',
     lang: navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es',
     theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'light',
     sound: 'mechanical',
