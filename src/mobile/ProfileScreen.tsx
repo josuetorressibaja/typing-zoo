@@ -61,6 +61,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           {user ? t.signOut : t.signIn}
         </button>
         {account.failed && <p role="status">{user ? t.saveFailed : t.accountFailed}</p>}
+        {account.deleted && !user && deletion !== 'done' && <p role="status">{t.accountGone}</p>}
         <DeleteAccount
           lang={lang}
           signedIn={Boolean(user)}

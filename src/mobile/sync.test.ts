@@ -24,7 +24,10 @@ function setup(progress: MobileProgress, docs: Record<string, AccountDoc> = {}, 
     init: async () => undefined,
     onAuth: () => undefined,
     signIn: async () => undefined,
-    signOut: async () => void (box.signedOut = true),
+    signOut: async () => {
+      box.signedOut = true;
+      await sync.handleUser(null);
+    },
     load: async (uid) => {
       if (box.offline) throw new Error('offline');
       return docs[uid] ?? null;
@@ -32,6 +35,10 @@ function setup(progress: MobileProgress, docs: Record<string, AccountDoc> = {}, 
     save: async (uid, data) => {
       if (box.offline) throw new Error('offline');
       docs[uid] = deepMerge(docs[uid] ?? {}, data) as AccountDoc;
+    },
+    update: async (uid, data) => {
+      if (!box.offline && !docs[uid]) throw Object.assign(new Error('missing'), { code: 'not-found' });
+      await backend.save(uid, data);
     },
     reauthenticate: async () => undefined,
     deleteAccount: async (uid) => {
@@ -75,6 +82,17 @@ describe('MobileSync', () => {
     expect(box.docs.ana.profile?.mobile?.stages).toEqual({ a: rec(2) });
     expect(box.progress.stages).toEqual({});
     expect(box.owner).toBeNull();
+  });
+
+  it('does not bring back an account deleted on another device', async () => {
+    const { box, sync } = setup({ stages: { a: rec(1) }, animal: 'turtle' });
+    await sync.handleUser(ana);
+    delete box.docs.ana;
+    sync.changed();
+    await sync.flush();
+    expect(box.docs).toEqual({});
+    expect(box.progress.stages).toEqual({});
+    expect(box).toMatchObject({ owner: null, state: { user: null, failed: false, deleted: true } });
   });
 
   it('does not sign out while there is progress it could not save', async () => {

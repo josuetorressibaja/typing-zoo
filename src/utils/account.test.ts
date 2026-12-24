@@ -119,6 +119,10 @@ function fakeBackend(docs: Record<string, AccountDoc> = {}) {
       saves.push({ uid, data });
       docs[uid] = { ...docs[uid], ...data };
     },
+    update: async (uid, data) => {
+      if (!docs[uid]) throw Object.assign(new Error('missing'), { code: 'not-found' });
+      await backend.save(uid, data);
+    },
     reauthenticate: async () => {},
     deleteAccount: async (uid) => {
       delete docs[uid];
@@ -317,6 +321,26 @@ describe('Account', () => {
     acc.persist(profile({ xp: 90 }));
     await acc.flush();
     expect(fb.docs.u1.profile?.xp).toBe(90);
+  });
+
+  it('does not bring back an account deleted on another device', async () => {
+    const fb = fakeBackend();
+    const guest = memoryGuest(profile({ xp: 30 }));
+    const acc = new Account({ backend: fb.backend, guest: guest.store, timers: immediateTimers });
+    const events: Array<[string, boolean | undefined]> = [];
+    await acc.init();
+    fb.login(ana);
+    await tick();
+    acc.onChange((ev) => events.push([ev.type, ev.type === 'auth' ? ev.deleted : undefined]));
+
+    delete fb.docs.u1;
+    acc.persist(profile({ xp: 40 }));
+    await acc.flush();
+    await tick();
+    expect(fb.docs).toEqual({});
+    expect(acc.signedIn).toBe(false);
+    expect(guest.get().xp).toBe(0);
+    expect(events).toEqual([['auth', true]]);
   });
 
   it('keeps playing as a guest when the account cannot be reached', async () => {

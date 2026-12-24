@@ -1,4 +1,5 @@
 import type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
+import { isDeletedAccount } from '../firebase/updateExisting';
 import { withTimeout } from '../utils/withTimeout';
 import { mergeStages, MobileProgress, readStages } from './progress';
 
@@ -21,6 +22,8 @@ export interface SyncState {
   user: AccountUser | null;
   ready: boolean;
   failed: boolean;
+  /** Signed out because the account no longer exists */
+  deleted?: boolean;
 }
 
 export class MobileSync {
@@ -28,6 +31,8 @@ export class MobileSync {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private started = false;
   private deleting = false;
+  /** The account no longer exists: it was deleted, probably on another device */
+  private gone = false;
   /** There is progress the account does not have yet */
   private unsaved = false;
   private saving: Promise<boolean> = Promise.resolve(true);
@@ -60,7 +65,8 @@ export class MobileSync {
         this.store.set({ stages: {}, animal: 'turtle' });
         this.store.setOwner(null);
       }
-      this.onState({ user: null, ready: true, failed: false });
+      this.onState({ user: null, ready: true, failed: false, deleted: this.gone });
+      this.gone = false;
       return;
     }
     try {
@@ -119,9 +125,20 @@ export class MobileSync {
       return !failed;
     };
     const saving: Promise<boolean> = this.backend
-      .save(user.uid, { profile: { mobile: { stages, animal } }, updatedAt: Date.now() })
-      // If it fails, the progress is still on this device and goes with the next save
-      .then(() => report(false), () => report(true));
+      .update(user.uid, { profile: { mobile: { stages, animal } }, updatedAt: Date.now() })
+      .then(
+        () => report(false),
+        async (e: unknown) => {
+          if (isDeletedAccount(e) && this.user === user && !this.deleting) {
+            // Saving it again would undo the deletion, so this phone lets go of the account too
+            this.gone = true;
+            await this.backend.signOut();
+            return true;
+          }
+          // The progress is still on this device and goes with the next save
+          return report(true);
+        }
+      );
     this.saving = saving;
     return saving;
   }

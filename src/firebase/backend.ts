@@ -1,6 +1,7 @@
 import type { MobileProgress } from '../mobile/progress';
 import type { UserProfileState } from '../types';
 import type { FirebaseWebConfig } from './config';
+import { updateExisting } from './updateExisting';
 
 export interface AccountUser {
   uid: string;
@@ -27,7 +28,10 @@ export interface AccountBackend {
   signIn(): Promise<void>;
   signOut(): Promise<void>;
   load(uid: string): Promise<AccountDoc | null>;
+  /** Creates the player's document or adds to it. Only for signing in */
   save(uid: string, data: AccountDoc): Promise<void>;
+  /** Adds to the document, and rejects with 'not-found' if the account was deleted meanwhile */
+  update(uid: string, data: AccountDoc): Promise<void>;
   /** Google confirms it is the same player. Deleting an account needs a recent sign-in */
   reauthenticate(): Promise<void>;
   /** Deletes the player's document and then their account */
@@ -85,6 +89,9 @@ export function createFirebaseBackend(config: FirebaseWebConfig, fallbackName: (
     },
     save(uid, data) {
       return F!.setDoc(F!.doc(db!, 'users', uid), data, { merge: true });
+    },
+    async update(uid, data) {
+      await updateExisting(F!, F!.doc(db!, 'users', uid), data);
     },
     async reauthenticate() {
       const user = auth!.currentUser!;

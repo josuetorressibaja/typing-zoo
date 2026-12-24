@@ -19,6 +19,7 @@ import {
 } from './gamification';
 import { mergeProfiles } from './profileMerge';
 import { withTimeout } from './withTimeout';
+import { isDeletedAccount } from '../firebase/updateExisting';
 
 export type { AccountBackend, AccountDoc, AccountUser } from '../firebase/backend';
 export { createFirebaseBackend } from '../firebase/backend';
@@ -34,7 +35,7 @@ export const localGuestStore: GuestStore = {
 };
 
 export type AccountEvent =
-  | { type: 'auth'; user: AccountUser | null; profile: UserProfileState }
+  | { type: 'auth'; user: AccountUser | null; profile: UserProfileState; deleted?: boolean }
   | { type: 'error'; error: unknown };
 
 /** Firestore refuses undefined fields, and JSON drops them */
@@ -76,6 +77,8 @@ export class Account {
   private lastProfile: UserProfileState | null = null;
   private started = false;
   private deleting = false;
+  /** The account no longer exists: it was deleted, probably on another device */
+  private gone = false;
 
   constructor({
     backend = null,
@@ -138,8 +141,9 @@ export class Account {
         const fresh = freshGuestProfile(this.lastProfile ?? this.guest.read());
         this.lastProfile = fresh;
         this.guest.write(fresh);
-        this.emit({ type: 'auth', user: null, profile: fresh });
+        this.emit({ type: 'auth', user: null, profile: fresh, deleted: this.gone });
       }
+      this.gone = false;
       return;
     }
 
@@ -223,10 +227,16 @@ export class Account {
     const uid = this.user.uid;
     this.pending = null;
     const saving: Promise<boolean> = this.backend
-      .save(uid, { profile: plain(profile), updatedAt: this.now() })
+      .update(uid, { profile: plain(profile), updatedAt: this.now() })
       .then(
         () => true,
-        (e: unknown) => {
+        async (e: unknown) => {
+          if (isDeletedAccount(e) && this.user?.uid === uid && !this.deleting) {
+            // Saving it again would undo the deletion, so this device lets go of the account too
+            this.gone = true;
+            await this.backend?.signOut();
+            return true;
+          }
           // Keep it for the next try, unless something newer took its place
           if (this.saving === saving && this.user?.uid === uid) this.pending ??= profile;
           this.error = e;

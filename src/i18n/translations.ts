@@ -172,6 +172,7 @@ export interface TranslationDictionary {
   account_sign_in_note: string;
   account_welcome: string;
   account_signed_out: string;
+  account_gone: string;
   account_sync_error: string;
   account_sign_in_error: string;
   account_sign_out_error: string;
@@ -346,6 +347,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_sign_in_note: 'Sign in to save your progress in the cloud. What you have already played here is added to your account.',
     account_welcome: 'Hi, {name}. Your progress is now saved to your account.',
     account_signed_out: 'Signed out. This device is back in guest mode.',
+    account_gone: 'This account was deleted. This device is back in guest mode.',
     account_sync_error: 'Your account could not be synced. Your progress is still on this device.',
     account_sign_in_error: 'Could not sign in.',
     account_sign_out_error: 'You are still signed in: your latest progress could not be saved. Check your connection and try again.',
@@ -518,6 +520,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     account_sign_in_note: 'Inicia sesión para guardar tu progreso en la nube. Lo que ya jugaste aquí se suma a tu cuenta.',
     account_welcome: 'Hola, {name}. Tu progreso ahora se guarda en tu cuenta.',
     account_signed_out: 'Sesión cerrada. Este dispositivo vuelve a modo invitado.',
+    account_gone: 'Esta cuenta se borró. Este dispositivo vuelve a modo invitado.',
     account_sync_error: 'No se pudo sincronizar tu cuenta. Tu progreso sigue en este dispositivo.',
     account_sign_in_error: 'No se pudo iniciar sesión.',
     account_sign_out_error: 'Tu sesión sigue abierta: no se pudo guardar tu último progreso. Revisa tu conexión e inténtalo de nuevo.',

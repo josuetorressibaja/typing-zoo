@@ -161,6 +161,10 @@ export const App: React.FC = () => {
         signingIn.current = false;
         showNotice(tr.account_welcome.replace('{name}', ev.user.name.split(' ')[0]));
       }
+      if (!ev.user && ev.deleted) {
+        signingOut.current = false;
+        showNotice(tr.account_gone);
+      }
       if (!ev.user && signingOut.current) {
         signingOut.current = false;
         showNotice(tr.account_signed_out);
