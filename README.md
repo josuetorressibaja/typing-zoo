@@ -81,7 +81,7 @@ Thirteen companions:
 
 ### Phone Version
 
-A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds, worlds and companions with the computer game, but has its own 60 stages (one file per world in `src/mobile/worlds/`), map and progress, since thumb speed is not comparable with ten fingers. Worlds 1 to 3 train the letters, 4 to 6 capitals, accents, punctuation, numbers and symbols, 7 to 9 speed and long texts, and the secret world 10 links and code. Phones that open the computer game are sent here, and both versions can be installed as the same app.
+A separate game at `/mobile/` for typing with two thumbs on the phone's own keyboard. It shares the sprites, sounds, worlds and companions with the computer game, but has its own 60 stages (one file per world in `src/mobile/worlds/`), map and progress, since thumb speed is not comparable with ten fingers. Worlds 1 to 3 train the letters, 4 to 6 capitals, accents, punctuation, numbers and symbols, 7 to 9 speed and long texts, and the secret world 10 links and code. Phones that open the computer game are sent here, tablets are asked whether they have a physical keyboard, and both versions can be installed as the same app.
 
 Progress is saved on the device under `typingzoo_mobile_v1` and, when signed in, in the same Google account as the computer game, in its own `profile.mobile` field. Each version writes only its own fields.
 
@@ -222,7 +222,7 @@ npm run test:watch
 
 They cover the game logic in `src/utils` (ranks, stage grading, achievements, the saved profile, accounts and how guest progress joins an account, the adaptive drills and the sprite editor) and the data in `src/data` (curriculum, keyboard layouts, animals and translations). They also check the page's search and preview tags, the icons and the search engine files, and that every sprite paints only colors from its palette, and that every animal is 16×16 with at most four colors. GitHub Actions runs them, together with the type check and the build, on every push and pull request.
 
-The eleven screen tests in `e2e` play the production build in the Chrome installed on the computer, as a new guest and without reaching the real accounts:
+The twelve screen tests in `e2e` play the production build in the Chrome installed on the computer, as a new guest and without reaching the real accounts:
 
 ```bash
 npm run build

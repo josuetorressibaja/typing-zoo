@@ -2591,3 +2591,40 @@ dialog::backdrop {
   width: calc(17 * var(--px));
   height: calc(17 * var(--px));
 }
+
+/* ---------- Which version to play, on tablets only ---------- */
+.tablet-notice {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 3px solid var(--pixel-ink);
+  background: var(--surface-card);
+  color: var(--text-main);
+  text-align: left;
+}
+
+.tablet-notice > svg {
+  flex: none;
+}
+
+.tablet-notice p {
+  flex: 1 1 300px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.tablet-notice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tablet-notice > div > * {
+  min-height: 44px;
+  text-decoration: none;
+}

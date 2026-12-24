@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { TabletNotice } from './TabletNotice';
 import { AnimalId, KeyboardLayoutId, Language, SoundProfile } from '../types';
 import { ANIMALS } from '../data/animals';
 import { soundEngine } from '../utils/sound';
@@ -93,6 +94,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       id="title-screen-root"
       aria-labelledby="dino-stacked-logo"
     >
+      <TabletNotice lang={lang} />
 
       {/* Top Bar: Chrome-Dino "HI 00000" Score Readout + Minimalist Controls */}
       <div className="dino-topbar">
