@@ -91,7 +91,7 @@ export interface TranslationDictionary {
   metric_time: string;
   metric_countdown: string;
   metric_level: string;
-  hint_restart: string;
+  arena_caps_lock: string;
   sr_type_prompt: string;
   btn_restart: string;
   btn_new_text: string;
@@ -268,7 +268,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     metric_time: 'TIME',
     metric_countdown: 'COUNTDOWN',
     metric_level: 'LEVEL',
-    hint_restart: 'restart',
+    arena_caps_lock: 'Caps Lock is on. Your letters still count, but turn it off.',
     sr_type_prompt: 'Type the displayed text',
     btn_restart: 'Restart',
     btn_new_text: 'New text',
@@ -439,7 +439,7 @@ export const I18N: Record<Language, TranslationDictionary> = {
     metric_time: 'TIEMPO',
     metric_countdown: 'CONTRARRELOJ',
     metric_level: 'NIVEL',
-    hint_restart: 'reiniciar',
+    arena_caps_lock: 'Tienes Bloq Mayús activado. Tus letras cuentan igual, pero apágalo.',
     sr_type_prompt: 'Escribe el texto mostrado',
     btn_restart: 'Reiniciar',
     btn_new_text: 'Nuevo texto',

@@ -701,16 +701,6 @@
   }
 }
 
-.tab-restart-hint-row kbd {
-  background: var(--surface-elevated);
-  color: var(--pixel-ink);
-  border: 2px solid var(--border-subtle);
-  border-radius: 0;
-  padding: 1px 6px;
-  font-size: 0.74rem;
-  font-family: 'JetBrains Mono', monospace;
-}
-
 /* Stage Inspector Card */
 .stage-inspector-card {
   background: var(--surface-card);
@@ -1044,14 +1034,25 @@
   transition: width 0.2s ease-out;
 }
 
-.tab-restart-hint-row {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-bottom: 10px;
+.typing-box-frame {
+  position: relative;
+}
+
+/* Sits on the box's border, so it does not move the text when it shows up */
+.caps-lock-notice {
+  position: absolute;
+  z-index: 2;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 3px 12px;
+  border: 2px solid var(--zoo-orange);
+  background: var(--surface-card);
+  color: var(--zoo-orange-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 /* Main Typing Box */

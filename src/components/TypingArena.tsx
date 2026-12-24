@@ -9,6 +9,7 @@ import {
 } from '../types';
 import { getLessonNewKeys, getLessonText, LESSONS } from '../data/curriculum';
 import { generateFreePracticeText, generateSmartDrill } from '../utils/adaptive';
+import { undoCapsLock } from '../utils/capsLock';
 import { evaluateStageAttempt, RankInfo } from '../utils/gamification';
 import { useTranslations } from '../i18n';
 import { soundEngine } from '../utils/sound';
@@ -180,7 +181,10 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     coinsEarned: number;
   } | null>(null);
 
+  const [capsLock, setCapsLock] = useState(false);
+
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const capsLockRef = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const isComposingRef = useRef(false);
   const lastKeyTimeRef = useRef<number | null>(null);
@@ -315,6 +319,22 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     return () => window.clearInterval(timer);
   }, [startedAt, finishedResult, countdownLimitSec]);
 
+  // Caps Lock sits right under Tab, so it is easy to hit it while restarting.
+  // Capture phase: the state must be known before the letter reaches the input.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!e.getModifierState) return; // autofill sends key events without modifiers
+      capsLockRef.current = e.getModifierState('CapsLock');
+      setCapsLock(capsLockRef.current);
+    };
+    window.addEventListener('keydown', onKey, true);
+    window.addEventListener('keyup', onKey, true);
+    return () => {
+      window.removeEventListener('keydown', onKey, true);
+      window.removeEventListener('keyup', onKey, true);
+    };
+  }, []);
+
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
       if (document.querySelector('dialog[open]')) return;
@@ -383,6 +403,8 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
     if (nextVal.length > targetText.length) {
       nextVal = nextVal.slice(0, targetText.length);
     }
+
+    if (capsLockRef.current) nextVal = undoCapsLock(nextVal, typed.length, targetText);
 
     const now = performance.now();
     let currentStartedAt = startedAt;
@@ -648,75 +670,77 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
         </div>
       </div>
 
-      <div className="tab-restart-hint-row">
-        <kbd>Tab</kbd>
-        <span>{t.hint_restart}</span>
-      </div>
-
       {/* Main Typing Box */}
-      <div className="typing-box-container" ref={textBoxRef}>
-        <label htmlFor="hidden-typing-input" className="sr-only">
-          {t.sr_type_prompt}
-        </label>
-        <input
-          id="hidden-typing-input"
-          ref={inputRef}
-          type="text"
-          className="hidden-typing-input"
-          value={typed}
-          autoFocus
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          onCompositionStart={() => {
-            isComposingRef.current = true;
-          }}
-          onCompositionEnd={(e) => {
-            isComposingRef.current = false;
-            processIncomingText(e.currentTarget.value);
-          }}
-          onChange={(e) => {
-            if (isComposingRef.current) return;
-            processIncomingText(e.target.value);
-          }}
-        />
+      <div className="typing-box-frame">
+        {capsLock && !finishedResult && (
+          <p className="caps-lock-notice" role="status">
+            {t.arena_caps_lock}
+          </p>
+        )}
+        <div className="typing-box-container" ref={textBoxRef}>
+          <label htmlFor="hidden-typing-input" className="sr-only">
+            {t.sr_type_prompt}
+          </label>
+          <input
+            id="hidden-typing-input"
+            ref={inputRef}
+            type="text"
+            className="hidden-typing-input"
+            value={typed}
+            autoFocus
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onCompositionStart={() => {
+              isComposingRef.current = true;
+            }}
+            onCompositionEnd={(e) => {
+              isComposingRef.current = false;
+              processIncomingText(e.currentTarget.value);
+            }}
+            onChange={(e) => {
+              if (isComposingRef.current) return;
+              processIncomingText(e.target.value);
+            }}
+          />
 
-        <div className="typing-text-display" aria-live="off" ref={textDisplayRef}>
-          {animal && hopperPos && (
-            <span
-              className={`word-hopper ${finishedResult ? 'resting' : ''}`}
-              style={{ left: hopperPos.left, top: hopperPos.top }}
-              aria-hidden="true"
-            >
-              <span className="word-hopper-bounce">
-                <AnimalAvatarSvg animal={animal} size={HOPPER_SIZE} />
-              </span>
-            </span>
-          )}
-          {targetText.split('').map((char, idx) => {
-            let stateClass = 'char-pending';
-            if (idx < typed.length) {
-              stateClass = typed[idx] === char ? 'char-correct' : 'char-wrong';
-            } else if (idx === typed.length && !finishedResult) {
-              stateClass = 'char-current';
-            }
-
-            return (
+          <div className="typing-text-display" aria-live="off" ref={textDisplayRef}>
+            {animal && hopperPos && (
               <span
-                key={idx}
-                ref={(el) => {
-                  charRefs.current[idx] = el;
-                  if (idx === typed.length) activeCharRef.current = el;
-                }}
-                className={`t-char ${stateClass} ${
-                  char === ' ' && stateClass === 'char-wrong' ? 'space-wrong' : ''
-                }`}
+                className={`word-hopper ${finishedResult ? 'resting' : ''}`}
+                style={{ left: hopperPos.left, top: hopperPos.top }}
+                aria-hidden="true"
               >
-                {char}
+                <span className="word-hopper-bounce">
+                  <AnimalAvatarSvg animal={animal} size={HOPPER_SIZE} />
+                </span>
               </span>
-            );
-          })}
+            )}
+            {targetText.split('').map((char, idx) => {
+              let stateClass = 'char-pending';
+              if (idx < typed.length) {
+                stateClass = typed[idx] === char ? 'char-correct' : 'char-wrong';
+              } else if (idx === typed.length && !finishedResult) {
+                stateClass = 'char-current';
+              }
+
+              return (
+                <span
+                  key={idx}
+                  ref={(el) => {
+                    charRefs.current[idx] = el;
+                    if (idx === typed.length) activeCharRef.current = el;
+                  }}
+                  className={`t-char ${stateClass} ${
+                    char === ' ' && stateClass === 'char-wrong' ? 'space-wrong' : ''
+                  }`}
+                >
+                  {char}
+                </span>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -725,6 +749,7 @@ export const TypingArena: React.FC<TypingArenaProps> = ({
         <button type="button" className="btn-blue-restart" onClick={() => resetAttempt(false)}>
           <RotateCcw size={16} />
           {t.btn_restart}
+          <kbd className="enter-kbd">Tab</kbd>
         </button>
 
         {mode === 'lesson' ? (
