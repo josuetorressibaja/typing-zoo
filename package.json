@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sprites:export": "vite-node scripts/export-sprites.ts",
-    "icons:build": "vite-node scripts/build-icons.ts"
+    "icons:build": "vite-node scripts/build-icons.ts",
+    "test:screens": "playwright test"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
@@ -20,6 +21,7 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/canvas-confetti": "^1.6.4",
     "@types/node": "^22.20.8",
     "@types/react": "^18.3.12",
