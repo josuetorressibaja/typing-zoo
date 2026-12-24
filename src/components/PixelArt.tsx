@@ -234,7 +234,7 @@ export const SCENERY = {
   },
   // Crescent lit from the left, with a shaded inner edge and two craters
   moon: {
-    palette: { K: OUTLINE, L: '#fdeeb0', Y: YELLOW, O: '#d9962e' },
+    palette: { K: OUTLINE, L: '#ffffff', Y: '#d5dcec', O: '#93a0c0' },
     rows: [
       '....KKKK....',
       '..KKLLYK....',
